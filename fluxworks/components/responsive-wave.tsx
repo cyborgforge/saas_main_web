@@ -26,7 +26,7 @@ function buildWavePath(
 const wavePaths = {
   mobile: buildWavePath(8),
   tablet: buildWavePath(12),
-  medium: buildWavePath(14, 1440, 70, 52, 140),
+   medium: buildWavePath(14, 1440, 70, 52, 140),
   desktop: buildWavePath(16, 1440, 70, 52, 140),
 };
 
