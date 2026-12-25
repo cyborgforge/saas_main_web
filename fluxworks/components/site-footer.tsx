@@ -10,7 +10,6 @@ export function SiteFooter() {
      
     {/* CTA Section */}
       <section
-        //className="relative overflow-hidden dark:bg-[#050505]"
         style={{
           background:
           theme === "dark"
@@ -18,9 +17,6 @@ export function SiteFooter() {
           :  "linear-gradient(180deg, #06181E 0%, #FFFFFF 100%)",
         }}
       >
-        {/* <section className="relative overflow-hidden bg-linear-to-b from-[#06181E] to-white dark:bg-[#050505]"> */}
-        {/* Gradient Background - only covers CTA heading area */}
-        {/* <div className="w-full relative overflow-hidden"> */}
         <div className="w-full md:w-[94%] md:mr-auto rounded-tr-[60px] md:rounded-tr-[100px] relative overflow-hidden">
           {/* Gradient area with heading and button */}
           <div
@@ -75,8 +71,6 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Footer cols starts here */}
-      {/* <footer className="bg-white py-12 md:py-16 px-6 md:px-20"> */}
       <footer className="bg-white dark:bg-[#0a0a0a] py-16 px-6 md:px-20 border-t border-gray-100 dark:border-gray-800 relative">
       <div className="max-w-4xl px-0 md:px-20 mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">

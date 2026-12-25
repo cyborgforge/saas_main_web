@@ -356,9 +356,7 @@ export default function Home() {
       </section>
 
       {/* Our Products Section */}
-      {/* <section className="bg-[#06181E] dark:bg-[#050505] py-16 relative"> */}
-        {/* <section className="relative w-full bg-[#06181E] py-16"> */}
-          <section className="relative w-screen left-1/2 -translate-x-1/2 bg-[#06181E] dark:bg-[#111111] py-16">
+      <section className="relative w-screen left-1/2 -translate-x-1/2 bg-[#06181E] dark:bg-[#111111] py-16">
          <div className="absolute -top-12 left-0 w-full overflow-hidden leading-none">
           <ResponsiveWave 
           fill={theme === "dark" ? "#111111" :  "#06181E"} 
@@ -460,37 +458,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
-      {/* Trusted By Section */}
-      {/* <section className="bg-[#06181E] py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-white text-2xl mb-3">
-            Trusted By Many Organizations and
-            <br />
-            Businesses
-          </h2>
-          <p className="text-gray-400 text-sm mb-12">
-            Join over 800 institutions and Organizations
-            <br />
-            and optimize your Software.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-4xl mx-auto">
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="bg-white p-8 rounded-2xl text-center">
-              <div className="text-5xl font-bold text-gray-900 mb-2">450+</div>
-              <div className="text-gray-600 text-sm">Clients</div>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }} className="bg-white p-8 rounded-2xl text-center">
-              <div className="text-5xl font-bold text-gray-900 mb-2">45k+</div>
-              <div className="text-gray-600 text-sm">users</div>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }} className="bg-white p-8 rounded-2xl text-center">
-              <div className="text-5xl font-bold text-gray-900 mb-2">100+</div>
-              <div className="text-gray-600 text-sm">Softwares shipped</div>
-            </motion.div>
-          </div>
-        </div>
-      </section> */}
 
       {/* Why Choose Us Section */}
       <section className="bg-[#06181E] dark:bg-[#050505] py-16">

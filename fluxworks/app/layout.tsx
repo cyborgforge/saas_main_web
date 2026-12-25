@@ -1,8 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 
-import { Anton, Outfit } from "next/font/google";
-
+import { Anton } from "next/font/google";
 
 import "./globals.css";
 import { PageShell } from "../components/page-shell";
@@ -13,16 +12,11 @@ const anton = Anton({
   subsets: ["latin"],
   variable: "--font-anton",
 });
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-});
 
 export const metadata: Metadata = {
   title: "Fluxworks",
   description:
     "We build scalable SaaS products for modern businesses. Pharmacy Management, Retail Suite, and Clinic Management solutions.",
-  generator: "v0.app",
   icons: {
     icon: "/onlylogo.png",
     shortcut: "/onlylogo.png",
@@ -37,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`font-sans antialiased ${anton.variable} ${outfit.variable}`}>
+      <body className={`font-sans antialiased ${anton.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <PageShell>{children}</PageShell>
         </ThemeProvider>

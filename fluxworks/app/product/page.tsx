@@ -18,7 +18,6 @@ export default function ProductPage() {
   ] as const;
 
   const [activeScreenIndex, setActiveScreenIndex] = useState(0);
-  const productGalleryRef = useRef<HTMLElement | null>(null);
   const autoPlayTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Auto-play gallery
@@ -385,10 +384,7 @@ export default function ProductPage() {
       </section>
 
       {/* Real Product Gallery */}
-      <section
-        ref={productGalleryRef}
-        className="relative bg-white dark:bg-[#050505]"
-      >
+      <section className="relative bg-white dark:bg-[#050505]">
         <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-2">
             Product Gallery
@@ -624,7 +620,6 @@ export default function ProductPage() {
                 <span className="text-2xl font-bold text-gray-900 dark:text-white">
                   Contact Us
                 </span>
-                {/* <span className="text-gray-500 text-sm"> /per month</span> */}
               </div>
               <div className="space-y-1.5 mb-6">
                 {[
@@ -677,7 +672,6 @@ export default function ProductPage() {
                 <span className="text-2xl font-bold text-white dark:text-gray-900">
                   Contact Us
                 </span>
-                {/* <span className="text-[#9CA3AF] text-sm"> /per month</span> */}
               </div>
               <div className="space-y-1.5 mb-6">
                 {[
@@ -730,7 +724,6 @@ export default function ProductPage() {
                 <span className="text-2xl font-bold text-gray-900 dark:text-white">
                   Contact Us
                 </span>
-                {/* <span className="text-gray-500 text-sm"> /custom</span> */}
               </div>
               <div className="space-y-1.5 mb-6">
                 {[
