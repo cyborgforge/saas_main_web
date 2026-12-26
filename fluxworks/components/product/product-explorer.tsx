@@ -133,7 +133,7 @@ export function ProductExplorer() {
             >
               <Icon className={`h-8 w-8 ${selected ? "text-cyan-300" : "text-[#0e5e7f] dark:text-cyan-300"}`} />
               <p className="mt-3 text-base font-semibold">{product.title}</p>
-              <p className={`mt-1 text-xs ${selected ? "text-white/70" : "text-gray-500 dark:text-gray-400"}`}>{product.summary}</p>
+              <p className={`mt-1 text-xs leading-5 ${selected ? "text-white/70" : "text-gray-500 dark:text-gray-400"}`}>{product.summary}</p>
             </button>
           );
         })}
@@ -159,7 +159,7 @@ export function ProductExplorer() {
           ))}
         </div>
         <div className="space-y-3 px-5 py-5">
-          <p className="text-sm leading-7 text-white/75">{active.description}</p>
+          <p className="text-sm leading-7 text-white/75">{active.summary}</p>
           <ul className="grid gap-2 sm:grid-cols-3">
             {active.points.map((point) => (
               <li key={point} className="border border-white/10 px-3 py-2 text-xs text-white/80">

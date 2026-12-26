@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  IconChain,
+  IconColdChain,
   IconDistribution,
+  IconOmnichannel,
   IconPharmacy,
   IconRetail,
   IconWarehouse,
+  IconChain,
 } from "@/components/home/icons";
 import { ProductExplorer } from "@/components/product/product-explorer";
+import { SuitePicker } from "@/components/product/suite-picker";
 import {
   CONTACT_DETAILS,
   LANDING_DOMAINS,
   LANDING_SOLUTIONS,
-  LANDING_SUITES,
   TRUST_POINTS,
   USAGE_STATS,
 } from "@/lib/content";
@@ -26,13 +28,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/product",
 });
 
-const SUITE_ICONS = {
-  retail: IconRetail,
-  automation: IconChain,
-  pharmacy: IconPharmacy,
-  warehouse: IconWarehouse,
-} as const;
-
 const SOLUTION_ICONS = {
   retail: IconRetail,
   chain: IconChain,
@@ -40,22 +35,17 @@ const SOLUTION_ICONS = {
   warehouse: IconWarehouse,
 } as const;
 
+const DOMAIN_ICONS = {
+  supermarket: IconRetail,
+  pharmacy: IconPharmacy,
+  "cold-chain": IconColdChain,
+  omnichannel: IconOmnichannel,
+} as const;
+
 const DEMO_STEPS = [
-  {
-    step: "01",
-    title: "Book a 20-minute demo",
-    detail: "An industry specialist walks through billing, warehouse, and GST on a live catalog.",
-  },
-  {
-    step: "02",
-    title: "Use your own SKU list",
-    detail: "The session runs on the organisation’s items, outlets, and tax setup.",
-  },
-  {
-    step: "03",
-    title: "Start with the apps you need",
-    detail: "Begin with POS or invoicing, then add warehouse, delivery, payroll, or consultation.",
-  },
+  { step: "01", title: "Book a 20-minute demo", chips: ["Billing", "Warehouse", "GST"] },
+  { step: "02", title: "Use your own SKU list", chips: ["Items", "Outlets", "Tax setup"] },
+  { step: "03", title: "Start with the apps you need", chips: ["POS", "Invoicing", "Add later"] },
 ] as const;
 
 export default function ProductPage() {
@@ -63,12 +53,12 @@ export default function ProductPage() {
     <div className="min-h-screen bg-white dark:bg-[#0a0a0a]">
       <section className="bg-[linear-gradient(180deg,#698f79_0%,#4a7e7c_30%,#2a6e7e_60%,#0e5e7f_100%)] pb-20 pt-32 dark:bg-[linear-gradient(180deg,#000000_0%,#1a1a1a_100%)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">Product catalog</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">Products</p>
           <h1 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-4 max-w-3xl text-4xl tracking-[-0.035em] text-white md:text-6xl">
             Eight apps for counters, warehouses, and clinics
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/85">
-            Each app posts to one shared ledger. Select a product to see the working screen, the capabilities, and the suite it belongs to. {CONTACT_DETAILS.priceLine}
+            ERP, POS billing, invoicing, warehouse, CRM, delivery, payroll, and online medical consultation. {CONTACT_DETAILS.priceLine}.
           </p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
             {USAGE_STATS.map((item) => (
@@ -88,7 +78,7 @@ export default function ProductPage() {
               href="#catalog"
               className="inline-flex border border-white/30 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
             >
-              Open the catalog
+              View products
             </a>
           </div>
         </div>
@@ -107,12 +97,12 @@ export default function ProductPage() {
 
       <section id="catalog" className="scroll-mt-28 bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Interactive catalog</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Products</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-3 max-w-2xl text-4xl tracking-[-0.035em] text-gray-900 dark:text-white">
-            Choose an app and inspect the working screen
+            Eight apps on one shared ledger
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
-            The catalog covers ERP, POS billing, invoicing, warehouse, CRM, delivery, payroll, and online medical consultation.
+            Start with POS or invoicing. Warehouse, delivery, payroll, and consultation can be added later without moving item, stock, or customer data.
           </p>
           <div className="mt-12">
             <ProductExplorer />
@@ -124,29 +114,13 @@ export default function ProductPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Suites</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-3 text-4xl tracking-[-0.035em] text-white">
-            Start with a suite, then add apps as branches grow
+            Retail, automation, pharmacy, and warehouse suites
           </h2>
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {LANDING_SUITES.map((suite) => {
-              const Icon = SUITE_ICONS[suite.id];
-              return (
-                <article key={suite.id} className="theme-card border border-white/10 bg-white/5 p-6 hover:border-cyan-300/50">
-                  <Icon className="h-8 w-8 text-cyan-300" />
-                  <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-4 text-2xl tracking-[-0.035em] text-white">
-                    {suite.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-cyan-300">{suite.summary}</p>
-                  <p className="mt-3 text-sm leading-7 text-white/70">{suite.description}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {suite.apps.map((app) => (
-                      <li key={app} className="border border-white/15 px-3 py-1 text-xs text-cyan-100">
-                        {app}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              );
-            })}
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70">
+            Each suite groups the apps a store, office, pharmacy, or warehouse needs on the same operating record.
+          </p>
+          <div className="mt-12">
+            <SuitePicker />
           </div>
         </div>
       </section>
@@ -166,7 +140,14 @@ export default function ProductPage() {
                   <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-4 text-2xl tracking-[-0.035em] text-gray-900 dark:text-white">
                     {solution.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">{solution.description}</p>
+                  <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">{solution.summary}</p>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {solution.chips.map((chip) => (
+                      <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
+                        {chip}
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               );
             })}
@@ -181,25 +162,36 @@ export default function ProductPage() {
             Supermarkets, pharmacy, cold-chain, and quick-commerce
           </h2>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {LANDING_DOMAINS.map((domain) => (
-              <article key={domain.id} className="theme-card overflow-hidden bg-white dark:bg-[#0f0f0f]">
-                <div className="relative h-44 w-full">
-                  <Image
-                    src={domain.image}
-                    alt={domain.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] text-2xl tracking-[-0.035em] text-gray-900 dark:text-white">
-                    {domain.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">{domain.description}</p>
-                </div>
-              </article>
-            ))}
+            {LANDING_DOMAINS.map((domain) => {
+              const Icon = DOMAIN_ICONS[domain.id];
+              return (
+                <article key={domain.id} className="theme-card overflow-hidden bg-white dark:bg-[#0f0f0f]">
+                  <div className="relative h-44 w-full">
+                    <Image
+                      src={domain.image}
+                      alt={domain.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <Icon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
+                    <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-4 text-2xl tracking-[-0.035em] text-gray-900 dark:text-white">
+                      {domain.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">{domain.summary}</p>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {domain.chips.map((chip) => (
+                        <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
+                          {chip}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -217,7 +209,13 @@ export default function ProductPage() {
                 <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-3 text-2xl tracking-[-0.035em] text-gray-900 dark:text-white">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">{item.detail}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {item.chips.map((chip) => (
+                    <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
@@ -230,7 +228,7 @@ export default function ProductPage() {
             See Fluxworks running on your own SKU catalog
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/70">
-            {CONTACT_DETAILS.demoLine} {CONTACT_DETAILS.priceLine}
+            {CONTACT_DETAILS.priceLine}
           </p>
           <Link
             href="/contact"

@@ -33,7 +33,7 @@ export function FrictionWidget() {
           Stop stitching together disconnected tools
         </h2>
         <p className="mt-4 max-w-md text-sm leading-7 text-gray-600 dark:text-gray-400">
-          Select the standalone tools the team currently juggles to see the weekly friction, then compare the counter before and after Fluxworks.
+          Separate billing, stock, GST, and dispatch tools add weekly reconciliation work and extra spend.
         </p>
       </div>
 

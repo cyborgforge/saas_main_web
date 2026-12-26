@@ -51,7 +51,7 @@ export function OperationsBoard() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">ERP operations</p>
         <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-white md:text-5xl">Document control across stock, tax, and cash</h2>
         <p className="mt-4 text-sm leading-7 text-white/70">
-          Select a GST invoice, goods receipt, inter-branch transfer, or delivery close to review how stock, ledger, and the next control are recorded.
+          GST invoices, goods receipts, transfers, and delivery close post stock, tax, and cash to the same ledger.
         </p>
       </div>
 

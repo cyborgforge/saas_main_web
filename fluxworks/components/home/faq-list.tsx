@@ -4,6 +4,10 @@ import { useState } from "react";
 import { FAQS } from "@/lib/content";
 import { IconChevron } from "./icons";
 
+function canHover() {
+  return typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
 export function FaqList() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -14,18 +18,30 @@ export function FaqList() {
         return (
           <div
             key={item.question}
-            onMouseEnter={() => setOpenIndex(index)}
-            onMouseLeave={() => setOpenIndex(null)}
+            onMouseEnter={() => {
+              if (canHover()) setOpenIndex(index);
+            }}
+            onMouseLeave={() => {
+              if (canHover()) setOpenIndex(null);
+            }}
             onPointerEnter={(event) => {
               if (event.pointerType === "mouse") setOpenIndex(index);
             }}
             onPointerLeave={(event) => {
               if (event.pointerType === "mouse") setOpenIndex(null);
             }}
-            onFocus={() => setOpenIndex(index)}
+            onFocus={(event) => {
+              const target = event.target as HTMLElement;
+              if (target.matches(":focus-visible")) setOpenIndex(index);
+            }}
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
                 setOpenIndex(null);
+              }
+            }}
+            onPointerUp={(event) => {
+              if (event.pointerType === "touch" || event.pointerType === "pen" || !canHover()) {
+                setOpenIndex((current) => (current === index ? null : index));
               }
             }}
           >
@@ -43,7 +59,7 @@ export function FaqList() {
             </button>
             <p
               className={`overflow-hidden text-sm leading-7 text-gray-600 transition-[max-height,opacity,padding] duration-200 dark:text-gray-400 ${
-                open ? "max-h-48 pb-5 opacity-100" : "max-h-0 pb-0 opacity-0"
+                open ? "max-h-64 pb-5 opacity-100" : "max-h-0 pb-0 opacity-0"
               }`}
             >
               {item.answer}

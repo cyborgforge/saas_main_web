@@ -15,9 +15,9 @@ export default function PrivacyPage() {
       <section className="bg-[linear-gradient(180deg,#698f79_0%,#4a7e7c_30%,#2a6e7e_60%,#0e5e7f_100%)] pb-20 pt-32 dark:bg-[linear-gradient(180deg,#000000_0%,#1a1a1a_100%)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">Privacy</p>
-          <h1 className="mt-4 max-w-3xl text-4xl text-white md:text-6xl">How Fluxworks uses contact details</h1>
+          <h1 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-4 max-w-3xl text-4xl tracking-[-0.035em] text-white md:text-6xl">How Fluxworks uses contact details</h1>
           <p className="mt-6 max-w-3xl text-base leading-8 text-white/85">
-            This page explains what the Fluxworks website collects when a visitor books a demonstration or writes to the team.
+            What the site collects when you book a demo or write to the team.
           </p>
         </div>
       </section>
@@ -26,14 +26,28 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-3xl space-y-8 px-4 sm:px-6">
           <div className="border border-slate-200 p-6 dark:border-gray-800">
             <h2 className="text-3xl text-gray-900 dark:text-white">What is collected</h2>
-            <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">
-              The contact form asks for name, business name, email, optional phone number, product interest, and a message. Those details are used to reply to the request.
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {["Name", "Business", "Email", "Phone", "Product", "Message"].map((chip) => (
+                <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
+                  {chip}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">
+              These details are used to reply to the request.
             </p>
           </div>
           <div className="border border-slate-200 p-6 dark:border-gray-800">
             <h2 className="text-3xl text-gray-900 dark:text-white">How it is used</h2>
-            <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">
-              Fluxworks uses the submission to schedule a live demonstration, answer a product question, or follow up on support. The website does not sell contact details and does not use them for advertising.
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {["Schedule a demo", "Answer a question", "Support follow-up"].map((chip) => (
+                <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
+                  {chip}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">
+              Contact details are not sold and are not used for advertising.
             </p>
           </div>
           <div className="border border-slate-200 p-6 dark:border-gray-800">

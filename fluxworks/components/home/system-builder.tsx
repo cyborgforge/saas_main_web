@@ -70,10 +70,10 @@ export function SystemBuilder() {
       <div className="mb-8 max-w-2xl">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Build your system</p>
         <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-          Select the suite that matches the organisation
+          Suites for retail, automation, pharmacy, and warehouse
         </h2>
         <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">
-          Start from retail solutions, business automation, the pharmacy management suite, or the warehouse management suite, then add or remove products.
+          Retail starts with POS, invoicing, and CRM. Pharmacy adds batch stock and consultation. Warehouse adds ERP, delivery, and payroll.
         </p>
       </div>
 

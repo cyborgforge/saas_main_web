@@ -58,6 +58,10 @@ export function SiteHeader() {
     setMounted(true);
   }, []);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
@@ -75,7 +79,7 @@ export function SiteHeader() {
             width={180}
             height={64}
             className="h-16 w-auto object-contain"
-            style={{ marginTop: "-8px", marginBottom: "-8px" }}
+            style={{ width: "auto", height: "auto", marginTop: "-8px", marginBottom: "-8px" }}
             priority
           />
         </div>
@@ -161,6 +165,7 @@ export function SiteHeader() {
                 width={140}
                 height={32}
                 className="h-8 w-auto object-contain"
+                style={{ width: "auto", height: "auto" }}
                 priority
               />
             </Link>
@@ -237,7 +242,7 @@ export function SiteHeader() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="relative z-10 mt-3 block w-full bg-black text-[14px] font-medium text-white px-4 py-2 rounded-full border border-black hover:bg-black/90 transition-colors text-center dark:bg-white dark:text-gray-900 dark:border-white/70 dark:hover:bg-white"
               >
-                Book now
+                Book a Demo
               </Link>
             </div>
           )}

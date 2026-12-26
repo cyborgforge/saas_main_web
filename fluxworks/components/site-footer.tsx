@@ -15,7 +15,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr]">
           <div>
             <Link href="/" className="inline-flex items-center">
-              <Image src="/logo1.png" alt="Fluxworks" width={160} height={40} className="h-10 w-auto object-contain" />
+              <Image src="/logo1.png" alt="Fluxworks" width={160} height={40} className="h-10 w-auto object-contain" style={{ width: "auto", height: "auto" }} />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
               SaaS products for stores, pharmacies, warehouses, and clinic operations.

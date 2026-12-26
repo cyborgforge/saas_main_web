@@ -3,7 +3,7 @@ export const TRUST_POINTS = [
   { id: "offline", label: "Offline-First Billing", detail: "Auto-sync on reconnect" },
   { id: "access", label: "Role-Based Access", detail: "Outlet and bin permissions" },
   { id: "support", label: "24×7 Support", detail: "Phone, WhatsApp, and onsite" },
-  { id: "sync", label: "Unified ecosystem", detail: "8 apps, 1 shared ledger" },
+  { id: "sync", label: "Seamless integration", detail: "Between our app ecosystem" },
 ] as const;
 
 export const LANDING_PRODUCTS = [
@@ -11,7 +11,7 @@ export const LANDING_PRODUCTS = [
     id: "erp",
     title: "ERP",
     description: "Unified double-entry accounting, multi-location stock ledgers, purchasing, and role-based operations.",
-    summary: "Accounting, stock, and purchasing",
+    summary: "Unified double-entry accounting, multi-location stock ledgers, purchasing, and role-based operations.",
     points: ["Double-entry books", "Multi-location stock ledgers", "Role-based operations"],
     badge: "Included in Growth Plan",
   },
@@ -19,7 +19,7 @@ export const LANDING_PRODUCTS = [
     id: "pos",
     title: "POS billing app",
     description: "Fast barcode and UPI QR checkout with offline-first billing that prints thermal receipts during internet outages and syncs automatically once back online. Loyalty and WhatsApp e-bills stay on the same invoice.",
-    summary: "Offline barcode checkout",
+    summary: "Fast barcode checkout with offline-first billing that syncs automatically once back online.",
     points: ["Barcode and UPI QR checkout", "Offline thermal receipts", "WhatsApp e-bills"],
     badge: "Windows · Android · iPad",
   },
@@ -27,7 +27,7 @@ export const LANDING_PRODUCTS = [
     id: "invoice",
     title: "Complete Invoicing app",
     description: "GST-ready invoicing, e-invoices, e-way bills, credit/debit notes, and payment tracking with WhatsApp reminders.",
-    summary: "GST invoices and e-way bills",
+    summary: "GST-ready invoicing, e-invoices, credit/debit notes, and automated payment tracking.",
     points: ["E-invoice and e-way bills", "Credit and debit notes", "Payment reminders"],
     badge: "IRP Direct Sync",
   },
@@ -35,7 +35,7 @@ export const LANDING_PRODUCTS = [
     id: "warehouse",
     title: "Warehouse management software",
     description: "Bin-level tracking, GRNs, pick-pack-ship workflows, and batch/serial allocation across sites.",
-    summary: "Bins, GRNs, and dispatch",
+    summary: "Bin-level tracking, GRNs, pick-pack-ship workflows, and batch/serial allocation across sites.",
     points: ["Bin-level tracking", "GRN and pick-pack-ship", "Batch and serial allocation"],
     badge: "Handheld RF Ready",
   },
@@ -43,7 +43,7 @@ export const LANDING_PRODUCTS = [
     id: "crm",
     title: "CRM",
     description: "Track leads, quotations, follow-ups, and repeat orders tied directly to customer purchase history, with WhatsApp follow-up.",
-    summary: "Leads, quotes, and repeat orders",
+    summary: "Track leads, quotations, follow-ups, and repeat orders tied directly to customer purchase history.",
     points: ["Lead and quotation tracking", "Repeat-order follow-up", "WhatsApp reminders"],
     badge: "WhatsApp Integrated",
   },
@@ -51,7 +51,7 @@ export const LANDING_PRODUCTS = [
     id: "delivery",
     title: "Smart Delivery App",
     description: "Dispatch orders, track riders live, capture proof of delivery, and reconcile COD automatically.",
-    summary: "Dispatch, proof, and COD",
+    summary: "Dispatch orders, track riders live, capture proof of delivery, and reconcile COD automatically.",
     points: ["Live rider tracking", "Proof of delivery", "COD reconciliation"],
     badge: "Rider Android App",
   },
@@ -59,7 +59,7 @@ export const LANDING_PRODUCTS = [
     id: "payroll",
     title: "HR and Payroll",
     description: "Automated attendance, shifts, statutory payroll for PF, ESIC, and PT, and direct ledger posting for multi-branch teams.",
-    summary: "Attendance and statutory payroll",
+    summary: "Automated attendance, shifts, statutory payroll, and direct ledger posting, built for multi-branch teams.",
     points: ["Attendance and shifts", "PF, ESIC, and PT", "Ledger posting"],
     badge: "Biometric Sync",
   },
@@ -67,7 +67,7 @@ export const LANDING_PRODUCTS = [
     id: "consult",
     title: "Online medical consultation app",
     description: "Online medical consultation, digital prescriptions, and routing to the pharmacy counter on the same customer and operating record.",
-    summary: "Consults routed to pharmacy",
+    summary: "Online consultation, digital prescriptions, and routing to the pharmacy counter on the same customer record.",
     points: ["Online consultation", "Digital prescriptions", "Pharmacy counter routing"],
     badge: "ABDM Ready",
   },
@@ -77,28 +77,28 @@ export const LANDING_SUITES = [
   {
     id: "retail",
     title: "Retail solutions",
-    summary: "POS, invoicing, and CRM",
+    summary: "POS billing, invoicing, and CRM for single stores and departmental floors.",
     apps: ["POS billing app", "Complete Invoicing app", "CRM"],
     description: "POS billing, complete invoicing, and CRM for single stores and departmental floors that need checkout, GST, and repeat-customer follow-up on one ledger.",
   },
   {
     id: "automation",
     title: "Business automation",
-    summary: "ERP, CRM, and payroll",
+    summary: "ERP, CRM, and payroll for accounting, follow-up, and statutory payroll on one record.",
     apps: ["ERP", "CRM", "HR and Payroll"],
     description: "ERP, CRM, and payroll for teams that need accounting, purchasing follow-up, and statutory payroll without moving data between separate tools.",
   },
   {
     id: "pharmacy",
     title: "Pharmacy management suite",
-    summary: "POS, batch stock, and consults",
+    summary: "POS, batch stock, and consultation so clinic prescriptions reach the pharmacy counter.",
     apps: ["POS billing app", "Complete Invoicing app", "Warehouse management software", "Online medical consultation app"],
     description: "POS, invoicing, warehouse batch control, and online medical consultation, so clinic prescriptions can route to the pharmacy counter.",
   },
   {
     id: "warehouse",
     title: "Warehouse management suite",
-    summary: "ERP, warehouse, delivery, payroll",
+    summary: "ERP, warehouse, delivery, and payroll for distribution hubs and high-volume fulfilment.",
     apps: ["ERP", "Warehouse management software", "Smart Delivery App", "HR and Payroll"],
     description: "ERP, warehouse, smart delivery, and payroll for distribution hubs and high-volume fulfilment sites with dispatch and COD close.",
   },
@@ -108,21 +108,29 @@ export const LANDING_SOLUTIONS = [
   {
     id: "retail",
     title: "Retail",
+    summary: "Built for single-store fast barcode checkout, offline-first sync, GST filing, customer loyalty, and inventory management.",
+    chips: ["Barcode checkout", "Offline sync", "GST filing"],
     description: "Fast barcode checkout, offline-first sync, GST filing, customer loyalty, and live inventory management.",
   },
   {
     id: "chain",
     title: "Chain of outlets",
+    summary: "Centralized price lists, inter-branch stock transfers, outlet-scoped role-based access, and consolidated P&L.",
+    chips: ["Central prices", "Stock transfers", "Outlet roles"],
     description: "Centralized price lists, inter-branch stock transfers, outlet-scoped role-based access, and consolidated P&L.",
   },
   {
     id: "distribution",
     title: "Multi storage and distribution",
+    summary: "Built for distributors managing backrooms, regional hubs, and transit stock using ERP, warehouse management, and the Smart Delivery App.",
+    chips: ["Backrooms", "Regional hubs", "Transit stock"],
     description: "Built for distributors managing backrooms, regional hubs, and transit stock using ERP, Warehouse Management Software, and the Smart Delivery App.",
   },
   {
     id: "warehouse",
     title: "Enterprise warehouse",
+    summary: "Built for high-volume facilities requiring putaway, QC, quarantine, picking, dispatch, role-based access, and full audit trails.",
+    chips: ["Putaway and QC", "Quarantine", "Audit trails"],
     description: "Built for high-volume facilities requiring multi-stage workflows (putaway, QC, quarantine, picking, dispatch), granular Role-Based Access, and full audit trails.",
   },
 ] as const;
@@ -131,6 +139,8 @@ export const LANDING_DOMAINS = [
   {
     id: "supermarket",
     title: "Supermarkets and Departmental Stores",
+    summary: "Fast counter checkout, barcode pricing, loyalty and CRM, GST returns, and automated replenishment across branches.",
+    chips: ["Weighing scales", "Loyalty", "Min/max stock"],
     description: "Fast counter checkout, barcode and weighing-scale billing, loyalty/CRM, GST returns, and min/max replenishment across branches, so weekend rush queues keep moving.",
     points: ["Weighing scale sync for barcode and loose-item billing", "Min/max stock triggers per aisle"],
     image: "/domain-retail.jpg",
@@ -139,6 +149,8 @@ export const LANDING_DOMAINS = [
   {
     id: "pharmacy",
     title: "Pharmacy",
+    summary: "Batch and expiry FEFO tracking, cold-storage and quarantine stock states, schedule drug compliance logs, and substitute lookup.",
+    chips: ["FEFO batches", "Quarantine stock", "Schedule H/H1"],
     description: "Batch and expiry (FEFO) tracking, cold-storage/quarantine stock states, Schedule H/H1 compliance logs, and salt-matched substitute lookup.",
     image: "/domain-operations.jpg",
     alt: "Pharmacy and warehouse stock control on the operating floor",
@@ -146,6 +158,8 @@ export const LANDING_DOMAINS = [
   {
     id: "cold-chain",
     title: "Cold-Chain & Perishables (Food, Dairy, Floral)",
+    summary: "Temperature-zone states, shelf-life decay alerts, and rapid-dispatch routing where hours matter more than SKUs.",
+    chips: ["Temp zones", "Shelf-life alerts", "Rapid dispatch"],
     description: "Temperature-zone states, shelf-life decay alerts, and rapid-dispatch routing where hours matter more than SKUs.",
     image: "/domain-operations.jpg",
     alt: "Cold-chain and perishable stock handling in a warehouse",
@@ -153,6 +167,8 @@ export const LANDING_DOMAINS = [
   {
     id: "omnichannel",
     title: "Omnichannel & Quick-Commerce Micro-Fulfillment",
+    summary: "Dark-store stock reservations, real-time rider handoffs, and unified online and offline inventory locks.",
+    chips: ["Dark-store reserve", "Rider handoff", "Online/offline stock"],
     description: "Dark-store stock reservations, real-time rider handoffs, and unified online/offline inventory locks.",
     image: "/domain-retail.jpg",
     alt: "Omnichannel operations team reviewing live order and inventory activity",
@@ -161,20 +177,28 @@ export const LANDING_DOMAINS = [
 
 export const USES = [
   {
+    id: "stores",
     title: "Single stores and departmental floors",
-    detail: "Counter billing, inventory, loyalty, and GST filing for supermarket and retail operations.",
+    summary: "Counter billing, inventory, loyalty, and GST returns for a single store or departmental floor.",
+    chips: ["Counter billing", "Inventory", "Loyalty"],
   },
   {
+    id: "chains",
     title: "Outlet chains",
-    detail: "Central pricing, transfers, and consolidated reporting across branches.",
+    summary: "Central prices, stock transfers, outlet roles, and branch profit and loss for outlet chains.",
+    chips: ["Central prices", "Transfers", "Branch P&L"],
   },
   {
+    id: "pharmacy",
     title: "Pharmacies and clinics",
-    detail: "FEFO batch control, Schedule H/H1 logs, and consultation workflows that can route to the pharmacy counter.",
+    summary: "FEFO batches, Schedule H logs, and clinic consults routed to the pharmacy counter.",
+    chips: ["FEFO batches", "Schedule H/H1", "Clinic routing"],
   },
   {
+    id: "hubs",
     title: "Distribution hubs and warehouses",
-    detail: "Bin control, dispatch, and audit trails for high-volume fulfilment sites.",
+    summary: "Bin control, dispatch, and audit trails for distribution hubs and warehouses.",
+    chips: ["Bin control", "Dispatch", "Audit trails"],
   },
 ] as const;
 
@@ -198,6 +222,33 @@ export const AI_ALERT =
 
 export const AI_CHIPS = ["Expiry alerts", "GSTR-2B match", "Auto-reorder"] as const;
 
+export const AI_FEATURES = [
+  {
+    id: "fefo",
+    title: "FEFO expiry radar",
+    summary: "Flag slow batches 60 days ahead",
+    alert: "14 pharmacy batches expire within 30 days across Pune and Nashik.",
+  },
+  {
+    id: "reorder",
+    title: "Smart replenishment",
+    summary: "Forecast festival and weekend demand",
+    alert: "Kaveri Mart weekend demand is 18% above the current transfer plan.",
+  },
+  {
+    id: "gst",
+    title: "GSTR-2B match",
+    summary: "Catch invoice mismatches before filing",
+    alert: "6 purchase invoices do not match GSTR-2B for the current period.",
+  },
+  {
+    id: "cold",
+    title: "Cold-chain drift",
+    summary: "Spot temperature exceptions before dispatch",
+    alert: "Dairy bay 2 drifted above the set temperature for 22 minutes.",
+  },
+] as const;
+
 export const COMPANY_ABOUT = {
   heading: "Built in Tamil Nadu. Engineered for every Indian pin code.",
   body: "Founded in 2021 by retail engineers and chartered accountants, Fluxworks is an independent, bootstrapped team of 180+ specialists across Bengaluru, Pune, and Hyderabad. Fluxworks does not sell ads or monetize supplier data. The work is keeping counters, warehouses, and ledgers running.",
@@ -205,8 +256,15 @@ export const COMPANY_ABOUT = {
 
 export const LANDING_ABOUT = {
   heading: "Built in Tamil Nadu",
-  body: "Fluxworks builds SaaS for retail, pharmacy, warehouse, and clinic operations. The company story, team, and operating principles are on the About page.",
+  body: "Founded in 2021, Fluxworks builds SaaS for retail, pharmacy, warehouse, and clinic operations from Tamil Nadu. The team keeps counters, warehouses, and ledgers running, without ads or supplier-data sales.",
 } as const;
+
+export const COMPANY_FACTS = [
+  { value: "2021", label: "Founded" },
+  { value: "180+", label: "Specialists" },
+  { value: "3 cities", label: "Bengaluru, Pune, Hyderabad" },
+  { value: "Tamil Nadu", label: "Registered office" },
+] as const;
 
 export const CONTACT_DETAILS = {
   supportEmail: "support@fluxwork.in",
@@ -240,19 +298,23 @@ export const REVIEW_SCORES = [
 export const VALUES = [
   {
     title: "Zero data lock-in",
-    detail: "Export the complete item master, GST ledgers, and customer history in open CSV or JSON anytime.",
+    detail: "Export item master, GST ledgers, and customer history anytime.",
+    chips: ["CSV", "JSON", "Full history"],
   },
   {
     title: "Honest rupee pricing",
-    detail: "No hidden per-invoice fees, surprise renewal hikes, or mandatory third-party hardware lock-ins.",
+    detail: "From ₹999/mo per outlet. No hidden invoice fees.",
+    chips: ["No invoice fees", "No hardware lock-in"],
   },
   {
     title: "Privacy-first ledger",
-    detail: "Supplier margins and customer lists stay encrypted in Mumbai and Hyderabad data centres.",
+    detail: "Supplier margins and customer lists stay encrypted in India.",
+    chips: ["Mumbai", "Hyderabad"],
   },
   {
     title: "Multilingual 24×7 care",
-    detail: "Product specialists on phone and WhatsApp in English, Hindi, Marathi, Tamil, Telugu, and Gujarati.",
+    detail: "Phone and WhatsApp support in six Indian languages.",
+    chips: ["English", "Hindi", "Tamil", "Telugu"],
   },
 ] as const;
 

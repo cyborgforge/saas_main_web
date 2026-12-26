@@ -32,7 +32,10 @@ export async function POST(request: Request) {
     const emailPass = process.env.EMAIL_PASS;
     if (!emailUser || !emailPass) {
       console.error("Contact email is not configured");
-      return NextResponse.json({ error: "Contact email is not configured on the server." }, { status: 500 });
+      return NextResponse.json(
+        { error: "Contact email is not configured on the server. Write to support@fluxwork.in." },
+        { status: 503 },
+      );
     }
 
     const transporter = nodemailer.createTransport({

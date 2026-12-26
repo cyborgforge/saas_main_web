@@ -17,7 +17,7 @@ export function PosPreview() {
           POS billing app
         </h2>
         <p className="mt-4 max-w-lg text-sm leading-7 text-gray-600 dark:text-gray-400">
-          Fast barcode checkout with offline-first billing that keeps printing thermal receipts during internet outages and syncs automatically once back online.
+          Fast barcode checkout with offline-first billing that syncs automatically once back online.
         </p>
         <ul className="mt-6 space-y-3">
           {POINTS.map((point) => (

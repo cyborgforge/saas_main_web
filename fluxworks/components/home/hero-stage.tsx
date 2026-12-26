@@ -13,7 +13,7 @@ export function HeroStage() {
           One operating system for Indian retail, pharmacy, and distribution
         </h1>
         <p className="mt-6 max-w-lg text-[15px] leading-7 text-white/82">
-          Run offline-first POS billing, GST-ready ERP, bin-level warehouse stock, smart rider dispatch, and AI forecasting from a single unified ledger.
+          Offline-first POS, GST-ready invoicing, warehouse stock, rider dispatch, and AI forecasting on one ledger.
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
           {USAGE_STATS.map((item) => (

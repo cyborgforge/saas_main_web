@@ -10,7 +10,7 @@ const STEPS = [
     id: "billing",
     time: "00:00",
     title: "Offline POS bill",
-    copy: "A barcode bill is issued at the counter, including GST, stock update, and offline continuity.",
+    copy: "Barcode bill, GST, and stock update at the counter.",
     image: "/domain-retail.jpg",
     alt: "Operations team reviewing live user and outlet activity",
   },
@@ -18,7 +18,7 @@ const STEPS = [
     id: "warehouse",
     time: "00:55",
     title: "FEFO and bin pick",
-    copy: "Warehouse fulfilment follows FEFO allocation, bin control, and dispatch on the same stock record.",
+    copy: "FEFO pick, bin control, and dispatch.",
     image: "/domain-operations.jpg",
     alt: "Warehouse associate scanning stock against a live fulfilment view",
   },
@@ -26,7 +26,7 @@ const STEPS = [
     id: "delivery",
     time: "01:50",
     title: "Rider COD sync",
-    copy: "The Smart Delivery App closes proof of delivery and reconciles COD against the original invoice.",
+    copy: "Proof of delivery and COD close.",
     image: "/domain-retail.jpg",
     alt: "Delivery operations team reviewing live order and dispatch activity",
   },
@@ -109,7 +109,7 @@ export function DemoWalkthrough() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Demo video</p>
           <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-3xl text-gray-900 dark:text-white">See a barcode bill update warehouse stock and dispatch a rider</h3>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
-            The walkthrough covers offline POS billing, FEFO bin pick, and rider COD sync. A live demonstration then runs the same flow on the organisation’s own SKU catalog.
+            Offline POS, FEFO pick, and rider COD. The live demo then runs on your SKU catalog.
           </p>
         </div>
         <Link

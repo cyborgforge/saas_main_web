@@ -43,7 +43,9 @@ export default function ContactPage() {
         payload.error ||
           (res.status === 429
             ? "Too many requests. Please wait a few minutes and try again."
-            : "The message could not be sent. Please try again."),
+            : res.status === 503
+              ? "The contact form is unavailable. Write to support@fluxwork.in."
+              : "The message could not be sent. Please try again."),
       );
       setStatus("error");
     } catch {
@@ -61,7 +63,7 @@ export default function ContactPage() {
             Book a 20-minute live demo
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/85">
-            {CONTACT_DETAILS.demoLine} {CONTACT_DETAILS.priceLine}. {CONTACT_DETAILS.supportLine}
+            {CONTACT_DETAILS.priceLine}. {CONTACT_DETAILS.supportLine}
           </p>
         </div>
       </section>

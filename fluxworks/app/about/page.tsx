@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IconAward } from "@/components/home/icons";
-import { AWARDS, COMPANY_ABOUT, CONTACT_DETAILS, VALUES } from "@/lib/content";
+import { AWARDS, COMPANY_ABOUT, COMPANY_FACTS, CONTACT_DETAILS, VALUES } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -25,7 +25,22 @@ export default function AboutPage() {
           <h1 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-4 max-w-3xl text-4xl tracking-[-0.035em] text-white md:text-6xl">
             {about.heading}
           </h1>
-          <p className="mt-6 max-w-3xl text-base leading-8 text-white/85">{about.body}</p>
+          <p className="mt-6 max-w-3xl text-base leading-8 text-white/85">
+            {about.body}
+          </p>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-white dark:border-gray-800 dark:bg-[#0a0a0a]">
+        <div className="mx-auto grid max-w-7xl gap-px bg-slate-200 dark:bg-gray-800 sm:grid-cols-2 lg:grid-cols-4">
+          {COMPANY_FACTS.map((item) => (
+            <div key={item.label} className="bg-white px-5 py-8 dark:bg-[#0a0a0a]">
+              <p className="[font-family:var(--font-display),var(--font-inter),sans-serif] text-3xl tracking-[-0.035em] text-gray-900 dark:text-white">
+                {item.value}
+              </p>
+              <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{item.label}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -42,7 +57,14 @@ export default function AboutPage() {
                 <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-2 text-2xl tracking-[-0.035em] text-gray-900 dark:text-white">
                   {value.title}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">{value.detail}</p>
+                <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">{value.detail}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {value.chips.map((chip) => (
+                    <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
