@@ -29,7 +29,6 @@ import {
   IconSync,
   IconWarehouse,
 } from "@/components/home/icons";
-import { OperationsBoard } from "@/components/home/operations-board";
 import { PosPreview } from "@/components/home/pos-preview";
 import { Reveal } from "@/components/home/reveal";
 import { SystemBuilder } from "@/components/home/system-builder";
@@ -46,7 +45,6 @@ import {
   SECTION_LINKS,
   TRUST_POINTS as TRUST_POINT_COPY,
   USAGE_STATS,
-  USES,
   VALUES,
 } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
@@ -91,13 +89,6 @@ const DOMAIN_ICONS = {
   pharmacy: IconPharmacy,
   "cold-chain": IconColdChain,
   omnichannel: IconOmnichannel,
-} as const;
-
-const USE_ICONS = {
-  stores: IconRetail,
-  chains: IconChain,
-  pharmacy: IconPharmacy,
-  hubs: IconDistribution,
 } as const;
 
 const TRUST_POINTS = TRUST_POINT_COPY.map((item) => ({
@@ -240,88 +231,85 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <OperationsBoard />
-        </div>
-      </section>
-
       <section id="solutions" className="scroll-mt-28 bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Solutions</p>
-            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-gray-900 dark:text-white md:text-5xl">
-              Built for a single counter or a 40-branch cold-chain network
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Who Fluxworks is for</p>
+            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-3xl text-4xl text-gray-900 dark:text-white md:text-5xl">
+              Scale and industry on the same operating record
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
-              Retail, outlet chains, distribution, and enterprise warehouses.
+              Solutions cover store, chain, distribution, and warehouse scale. Use cases cover supermarket, pharmacy, cold-chain, and quick-commerce operations.
             </p>
           </Reveal>
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            {SOLUTIONS.map((solution, index) => {
-              const Icon = solution.icon;
-              return (
-                <Reveal key={solution.title} delay={index * 0.04}>
-                  <article className="theme-card border border-slate-200 p-6 hover:border-[#0e5e7f] dark:border-gray-800 dark:hover:border-cyan-300">
-                    <div className="flex items-center gap-3">
-                      <Icon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
-                      <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-2xl text-gray-900 dark:text-white">{solution.title}</h3>
-                    </div>
-                    <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">{solution.summary}</p>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {solution.chips.map((chip) => (
-                        <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
-                          {chip}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
-      <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Product use cases</p>
-            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">
-              Supermarkets, pharmacy, cold-chain, and quick-commerce
-            </h2>
-          </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {DOMAINS.map((domain, index) => {
-              const Icon = domain.icon;
-              return (
-                <Reveal key={domain.title} delay={index * 0.04}>
-                  <article className="theme-card overflow-hidden bg-white dark:bg-[#0f0f0f]">
-                    <div className="relative h-44 w-full">
-                      <Image
-                        src={domain.image}
-                        alt={domain.alt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="p-6">
-                      <Icon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
-                      <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-4 text-2xl text-gray-900 dark:text-white">{domain.title}</h3>
-                      <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">{domain.summary}</p>
+          <div className="mt-12">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Solutions</p>
+            <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-2xl text-gray-900 dark:text-white">
+              Built for a single counter or a 40-branch network
+            </h3>
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
+              {SOLUTIONS.map((solution, index) => {
+                const Icon = solution.icon;
+                return (
+                  <Reveal key={solution.title} delay={index * 0.04}>
+                    <article className="theme-card border border-slate-200 p-6 hover:border-[#0e5e7f] dark:border-gray-800 dark:hover:border-cyan-300">
+                      <div className="flex items-center gap-3">
+                        <Icon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
+                        <h4 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-2xl text-gray-900 dark:text-white">{solution.title}</h4>
+                      </div>
+                      <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">{solution.summary}</p>
                       <ul className="mt-4 flex flex-wrap gap-2">
-                        {domain.chips.map((chip) => (
+                        {solution.chips.map((chip) => (
                           <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
                             {chip}
                           </li>
                         ))}
                       </ul>
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
+                    </article>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-16">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Product use cases</p>
+            <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-2xl text-gray-900 dark:text-white">
+              Supermarkets, pharmacy, cold-chain, and quick-commerce
+            </h3>
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              {DOMAINS.map((domain, index) => {
+                const Icon = domain.icon;
+                return (
+                  <Reveal key={domain.title} delay={index * 0.04}>
+                    <article className="theme-card overflow-hidden border border-slate-200 dark:border-gray-800">
+                      <div className="relative h-44 w-full">
+                        <Image
+                          src={domain.image}
+                          alt={domain.alt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className="p-6">
+                        <Icon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
+                        <h4 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-4 text-2xl text-gray-900 dark:text-white">{domain.title}</h4>
+                        <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">{domain.summary}</p>
+                        <ul className="mt-4 flex flex-wrap gap-2">
+                          {domain.chips.map((chip) => (
+                            <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
+                              {chip}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </article>
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -349,25 +337,6 @@ export default function Home() {
                 <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{item.label}</p>
               </div>
             ))}
-          </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {USES.map((item) => {
-              const Icon = USE_ICONS[item.id];
-              return (
-                <div key={item.title} className="theme-card border border-slate-200 p-6 hover:border-[#0e5e7f] dark:border-gray-800 dark:hover:border-cyan-300">
-                  <Icon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
-                  <p className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-4 text-2xl text-gray-900 dark:text-white">{item.title}</p>
-                  <p className="mt-2 text-sm leading-7 text-gray-600 dark:text-gray-400">{item.summary}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {item.chips.map((chip) => (
-                      <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
-                        {chip}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
           </div>
           <div className="mt-8 flex flex-col gap-4 border border-slate-200 p-6 dark:border-gray-800 md:flex-row md:items-center md:justify-between">
             <div>

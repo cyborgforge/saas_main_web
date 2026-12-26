@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { BUILDER_BUSINESSES, BUILDER_MODULES } from "@/lib/content";
 import {
+  IconConsult,
   IconCrm,
   IconDelivery,
   IconErp,
@@ -12,7 +13,6 @@ import {
   IconPos,
   IconRetail,
   IconWarehouse,
-  IconConsult,
 } from "./icons";
 
 const BUSINESS_ICONS = {
@@ -46,24 +46,8 @@ const MODULES = BUILDER_MODULES.map((item) => ({
 export function SystemBuilder() {
   const [businessId, setBusinessId] = useState<(typeof BUSINESSES)[number]["id"]>("retail");
   const business = BUSINESSES.find((item) => item.id === businessId) ?? BUSINESSES[0];
-  const [selected, setSelected] = useState<string[]>([...business.modules]);
-
-  const chosen = useMemo(
-    () => MODULES.filter((module) => selected.includes(module.id)),
-    [selected],
-  );
-
-  function chooseBusiness(id: (typeof BUSINESSES)[number]["id"]) {
-    const next = BUSINESSES.find((item) => item.id === id) ?? BUSINESSES[0];
-    setBusinessId(next.id);
-    setSelected([...next.modules]);
-  }
-
-  function toggleModule(id: string) {
-    setSelected((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
-    );
-  }
+  const chosen = MODULES.filter((module) => business.modules.some((id) => id === module.id));
+  const BusinessIcon = business.icon;
 
   return (
     <div>
@@ -73,7 +57,7 @@ export function SystemBuilder() {
           Suites for retail, automation, pharmacy, and warehouse
         </h2>
         <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">
-          Retail starts with POS, invoicing, and CRM. Pharmacy adds batch stock and consultation. Warehouse adds ERP, delivery, and payroll.
+          Choose the operating suite for the outlet. Recommended apps stay on one ledger.
         </p>
       </div>
 
@@ -85,7 +69,8 @@ export function SystemBuilder() {
             <button
               key={item.id}
               type="button"
-              onClick={() => chooseBusiness(item.id)}
+              onClick={() => setBusinessId(item.id)}
+              aria-pressed={active}
               className={`inline-flex items-center gap-2 border px-4 py-2.5 text-sm ${
                 active
                   ? "border-[#0a1922] bg-[#0a1922] text-white"
@@ -99,48 +84,36 @@ export function SystemBuilder() {
         })}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="grid gap-3 sm:grid-cols-2">
-          {MODULES.map((module) => {
-            const Icon = module.icon;
-            const on = selected.includes(module.id);
-            return (
-              <button
-                key={module.id}
-                type="button"
-                onClick={() => toggleModule(module.id)}
-                className={`border p-4 text-left transition-colors ${
-                  on
-                    ? "border-[#0e5e7f] bg-[#A4C8FF]/45 dark:border-cyan-300 dark:bg-[#0f0f0f]"
-                    : "border-slate-200 bg-white dark:border-gray-800 dark:bg-[#0f0f0f]"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <Icon className="h-7 w-7 text-[#0e5e7f] dark:text-cyan-300" />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">
-                    {on ? "Included" : "Add"}
-                  </span>
-                </div>
-                <p className="mt-4 text-sm font-semibold text-gray-900 dark:text-white">{module.label}</p>
-                <p className="mt-1 text-xs leading-5 text-gray-600 dark:text-gray-400">{module.detail}</p>
-              </button>
-            );
-          })}
+      <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="border border-slate-200 p-6 dark:border-gray-800">
+          <div className="flex items-center gap-3">
+            <BusinessIcon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
+            <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-3xl text-gray-900 dark:text-white">
+              {business.label}
+            </h3>
+          </div>
+          <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">{business.summary}</p>
+          <p className="mt-6 text-sm text-gray-600 dark:text-gray-400">
+            {chosen.length} recommended apps for this suite. Start with these, then add warehouse, delivery, payroll, or consultation later.
+          </p>
         </div>
 
         <div className="border border-slate-200 bg-[#06181E] p-6 text-white dark:border-gray-800">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Recommended modules</p>
-          <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-3xl">{business.label}</h3>
-          <p className="mt-3 text-sm leading-6 text-white/70">
-            {chosen.length} selected products for this operating model.
-          </p>
           <ol className="mt-6 space-y-3">
-            {chosen.map((module, index) => (
-              <li key={module.id} className="flex items-center gap-3 border-t border-white/10 pt-3 text-sm">
-                <span className="text-cyan-300">{String(index + 1).padStart(2, "0")}</span>
-                {module.label}
-              </li>
-            ))}
+            {chosen.map((module, index) => {
+              const Icon = module.icon;
+              return (
+                <li key={module.id} className="flex items-start gap-3 border-t border-white/10 pt-3 text-sm">
+                  <span className="text-cyan-300">{String(index + 1).padStart(2, "0")}</span>
+                  <Icon className="mt-0.5 h-5 w-5 text-cyan-300" />
+                  <span>
+                    <span className="block font-semibold">{module.label}</span>
+                    <span className="mt-1 block text-xs leading-5 text-white/65">{module.detail}</span>
+                  </span>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>

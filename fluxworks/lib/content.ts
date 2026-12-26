@@ -175,33 +175,6 @@ export const LANDING_DOMAINS = [
   },
 ] as const;
 
-export const USES = [
-  {
-    id: "stores",
-    title: "Single stores and departmental floors",
-    summary: "Counter billing, inventory, loyalty, and GST returns for a single store or departmental floor.",
-    chips: ["Counter billing", "Inventory", "Loyalty"],
-  },
-  {
-    id: "chains",
-    title: "Outlet chains",
-    summary: "Central prices, stock transfers, outlet roles, and branch profit and loss for outlet chains.",
-    chips: ["Central prices", "Transfers", "Branch P&L"],
-  },
-  {
-    id: "pharmacy",
-    title: "Pharmacies and clinics",
-    summary: "FEFO batches, Schedule H logs, and clinic consults routed to the pharmacy counter.",
-    chips: ["FEFO batches", "Schedule H/H1", "Clinic routing"],
-  },
-  {
-    id: "hubs",
-    title: "Distribution hubs and warehouses",
-    summary: "Bin control, dispatch, and audit trails for distribution hubs and warehouses.",
-    chips: ["Bin control", "Dispatch", "Audit trails"],
-  },
-] as const;
-
 export const USAGE_STATS = [
   { value: "42,800+", label: "Indian SMBs" },
   { value: "1.4M+", label: "App downloads" },
@@ -418,10 +391,30 @@ export const FOOTER_SOCIAL = [
 ] as const;
 
 export const BUILDER_BUSINESSES = [
-  { id: "retail", label: "Retail solutions", modules: ["pos", "invoice", "crm"] },
-  { id: "automation", label: "Business automation", modules: ["erp", "crm", "payroll"] },
-  { id: "pharmacy", label: "Pharmacy management suite", modules: ["pos", "invoice", "warehouse", "consult"] },
-  { id: "warehouse", label: "Warehouse management suite", modules: ["erp", "warehouse", "delivery", "payroll"] },
+  {
+    id: "retail",
+    label: "Retail solutions",
+    summary: "POS billing, invoicing, and CRM for single stores and departmental floors.",
+    modules: ["pos", "invoice", "crm"],
+  },
+  {
+    id: "automation",
+    label: "Business automation",
+    summary: "ERP, CRM, and payroll for accounting, follow-up, and statutory payroll on one record.",
+    modules: ["erp", "crm", "payroll"],
+  },
+  {
+    id: "pharmacy",
+    label: "Pharmacy management suite",
+    summary: "POS, batch stock, and consultation so clinic prescriptions reach the pharmacy counter.",
+    modules: ["pos", "invoice", "warehouse", "consult"],
+  },
+  {
+    id: "warehouse",
+    label: "Warehouse management suite",
+    summary: "ERP, warehouse, delivery, and payroll for distribution hubs and high-volume fulfilment.",
+    modules: ["erp", "warehouse", "delivery", "payroll"],
+  },
 ] as const;
 
 export const BUILDER_MODULES = [

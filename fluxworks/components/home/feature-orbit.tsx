@@ -2,69 +2,62 @@
 
 import { useState } from "react";
 import {
+  IconAccess,
+  IconAi,
   IconChain,
-  IconColdChain,
-  IconCrm,
-  IconDelivery,
-  IconErp,
-  IconPayroll,
-  IconPharmacy,
-  IconWarehouse,
+  IconGst,
+  IconOffline,
+  IconSupport,
+  IconSync,
 } from "./icons";
 
 const FEATURES = [
   {
-    id: "ledgers",
-    label: "Multi-location stock ledgers",
-    icon: IconErp,
-    detail: "One stock and accounting view covers outlets, backrooms, and warehouse sites.",
+    id: "ledger",
+    label: "One shared operating record",
+    icon: IconSync,
+    detail: "Billing, stock, GST, and customer history stay on the same ledger across every app.",
   },
   {
-    id: "fefo",
-    label: "Batch, serial, and FEFO control",
-    icon: IconPharmacy,
-    detail: "Allocation follows batch, expiry, quarantine state, and serial number.",
+    id: "offline",
+    label: "Offline-first close",
+    icon: IconOffline,
+    detail: "Counters keep billing during an outage, then sync invoices, stock, and payments when the connection returns.",
   },
   {
-    id: "pick",
-    label: "Pick-pack-ship workflows",
-    icon: IconWarehouse,
-    detail: "Putaway, QC, picking, and dispatch stay on the same warehouse record.",
+    id: "access",
+    label: "Role-based access",
+    icon: IconAccess,
+    detail: "Outlet, warehouse, and finance permissions follow the same user record.",
   },
   {
-    id: "transfer",
-    label: "Inter-branch transfers",
+    id: "gst",
+    label: "GST-ready posting",
+    icon: IconGst,
+    detail: "Invoices, e-way bills, and tax ledgers update from the same transaction.",
+  },
+  {
+    id: "sites",
+    label: "Multi-site control",
     icon: IconChain,
-    detail: "In-transit quantity stays reserved until the receiving outlet confirms receipt.",
+    detail: "Prices, transfers, and stock stay consistent across outlets, backrooms, and hubs.",
   },
   {
-    id: "delivery",
-    label: "Proof of delivery and COD",
-    icon: IconDelivery,
-    detail: "Rider proof and cash collection close against the original order.",
+    id: "audit",
+    label: "Audit-ready operations",
+    icon: IconSupport,
+    detail: "Receipts, transfers, and delivery close leave a trace on the same operating record.",
   },
   {
-    id: "payroll",
-    label: "Statutory payroll posting",
-    icon: IconPayroll,
-    detail: "Attendance and statutory payroll post directly to the finance ledger.",
-  },
-  {
-    id: "crm",
-    label: "Quotation and repeat-order follow-up",
-    icon: IconCrm,
-    detail: "Sales follow-up uses the same customer purchase history as billing.",
-  },
-  {
-    id: "cold",
-    label: "Shelf-life and temperature-zone control",
-    icon: IconColdChain,
-    detail: "Temperature-zone states and shelf-life exposure are visible before dispatch.",
+    id: "alerts",
+    label: "Live operational alerts",
+    icon: IconAi,
+    detail: "Expiry, replenishment, GST mismatch, and cold-chain drift surface before close.",
   },
 ] as const;
 
 export function FeatureOrbit() {
-  const [activeId, setActiveId] = useState<(typeof FEATURES)[number]["id"]>("ledgers");
+  const [activeId, setActiveId] = useState<(typeof FEATURES)[number]["id"]>("ledger");
   const [paused, setPaused] = useState(false);
   const active = FEATURES.find((item) => item.id === activeId) ?? FEATURES[0];
   const Icon = active.icon;
@@ -74,7 +67,7 @@ export function FeatureOrbit() {
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Feature listing</p>
         <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-          Operating features across billing, stock, warehouse, delivery, and finance
+          Shared capabilities across billing, stock, warehouse, delivery, and finance
         </h2>
         <div className="mt-8 flex items-start gap-4">
           <Icon className="mt-1 h-10 w-10 text-[#0e5e7f] dark:text-cyan-300" />

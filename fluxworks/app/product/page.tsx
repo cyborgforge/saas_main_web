@@ -1,24 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import {
-  IconColdChain,
-  IconDistribution,
-  IconOmnichannel,
-  IconPharmacy,
-  IconRetail,
-  IconWarehouse,
-  IconChain,
-} from "@/components/home/icons";
+import { OperationsBoard } from "@/components/home/operations-board";
 import { ProductExplorer } from "@/components/product/product-explorer";
 import { SuitePicker } from "@/components/product/suite-picker";
-import {
-  CONTACT_DETAILS,
-  LANDING_DOMAINS,
-  LANDING_SOLUTIONS,
-  TRUST_POINTS,
-  USAGE_STATS,
-} from "@/lib/content";
+import { CONTACT_DETAILS, TRUST_POINTS, USAGE_STATS } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,20 +12,6 @@ export const metadata: Metadata = pageMetadata({
     "Fluxworks catalog: ERP, POS billing, invoicing, warehouse, CRM, delivery, payroll, and online medical consultation, from ₹999/mo per outlet.",
   path: "/product",
 });
-
-const SOLUTION_ICONS = {
-  retail: IconRetail,
-  chain: IconChain,
-  distribution: IconDistribution,
-  warehouse: IconWarehouse,
-} as const;
-
-const DOMAIN_ICONS = {
-  supermarket: IconRetail,
-  pharmacy: IconPharmacy,
-  "cold-chain": IconColdChain,
-  omnichannel: IconOmnichannel,
-} as const;
 
 const DEMO_STEPS = [
   { step: "01", title: "Book a 20-minute demo", chips: ["Billing", "Warehouse", "GST"] },
@@ -125,74 +96,9 @@ export default function ProductPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 dark:bg-[#0a0a0a]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Who it is for</p>
-          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-3 text-4xl tracking-[-0.035em] text-gray-900 dark:text-white">
-            Single stores, outlet chains, distribution, and warehouses
-          </h2>
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {LANDING_SOLUTIONS.map((solution) => {
-              const Icon = SOLUTION_ICONS[solution.id];
-              return (
-                <article key={solution.id} className="theme-card border border-slate-200 p-6 hover:border-[#0e5e7f] dark:border-gray-800 dark:hover:border-cyan-300">
-                  <Icon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
-                  <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-4 text-2xl tracking-[-0.035em] text-gray-900 dark:text-white">
-                    {solution.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">{solution.summary}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {solution.chips.map((chip) => (
-                      <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
-                        {chip}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Use cases</p>
-          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-3 text-4xl tracking-[-0.035em] text-white">
-            Supermarkets, pharmacy, cold-chain, and quick-commerce
-          </h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {LANDING_DOMAINS.map((domain) => {
-              const Icon = DOMAIN_ICONS[domain.id];
-              return (
-                <article key={domain.id} className="theme-card overflow-hidden bg-white dark:bg-[#0f0f0f]">
-                  <div className="relative h-44 w-full">
-                    <Image
-                      src={domain.image}
-                      alt={domain.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <Icon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
-                    <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-4 text-2xl tracking-[-0.035em] text-gray-900 dark:text-white">
-                      {domain.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">{domain.summary}</p>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {domain.chips.map((chip) => (
-                        <li key={chip} className="border border-slate-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">
-                          {chip}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <OperationsBoard />
         </div>
       </section>
 
