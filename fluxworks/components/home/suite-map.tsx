@@ -94,7 +94,7 @@ export function SuiteMap() {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">Featured apps</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">Product suite</p>
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-200">{active.label}</p>
       </div>
 
@@ -111,7 +111,7 @@ export function SuiteMap() {
 
         <div className="absolute top-1/2 left-1/2 z-10 flex h-[92px] w-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center border border-[#A4C8FF]/50 bg-[#06181E] text-center">
           <span className="home-display text-lg text-white">Fluxworks</span>
-          <span className="mt-1 text-[10px] uppercase tracking-[0.14em] text-[#A4C8FF]">One suite</span>
+          <span className="mt-1 text-[10px] uppercase tracking-[0.14em] text-[#A4C8FF]">Platform</span>
         </div>
 
         {APPS.map((app) => {

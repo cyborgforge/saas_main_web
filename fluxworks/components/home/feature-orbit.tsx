@@ -51,9 +51,9 @@ export function FeatureOrbit() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
       <div>
-        <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Feature listing</p>
+        <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Platform capabilities</p>
         <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-          The controls operators actually use.
+          GST-Ready Invoicing, Offline-First Billing, and Role-Based Access
         </h2>
         <div className="mt-8 flex items-start gap-4">
           <Icon className="mt-1 h-10 w-10 text-[#0e5e7f] dark:text-cyan-300" />

@@ -48,10 +48,10 @@ export function OperationsBoard() {
   return (
     <div>
       <div className="mb-8 max-w-2xl">
-        <p className="home-kicker text-white/70">Organising ERP operations</p>
-        <h2 className="home-display mt-3 text-4xl text-white md:text-5xl">Open a document. Follow the books.</h2>
+        <p className="home-kicker text-white/70">ERP operations</p>
+        <h2 className="home-display mt-3 text-4xl text-white md:text-5xl">Document control across stock, tax, and cash</h2>
         <p className="mt-4 text-sm leading-7 text-white/70">
-          Each bill, receipt, transfer, and delivery writes stock, tax, and cash into the same operating record.
+          Select a GST invoice, goods receipt, inter-branch transfer, or delivery close to review how stock, ledger, and the next control are recorded.
         </p>
       </div>
 

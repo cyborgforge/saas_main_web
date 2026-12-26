@@ -10,9 +10,9 @@ const FAQS = [
       "Fluxworks is built for retail stores, outlet chains, pharmacies, distributors, and enterprise warehouses that need billing, inventory, GST invoicing, and operations in one system. It also covers business automation across ERP, CRM, delivery, payroll, and online medical consultation workflows.",
   },
   {
-    question: "Does billing continue if the internet drops?",
+    question: "Does POS billing continue if network connectivity is interrupted?",
     answer:
-      "Yes. POS billing is offline-first. Counters can keep checking out, and transactions sync automatically once the connection returns.",
+      "Yes. POS billing is offline-first. Counters can continue checkout, and transactions sync automatically once connectivity returns.",
   },
   {
     question: "Can head office control multiple outlets?",
@@ -27,7 +27,7 @@ const FAQS = [
   {
     question: "How does implementation start?",
     answer:
-      "Book a live demo. We review your outlets, warehouse flows, and current tools, then map the Fluxworks modules required for go-live.",
+      "Book a live demonstration. The Fluxworks team reviews outlets, warehouse workflows, and current systems, then maps the modules required for go-live.",
   },
 ];
 

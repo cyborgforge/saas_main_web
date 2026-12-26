@@ -8,14 +8,14 @@ const STEPS = [
   {
     id: "billing",
     title: "Counter billing",
-    copy: "A barcode sale closes at the counter. Offline-first billing keeps the queue moving if the network drops.",
+    copy: "A barcode sale is completed at the counter. Offline-first billing continues if the network is unavailable, then syncs automatically.",
     image: "/Gemini_Generated_Image_xidhsuxidhsuxidh.png",
     alt: "Operations team reviewing live user and outlet activity",
   },
   {
     id: "warehouse",
     title: "Warehouse fulfilment",
-    copy: "Putaway, picking, and dispatch stay visible at bin level, with batch and serial allocation across sites.",
+    copy: "Putaway, picking, and dispatch remain visible at bin level, with batch and serial allocation across warehouse sites.",
     image: "/Gemini_Generated_Image_5h0ni55h0ni55h0n.png",
     alt: "Warehouse associate scanning stock against a live fulfilment view",
   },
@@ -39,9 +39,9 @@ export function DemoWalkthrough() {
     <div>
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Demo pictures and walkthrough</p>
+          <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Product demonstration</p>
           <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-            See the operating floor.
+            Billing and warehouse walkthrough
           </h2>
         </div>
         <button

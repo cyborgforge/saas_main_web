@@ -87,30 +87,6 @@
   }
 }
 
-.home-scene-slider {
-  appearance: none;
-  height: 4px;
-  background: linear-gradient(90deg, #d7c4ae 0%, #a4c8ff 100%);
-  outline: none;
-}
-
-.home-scene-slider::-webkit-slider-thumb {
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border: 2px solid #ffffff;
-  background: #0e5e7f;
-  cursor: ew-resize;
-}
-
-.home-scene-slider::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border: 2px solid #ffffff;
-  background: #0e5e7f;
-  cursor: ew-resize;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .home-marquee,
   .home-orbit,

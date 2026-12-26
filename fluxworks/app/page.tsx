@@ -135,25 +135,37 @@ const DOMAINS = [
 ] as const;
 
 const VALUES = [
-  { title: "One record of work", detail: "Billing, stock, tax, and finance stay on the same operating record." },
-  { title: "Counters stay open", detail: "Offline-first billing keeps trade moving when the network does not." },
-  { title: "Access follows the role", detail: "Outlet, warehouse, and finance users see only what their role requires." },
-  { title: "Support around the clock", detail: "24×7 Support is part of the operating promise, not an afterthought." },
+  {
+    title: "Single operating record",
+    detail: "Billing, inventory, tax, and finance are maintained on the same record across outlets and warehouses.",
+  },
+  {
+    title: "Continuity of billing",
+    detail: "Offline-First Billing keeps counters operational when network connectivity is interrupted.",
+  },
+  {
+    title: "Role-based control",
+    detail: "Outlet, warehouse, and finance users receive only the access required for their role.",
+  },
+  {
+    title: "24×7 Support",
+    detail: "Support is available around the clock for billing, warehouse, and statutory operations.",
+  },
 ] as const;
 
 const COVERAGE = [
-  { label: "Retail counters", detail: "Barcode checkout and GST filing" },
-  { label: "Pharmacy batches", detail: "FEFO, quarantine, and substitutes" },
-  { label: "Warehouse bins", detail: "Putaway, QC, pick, and dispatch" },
-  { label: "Delivery riders", detail: "Live handoff, proof, and COD" },
-  { label: "Outlet chains", detail: "Central prices and transfers" },
-  { label: "Clinic consults", detail: "Online medical consultation workflows" },
+  { label: "Retail counters", detail: "Barcode checkout, loyalty, and GST filing" },
+  { label: "Pharmacy operations", detail: "FEFO, quarantine, compliance logs, and substitutes" },
+  { label: "Warehouse fulfilment", detail: "Putaway, QC, quarantine, picking, and dispatch" },
+  { label: "Delivery operations", detail: "Dispatch, live tracking, proof of delivery, and COD" },
+  { label: "Outlet chains", detail: "Central prices, transfers, and consolidated reporting" },
+  { label: "Clinic consultation", detail: "Online medical consultation workflows" },
 ] as const;
 
 const AWARDS = [
-  { title: "Retail operations suite", detail: "Sample recognition for connected store operations" },
-  { title: "GST-ready billing", detail: "Sample recognition for statutory invoicing workflows" },
-  { title: "Multi-outlet control", detail: "Sample recognition for chain-level visibility" },
+  { title: "Retail operations", detail: "Recognition for connected store billing, inventory, and GST workflows." },
+  { title: "Statutory invoicing", detail: "Recognition for GST-ready invoicing and payment tracking." },
+  { title: "Multi-outlet control", detail: "Recognition for central pricing, transfers, and chain-level visibility." },
 ] as const;
 
 export default function Home() {
@@ -202,10 +214,13 @@ export default function Home() {
       <section id="products" className="bg-[#06181E] py-20 dark:bg-[#111111]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-            <p className="home-kicker text-cyan-300">Product listing</p>
+            <p className="home-kicker text-cyan-300">Products</p>
             <h2 className="home-display mt-3 max-w-2xl text-4xl text-white md:text-5xl">
-              Seven products. One operating suite.
+              Fluxworks product suite
             </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70">
+              ERP, POS billing, complete invoicing, warehouse management, CRM, smart delivery, and HR and payroll for connected business operations.
+            </p>
           </Reveal>
           <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
             {PRODUCTS.map((product, index) => {
@@ -238,7 +253,7 @@ export default function Home() {
           <Reveal>
             <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Solutions</p>
             <h2 className="home-display mt-3 max-w-2xl text-4xl text-gray-900 dark:text-white md:text-5xl">
-              Built around retail, chains, distribution, and warehouses.
+              Solutions for retail, outlet chains, distribution, and warehouses
             </h2>
           </Reveal>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -263,9 +278,9 @@ export default function Home() {
       <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-            <p className="home-kicker text-cyan-300">Industry domains</p>
+            <p className="home-kicker text-cyan-300">Industries</p>
             <h2 className="home-display mt-3 max-w-2xl text-4xl text-white md:text-5xl">
-              Vertical workflows with the pictures to match.
+              Industry solutions for retail, pharmacy, cold chain, and omnichannel fulfilment
             </h2>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -297,20 +312,20 @@ export default function Home() {
       <section className="bg-[#06181E] py-20 dark:bg-[#111111]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-12 xl:px-16">
           <Reveal>
-            <p className="home-kicker text-cyan-300">AI suite</p>
+            <p className="home-kicker text-cyan-300">Artificial intelligence</p>
             <h2 className="home-display mt-3 text-4xl text-white md:text-5xl">
-              AI that reads the same operating data.
+              AI for inventory, billing, and fulfilment
             </h2>
             <p className="mt-4 text-sm leading-7 text-white/70">
-              Fluxworks uses live billing, stock, and fulfilment records to surface replenishment risk, unusual movement, shelf-life alerts, and follow-up priorities.
+              Fluxworks applies AI to live billing, stock, and fulfilment records to identify replenishment risk, unusual stock movement, shelf-life exposure, and sales follow-up priorities.
             </p>
           </Reveal>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
-              ["Replenishment risk", "Flag outlets that will stock out before the next transfer window."],
-              ["Unusual movement", "Highlight stock changes that do not match recent sales or receipts."],
-              ["Shelf-life alerts", "Push FEFO and perishable risk to the teams who can still act."],
-              ["Follow-up priorities", "Rank CRM quotations and repeat orders against purchase history."],
+              ["Replenishment risk", "Identify outlets that will stock out before the next transfer window."],
+              ["Unusual stock movement", "Highlight stock changes that do not match recent sales or receipts."],
+              ["Shelf-life alerts", "Surface FEFO and perishable risk to the teams responsible for allocation and dispatch."],
+              ["Follow-up priorities", "Rank CRM quotations and repeat orders against customer purchase history."],
             ].map(([title, detail]) => (
               <div key={title} className="border border-white/10 p-5">
                 <IconAi className="h-7 w-7 text-cyan-300" />
@@ -330,8 +345,8 @@ export default function Home() {
 
       <section className="border-y border-slate-200 bg-white py-16 dark:border-gray-800 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Uses base</p>
-          <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white">Where the system is used.</h2>
+          <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Deployment coverage</p>
+          <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white">Where Fluxworks is used</h2>
           <div className="mt-10 grid gap-px bg-slate-200 dark:bg-gray-800 sm:grid-cols-2 lg:grid-cols-3">
             {COVERAGE.map((item) => (
               <div key={item.label} className="bg-white px-5 py-6 dark:bg-[#0a0a0a]">
@@ -357,8 +372,8 @@ export default function Home() {
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Awards</p>
-          <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white">Recognition, shown as sample layout.</h2>
-          <p className="mt-3 text-sm text-gray-500">Sample recognition labels for layout review.</p>
+          <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white">Awards and recognition</h2>
+          <p className="mt-3 text-sm text-gray-500">Placeholder entries for layout review. Replace with confirmed awards before publication.</p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {AWARDS.map((award) => (
               <article key={award.title} className="border-t border-slate-200 pt-6 dark:border-gray-800">
@@ -380,7 +395,7 @@ export default function Home() {
       <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <p className="home-kicker text-cyan-300">Values and principles</p>
-          <h2 className="home-display mt-3 max-w-2xl text-4xl text-white md:text-5xl">How Fluxworks is meant to be run.</h2>
+          <h2 className="home-display mt-3 max-w-2xl text-4xl text-white md:text-5xl">Values and operating principles</h2>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             {VALUES.map((value, index) => (
               <div key={value.title} className="border-t border-white/10 pt-5">
@@ -397,15 +412,15 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-12 xl:px-16">
           <div>
             <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">About Fluxworks</p>
-            <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white">SaaS products for operating businesses.</h2>
+            <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white">About the company</h2>
           </div>
           <div>
             <p className="text-base leading-8 text-gray-700 dark:text-gray-300">
-              Fluxworks builds SaaS products for retail solutions, business automation, pharmacy management, and warehouse management. The suite covers ERP, CRM, delivery, billing, payroll, and online medical consultation, so stores, chains, distributors, and warehouses can run from one professional system.
+              Fluxworks develops SaaS products for retail solutions, business automation, pharmacy management, and warehouse management. The portfolio covers ERP, CRM, delivery, billing, payroll, and online medical consultation for stores, outlet chains, distributors, and warehouses.
             </p>
             <div className="mt-6 flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
               <IconConsult className="h-7 w-7 text-[#0e5e7f] dark:text-cyan-300" />
-              Online medical consultation sits alongside pharmacy and clinic operations.
+              Online medical consultation is available alongside pharmacy and clinic operations.
             </div>
             <Link href="/about" className="mt-6 inline-flex text-sm font-semibold text-[#0e5e7f] hover:text-[#0a1922] dark:text-cyan-300">
               Read about the company
@@ -417,16 +432,16 @@ export default function Home() {
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <p className="home-kicker text-center text-[#0e5e7f] dark:text-cyan-300">FAQ</p>
-          <h2 className="home-display mt-3 mb-10 text-center text-4xl text-gray-900 dark:text-white">Questions before a demo.</h2>
+          <h2 className="home-display mt-3 mb-10 text-center text-4xl text-gray-900 dark:text-white">Frequently asked questions</h2>
           <FaqList />
         </div>
       </section>
 
       <section className="bg-[#06181E] py-20 dark:bg-[#111111]">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <h2 className="home-display text-4xl text-white md:text-5xl">Book a live demo</h2>
+          <h2 className="home-display text-4xl text-white md:text-5xl">Book a live demonstration</h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/70">
-            See billing, inventory, GST invoicing, and multi-outlet control on a live Fluxworks walkthrough.
+            Review billing, inventory, GST invoicing, warehouse control, and multi-outlet operations with the Fluxworks team.
           </p>
           <Link
             href="/contact"

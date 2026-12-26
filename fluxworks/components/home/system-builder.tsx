@@ -57,12 +57,12 @@ export function SystemBuilder() {
   return (
     <div>
       <div className="mb-8 max-w-2xl">
-        <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Build your system</p>
+        <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Solution configuration</p>
         <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-          Start from the way you operate.
+          Configure the Fluxworks suite for your operating model
         </h2>
         <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">
-          Pick a business type, then keep or add modules. The recommended stack updates with the operating model.
+          Select a business type to review the recommended modules, then add or remove products to match the organisation’s billing, inventory, warehouse, and finance requirements.
         </p>
       </div>
 
@@ -118,10 +118,10 @@ export function SystemBuilder() {
         </div>
 
         <div className="border border-slate-200 bg-[#06181E] p-6 text-white dark:border-gray-800">
-          <p className="home-kicker text-cyan-300">Recommended stack</p>
+          <p className="home-kicker text-cyan-300">Recommended modules</p>
           <h3 className="home-display mt-3 text-3xl">{business.label}</h3>
           <p className="mt-3 text-sm leading-6 text-white/70">
-            {chosen.length} connected modules. Seamless integration between the app ecosystem keeps billing, stock, and finance on one record.
+            {chosen.length} selected modules. Seamless integration between our app ecosystem keeps billing, stock, and finance on one record.
           </p>
           <ol className="mt-6 space-y-3">
             {chosen.map((module, index) => (

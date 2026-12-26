@@ -4,15 +4,15 @@ import { useState } from "react";
 
 const TESTIMONIALS = [
   {
-    quote: "Billing, stock, and GST work now sit in one system. Our counters stay open even when the network drops.",
+    quote: "Billing, inventory, and GST invoicing now sit in one system. Counters remain operational when network connectivity is interrupted.",
     role: "Operations Head, multi-outlet retail",
   },
   {
-    quote: "Head office can see every branch without waiting for end-of-day files. Transfers and pricing are finally consistent.",
+    quote: "Head office can review every branch without waiting for end-of-day files. Transfers and pricing are now consistent across outlets.",
     role: "Director, pharmacy chain",
   },
   {
-    quote: "Warehouse picking and dispatch are visible at bin level. Audit questions no longer take a full day to answer.",
+    quote: "Warehouse picking and dispatch are visible at bin level. Audit queries can now be answered from the operating record.",
     role: "Warehouse Manager, distribution",
   },
 ] as const;
@@ -25,15 +25,15 @@ export function TestimonialRail() {
     <div>
       <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Testimonials</p>
       <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-        How operators describe the change.
+        Client testimonials
       </h2>
-      <p className="mt-3 text-sm text-gray-500">Sample client comments for layout review.</p>
+      <p className="mt-3 text-sm text-gray-500">Placeholder comments for layout review. Replace with approved client statements before publication.</p>
       <blockquote className="mt-10 max-w-3xl">
         <p className="home-display text-2xl leading-snug text-gray-900 dark:text-white md:text-3xl">
           “{item.quote}”
         </p>
         <footer className="mt-6 text-sm text-gray-600 dark:text-gray-400">
-          Sample client · {item.role}
+          {item.role}
         </footer>
       </blockquote>
       <div className="mt-8 flex gap-2">
