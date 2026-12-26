@@ -233,12 +233,12 @@ export function ThenNowSlider() {
     >
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="home-kicker text-white/70">Then and Now</p>
+          <p className="home-kicker text-white/70">With and without the product</p>
           <h2 className="home-display mt-3 text-4xl text-white md:text-5xl">
-            Operations before and after Fluxworks
+            Then and Now
           </h2>
           <p className="mt-4 text-sm leading-7 text-white/75">
-            Review the same operating process under disconnected tools and under the Fluxworks suite. Each slide covers billing, inventory, warehouse, outlet control, or delivery.
+            Compare the same operating process before and after Fluxworks, across billing, inventory, warehouse, outlet control, and delivery.
           </p>
         </div>
         <div className="flex items-center gap-2">

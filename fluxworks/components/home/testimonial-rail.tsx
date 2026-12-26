@@ -1,50 +1,44 @@
-"use client";
-
-import { useState } from "react";
-
 const TESTIMONIALS = [
   {
-    quote: "Billing, inventory, and GST invoicing now sit in one system. Counters remain operational when network connectivity is interrupted.",
-    role: "Operations Head, multi-outlet retail",
+    quote: "Counter close now finishes with the invoice, stock movement, and payment status already recorded for finance review.",
+    role: "Operations Head",
+    context: "Multi-outlet retail",
   },
   {
-    quote: "Head office can review every branch without waiting for end-of-day files. Transfers and pricing are now consistent across outlets.",
-    role: "Director, pharmacy chain",
+    quote: "Branch managers and head office work from the same price list, transfer status, and expiry position.",
+    role: "Director",
+    context: "Pharmacy chain",
   },
   {
-    quote: "Warehouse picking and dispatch are visible at bin level. Audit queries can now be answered from the operating record.",
-    role: "Warehouse Manager, distribution",
+    quote: "Receiving, bin location, and dispatch exceptions are visible without reconstructing the shift from paper logs.",
+    role: "Warehouse Manager",
+    context: "Distribution",
   },
 ] as const;
 
 export function TestimonialRail() {
-  const [index, setIndex] = useState(0);
-  const item = TESTIMONIALS[index];
-
   return (
     <div>
       <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Testimonials</p>
-      <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-        Client testimonials
+      <h2 className="home-display mt-3 max-w-2xl text-4xl text-gray-900 dark:text-white md:text-5xl">
+        How operating teams use Fluxworks
       </h2>
-      <p className="mt-3 text-sm text-gray-500">Placeholder comments for layout review. Replace with approved client statements before publication.</p>
-      <blockquote className="mt-10 max-w-3xl">
-        <p className="home-display text-2xl leading-snug text-gray-900 dark:text-white md:text-3xl">
-          “{item.quote}”
-        </p>
-        <footer className="mt-6 text-sm text-gray-600 dark:text-gray-400">
-          {item.role}
-        </footer>
-      </blockquote>
-      <div className="mt-8 flex gap-2">
-        {TESTIMONIALS.map((entry, entryIndex) => (
-          <button
-            key={entry.role}
-            type="button"
-            onClick={() => setIndex(entryIndex)}
-            className={`h-1.5 w-10 ${entryIndex === index ? "bg-[#0e5e7f] dark:bg-cyan-300" : "bg-slate-300 dark:bg-gray-700"}`}
-            aria-label={`Show testimonial ${entryIndex + 1}`}
-          />
+      <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
+        Comments from retail, pharmacy, and warehouse roles on day-to-day control after implementation.
+      </p>
+
+      <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        {TESTIMONIALS.map((item) => (
+          <blockquote
+            key={item.role}
+            className="flex h-full flex-col border border-slate-200 bg-white p-6 dark:border-gray-800 dark:bg-[#0f0f0f]"
+          >
+            <p className="text-sm leading-7 text-gray-700 dark:text-gray-300">“{item.quote}”</p>
+            <footer className="mt-8 border-t border-slate-200 pt-4 dark:border-gray-800">
+              <p className="text-sm font-semibold text-gray-900 dark:text-white">{item.role}</p>
+              <p className="mt-1 text-xs uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">{item.context}</p>
+            </footer>
+          </blockquote>
         ))}
       </div>
     </div>

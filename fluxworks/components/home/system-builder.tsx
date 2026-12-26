@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import {
-  IconChain,
   IconCrm,
   IconDelivery,
   IconErp,
@@ -12,28 +11,29 @@ import {
   IconPos,
   IconRetail,
   IconWarehouse,
+  IconConsult,
 } from "./icons";
 
 const BUSINESSES = [
-  { id: "retail", label: "Retail store", icon: IconRetail, modules: ["pos", "invoice", "crm"] },
-  { id: "chain", label: "Chain of outlets", icon: IconChain, modules: ["erp", "pos", "invoice", "crm"] },
-  { id: "pharmacy", label: "Pharmacy", icon: IconPharmacy, modules: ["pos", "invoice", "warehouse"] },
-  { id: "distribution", label: "Distribution", icon: IconWarehouse, modules: ["erp", "warehouse", "delivery"] },
-  { id: "warehouse", label: "Enterprise warehouse", icon: IconWarehouse, modules: ["erp", "warehouse", "payroll"] },
+  { id: "retail", label: "Retail solutions", icon: IconRetail, modules: ["pos", "invoice", "crm"] },
+  { id: "automation", label: "Business automation", icon: IconErp, modules: ["erp", "crm", "payroll"] },
+  { id: "pharmacy", label: "Pharmacy management suite", icon: IconPharmacy, modules: ["pos", "invoice", "warehouse", "consult"] },
+  { id: "warehouse", label: "Warehouse management suite", icon: IconWarehouse, modules: ["erp", "warehouse", "delivery", "payroll"] },
 ] as const;
 
 const MODULES = [
-  { id: "erp", label: "ERP", icon: IconErp, detail: "Ledgers, purchasing, and multi-location stock." },
-  { id: "pos", label: "POS billing", icon: IconPos, detail: "Barcode checkout with offline-first sync." },
-  { id: "invoice", label: "Complete invoicing", icon: IconInvoice, detail: "GST-ready invoices, notes, and payments." },
-  { id: "warehouse", label: "Warehouse", icon: IconWarehouse, detail: "Bins, GRNs, and pick-pack-ship." },
-  { id: "crm", label: "CRM", icon: IconCrm, detail: "Leads, quotations, and repeat orders." },
-  { id: "delivery", label: "Smart delivery", icon: IconDelivery, detail: "Dispatch, riders, proof, and COD." },
-  { id: "payroll", label: "HR and payroll", icon: IconPayroll, detail: "Attendance, shifts, and ledger posting." },
+  { id: "erp", label: "ERP", icon: IconErp, detail: "Accounting, purchasing, and stock ledgers." },
+  { id: "pos", label: "POS billing", icon: IconPos, detail: "Counter checkout." },
+  { id: "invoice", label: "Complete invoicing", icon: IconInvoice, detail: "Invoices, notes, and payments." },
+  { id: "warehouse", label: "Warehouse", icon: IconWarehouse, detail: "Bins, receipts, and dispatch." },
+  { id: "crm", label: "CRM", icon: IconCrm, detail: "Leads, quotations, and follow-ups." },
+  { id: "delivery", label: "Smart delivery", icon: IconDelivery, detail: "Dispatch and delivery close." },
+  { id: "payroll", label: "HR and payroll", icon: IconPayroll, detail: "Attendance and payroll." },
+  { id: "consult", label: "Online medical consultation", icon: IconConsult, detail: "Clinic consultation workflows." },
 ] as const;
 
 export function SystemBuilder() {
-  const [businessId, setBusinessId] = useState<(typeof BUSINESSES)[number]["id"]>("chain");
+  const [businessId, setBusinessId] = useState<(typeof BUSINESSES)[number]["id"]>("retail");
   const business = BUSINESSES.find((item) => item.id === businessId) ?? BUSINESSES[0];
   const [selected, setSelected] = useState<string[]>([...business.modules]);
 
@@ -57,12 +57,12 @@ export function SystemBuilder() {
   return (
     <div>
       <div className="mb-8 max-w-2xl">
-        <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Solution configuration</p>
+        <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Build your system</p>
         <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-          Configure the Fluxworks suite for your operating model
+          Select the suite that matches the organisation
         </h2>
         <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">
-          Select a business type to review the recommended modules, then add or remove products to match the organisation’s billing, inventory, warehouse, and finance requirements.
+          Start from retail solutions, business automation, the pharmacy management suite, or the warehouse management suite, then add or remove products.
         </p>
       </div>
 
@@ -121,7 +121,7 @@ export function SystemBuilder() {
           <p className="home-kicker text-cyan-300">Recommended modules</p>
           <h3 className="home-display mt-3 text-3xl">{business.label}</h3>
           <p className="mt-3 text-sm leading-6 text-white/70">
-            {chosen.length} selected modules. Seamless integration between our app ecosystem keeps billing, stock, and finance on one record.
+            {chosen.length} selected products for this operating model.
           </p>
           <ol className="mt-6 space-y-3">
             {chosen.map((module, index) => (

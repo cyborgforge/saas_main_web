@@ -1,49 +1,70 @@
 "use client";
 
 import { useState } from "react";
-import { IconAccess, IconAi, IconGst, IconOffline, IconSupport, IconSync } from "./icons";
+import {
+  IconChain,
+  IconColdChain,
+  IconCrm,
+  IconDelivery,
+  IconErp,
+  IconPayroll,
+  IconPharmacy,
+  IconWarehouse,
+} from "./icons";
 
 const FEATURES = [
   {
-    id: "gst",
-    label: "GST-Ready Invoicing",
-    icon: IconGst,
-    detail: "Invoices, e-invoices, credit notes, and payment tracking stay aligned with statutory requirements.",
+    id: "ledgers",
+    label: "Multi-location stock ledgers",
+    icon: IconErp,
+    detail: "One stock and accounting view covers outlets, backrooms, and warehouse sites.",
   },
   {
-    id: "offline",
-    label: "Offline-First Billing",
-    icon: IconOffline,
-    detail: "Counters keep checking out during network loss, then sync automatically when connectivity returns.",
+    id: "fefo",
+    label: "Batch, serial, and FEFO control",
+    icon: IconPharmacy,
+    detail: "Allocation follows batch, expiry, quarantine state, and serial number.",
   },
   {
-    id: "access",
-    label: "Role-Based Access",
-    icon: IconAccess,
-    detail: "Each outlet, warehouse, and finance user receives only the access their role requires.",
+    id: "pick",
+    label: "Pick-pack-ship workflows",
+    icon: IconWarehouse,
+    detail: "Putaway, QC, picking, and dispatch stay on the same warehouse record.",
   },
   {
-    id: "support",
-    label: "24×7 Support",
-    icon: IconSupport,
-    detail: "Operating teams can reach support around the clock when counters, warehouses, or filings cannot wait.",
+    id: "transfer",
+    label: "Inter-branch transfers",
+    icon: IconChain,
+    detail: "In-transit quantity stays reserved until the receiving outlet confirms receipt.",
   },
   {
-    id: "sync",
-    label: "App ecosystem",
-    icon: IconSync,
-    detail: "Seamless integration between our app ecosystem keeps ERP, billing, warehouse, CRM, delivery, and payroll on one record.",
+    id: "delivery",
+    label: "Proof of delivery and COD",
+    icon: IconDelivery,
+    detail: "Rider proof and cash collection close against the original order.",
   },
   {
-    id: "ai",
-    label: "AI operations",
-    icon: IconAi,
-    detail: "Surface replenishment risk, unusual stock movement, shelf-life alerts, and follow-up priorities from live operating data.",
+    id: "payroll",
+    label: "Statutory payroll posting",
+    icon: IconPayroll,
+    detail: "Attendance and statutory payroll post directly to the finance ledger.",
+  },
+  {
+    id: "crm",
+    label: "Quotation and repeat-order follow-up",
+    icon: IconCrm,
+    detail: "Sales follow-up uses the same customer purchase history as billing.",
+  },
+  {
+    id: "cold",
+    label: "Shelf-life and temperature-zone control",
+    icon: IconColdChain,
+    detail: "Temperature-zone states and shelf-life exposure are visible before dispatch.",
   },
 ] as const;
 
 export function FeatureOrbit() {
-  const [activeId, setActiveId] = useState<(typeof FEATURES)[number]["id"]>("gst");
+  const [activeId, setActiveId] = useState<(typeof FEATURES)[number]["id"]>("ledgers");
   const [paused, setPaused] = useState(false);
   const active = FEATURES.find((item) => item.id === activeId) ?? FEATURES[0];
   const Icon = active.icon;
@@ -51,9 +72,9 @@ export function FeatureOrbit() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
       <div>
-        <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Platform capabilities</p>
+        <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Feature listing</p>
         <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-          GST-Ready Invoicing, Offline-First Billing, and Role-Based Access
+          Operating features across billing, stock, warehouse, and finance
         </h2>
         <div className="mt-8 flex items-start gap-4">
           <Icon className="mt-1 h-10 w-10 text-[#0e5e7f] dark:text-cyan-300" />
@@ -84,7 +105,7 @@ export function FeatureOrbit() {
       </div>
 
       <div
-        className="relative mx-auto h-[340px] w-full max-w-[420px]"
+        className="relative mx-auto h-[420px] w-full max-w-[480px]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -107,7 +128,7 @@ export function FeatureOrbit() {
                     : "border-slate-300 bg-white text-[#0e5e7f] dark:border-gray-700 dark:bg-[#0f0f0f] dark:text-cyan-300"
                 }`}
                 style={{
-                  transform: `rotateZ(${angle}deg) translateY(-132px) rotateZ(-${angle}deg) rotateX(-62deg)`,
+                  transform: `rotateZ(${angle}deg) translateY(-158px) rotateZ(-${angle}deg)`,
                 }}
                 aria-label={feature.label}
               >

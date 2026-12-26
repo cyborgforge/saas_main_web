@@ -5,29 +5,29 @@ import { IconChevron } from "./icons";
 
 const FAQS = [
   {
-    question: "Which businesses is Fluxworks built for?",
+    question: "Which suites does Fluxworks provide?",
     answer:
-      "Fluxworks is built for retail stores, outlet chains, pharmacies, distributors, and enterprise warehouses that need billing, inventory, GST invoicing, and operations in one system. It also covers business automation across ERP, CRM, delivery, payroll, and online medical consultation workflows.",
+      "Fluxworks provides retail solutions, business automation, a pharmacy management suite, and a warehouse management suite for stores, outlet chains, distributors, pharmacies, and enterprise warehouses.",
   },
   {
-    question: "Does POS billing continue if network connectivity is interrupted?",
+    question: "Which products are included?",
     answer:
-      "Yes. POS billing is offline-first. Counters can continue checkout, and transactions sync automatically once connectivity returns.",
+      "The portfolio includes ERP, POS billing, complete invoicing, warehouse management, CRM, smart delivery, HR and payroll, and online medical consultation.",
   },
   {
-    question: "Can head office control multiple outlets?",
+    question: "How is product access provided?",
     answer:
-      "Yes. Central price lists, inter-branch stock transfers, outlet-scoped role-based access, and consolidated reporting are part of the operating model.",
+      "Product access and deployment packages are provisioned after a live demonstration, based on the outlets, warehouses, and modules required for go-live.",
   },
   {
-    question: "Is invoicing GST-ready?",
+    question: "Can pharmacy and clinic workflows run together?",
     answer:
-      "Yes. The invoicing flow covers GST-ready invoices, e-invoices, credit and debit notes, and payment tracking.",
+      "Yes. Pharmacy operations can run with batch, expiry, quarantine, and substitute controls, and online medical consultation can sit alongside clinic workflows.",
   },
   {
     question: "How does implementation start?",
     answer:
-      "Book a live demonstration. The Fluxworks team reviews outlets, warehouse workflows, and current systems, then maps the modules required for go-live.",
+      "Book a live demonstration. The Fluxworks team reviews the current operating model and maps the modules required for go-live.",
   },
 ];
 

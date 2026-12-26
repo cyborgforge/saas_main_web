@@ -17,49 +17,49 @@ const APPS = [
     label: "ERP",
     icon: IconErp,
     place: "md:left-1/2 md:top-0 md:-translate-x-1/2",
-    detail: "Unified double-entry accounting, multi-location stock ledgers, purchasing, and role-based operations.",
+    detail: "Accounting, purchasing, and multi-location stock.",
   },
   {
     id: "pos",
     label: "POS billing",
     icon: IconPos,
     place: "md:left-0 md:top-[22%]",
-    detail: "Fast barcode checkout with offline-first billing that syncs automatically once back online.",
+    detail: "Counter checkout for single stores and outlet chains.",
   },
   {
     id: "invoice",
     label: "Invoicing",
     icon: IconInvoice,
     place: "md:right-0 md:top-[22%]",
-    detail: "GST-ready invoicing, e-invoices, credit/debit notes, and automated payment tracking.",
+    detail: "Invoices, notes, and payment tracking.",
   },
   {
     id: "warehouse",
     label: "Warehouse",
     icon: IconWarehouse,
     place: "md:left-0 md:bottom-[18%]",
-    detail: "Bin-level tracking, GRNs, pick-pack-ship workflows, and batch/serial allocation across sites.",
+    detail: "Receiving, bins, and dispatch across sites.",
   },
   {
     id: "crm",
     label: "CRM",
     icon: IconCrm,
     place: "md:right-0 md:bottom-[18%]",
-    detail: "Track leads, quotations, follow-ups, and repeat orders tied directly to customer purchase history.",
+    detail: "Leads, quotations, and repeat orders.",
   },
   {
     id: "delivery",
     label: "Delivery",
     icon: IconDelivery,
     place: "md:left-[18%] md:bottom-0",
-    detail: "Dispatch orders, track riders live, capture proof of delivery, and reconcile COD automatically.",
+    detail: "Dispatch, rider tracking, and COD close.",
   },
   {
     id: "payroll",
     label: "Payroll",
     icon: IconPayroll,
     place: "md:right-[18%] md:bottom-0",
-    detail: "Automated attendance, shifts, statutory payroll, and direct ledger posting for multi-branch teams.",
+    detail: "Attendance, shifts, and payroll posting.",
   },
 ] as const;
 
@@ -94,7 +94,7 @@ export function SuiteMap() {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">Product suite</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">Featured apps</p>
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-200">{active.label}</p>
       </div>
 
@@ -161,7 +161,6 @@ export function SuiteMap() {
           <div>
             <p className="text-sm font-semibold text-white">{active.label}</p>
             <p className="mt-1 text-sm leading-6 text-white/75">{active.detail}</p>
-            <p className="mt-2 text-xs text-white/50">Seamless integration between our app ecosystem.</p>
           </div>
         </div>
       </div>

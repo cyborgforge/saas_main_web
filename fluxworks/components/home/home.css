@@ -38,15 +38,14 @@
 
 @keyframes home-orbit {
   from {
-    transform: rotateX(62deg) rotateZ(0deg);
+    transform: rotateZ(0deg);
   }
   to {
-    transform: rotateX(62deg) rotateZ(360deg);
+    transform: rotateZ(360deg);
   }
 }
 
 .home-orbit {
-  transform-style: preserve-3d;
   animation: home-orbit 28s linear infinite;
 }
 

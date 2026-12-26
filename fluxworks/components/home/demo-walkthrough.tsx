@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
+import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -8,14 +9,14 @@ const STEPS = [
   {
     id: "billing",
     title: "Counter billing",
-    copy: "A barcode sale is completed at the counter. Offline-first billing continues if the network is unavailable, then syncs automatically.",
+    copy: "Review a live counter workflow, including barcode checkout and invoice issue.",
     image: "/Gemini_Generated_Image_xidhsuxidhsuxidh.png",
     alt: "Operations team reviewing live user and outlet activity",
   },
   {
     id: "warehouse",
     title: "Warehouse fulfilment",
-    copy: "Putaway, picking, and dispatch remain visible at bin level, with batch and serial allocation across warehouse sites.",
+    copy: "Review receiving, bin control, and dispatch on the warehouse floor.",
     image: "/Gemini_Generated_Image_5h0ni55h0ni55h0n.png",
     alt: "Warehouse associate scanning stock against a live fulfilment view",
   },
@@ -39,9 +40,9 @@ export function DemoWalkthrough() {
     <div>
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Product demonstration</p>
+          <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Demo pictures and videos</p>
           <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-            Billing and warehouse walkthrough
+            Product demonstration
           </h2>
         </div>
         <button
@@ -88,6 +89,22 @@ export function DemoWalkthrough() {
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="mt-6 grid gap-6 border border-slate-200 p-6 dark:border-gray-800 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+        <div>
+          <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Demo video</p>
+          <h3 className="home-display mt-3 text-3xl text-gray-900 dark:text-white">Live product walkthrough</h3>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
+            A recorded demonstration is presented with the Fluxworks team, covering billing, inventory, warehouse, and multi-outlet control on the live system.
+          </p>
+        </div>
+        <Link
+          href="/contact"
+          className="inline-flex items-center justify-center bg-[#0a1922] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0e5e7f]"
+        >
+          Book live Demo
+        </Link>
       </div>
     </div>
   );

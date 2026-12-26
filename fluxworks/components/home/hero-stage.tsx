@@ -7,12 +7,12 @@ export function HeroStage() {
   return (
     <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-28 sm:px-6 md:grid-cols-[1.02fr_0.98fr] md:pb-20 md:pt-32 lg:px-12 xl:px-16">
       <div>
-        <p className="home-kicker text-white/70">Enterprise SaaS for retail, pharmacy, and warehouse operations</p>
+        <p className="home-kicker text-white/70">SaaS products for enterprise operations</p>
         <h1 className="home-display mt-5 max-w-xl text-[42px] leading-[0.98] text-white sm:text-5xl xl:text-[64px]">
-          Unified ERP for retail, pharmacy, and warehouse operations
+          Retail, pharmacy, warehouse, and business automation software
         </h1>
         <p className="mt-6 max-w-lg text-[15px] leading-7 text-white/82">
-          Fluxworks brings ERP, POS billing, GST invoicing, warehouse management, CRM, delivery, and payroll into one platform for single stores, outlet chains, and enterprise facilities.
+          Fluxworks provides SaaS products for stores, outlet chains, pharmacies, distributors, warehouses, and clinics.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
