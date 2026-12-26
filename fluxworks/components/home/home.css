@@ -1,0 +1,121 @@
+.home-display {
+  font-family: var(--font-display), Inter, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.home-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.home-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(14, 94, 127, 0.28), transparent);
+}
+
+.dark .home-rule {
+  background: linear-gradient(90deg, transparent, rgba(164, 200, 255, 0.22), transparent);
+}
+
+@keyframes home-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.home-marquee {
+  animation: home-marquee 42s linear infinite;
+}
+
+.home-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes home-orbit {
+  from {
+    transform: rotateX(62deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(62deg) rotateZ(360deg);
+  }
+}
+
+.home-orbit {
+  transform-style: preserve-3d;
+  animation: home-orbit 28s linear infinite;
+}
+
+.home-orbit.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes home-pulse-line {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.home-pulse-line {
+  animation: home-pulse-line 2.4s ease-in-out infinite;
+}
+
+.home-suite-link {
+  fill: none;
+  stroke: rgba(164, 200, 255, 0.22);
+  stroke-width: 1.6;
+}
+
+.home-suite-link.is-active {
+  stroke: #a4c8ff;
+  stroke-width: 2.2;
+  stroke-dasharray: 7 9;
+  animation: home-suite-flow 1.2s linear infinite;
+}
+
+@keyframes home-suite-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.home-scene-slider {
+  appearance: none;
+  height: 4px;
+  background: linear-gradient(90deg, #d7c4ae 0%, #a4c8ff 100%);
+  outline: none;
+}
+
+.home-scene-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #ffffff;
+  background: #0e5e7f;
+  cursor: ew-resize;
+}
+
+.home-scene-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #ffffff;
+  background: #0e5e7f;
+  cursor: ew-resize;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-marquee,
+  .home-orbit,
+  .home-pulse-line,
+  .home-suite-link.is-active {
+    animation: none;
+  }
+}
