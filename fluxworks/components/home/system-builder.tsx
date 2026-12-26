@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { BUILDER_BUSINESSES, BUILDER_MODULES } from "@/lib/content";
 import {
   IconCrm,
   IconDelivery,
@@ -14,23 +15,33 @@ import {
   IconConsult,
 } from "./icons";
 
-const BUSINESSES = [
-  { id: "retail", label: "Retail solutions", icon: IconRetail, modules: ["pos", "invoice", "crm"] },
-  { id: "automation", label: "Business automation", icon: IconErp, modules: ["erp", "crm", "payroll"] },
-  { id: "pharmacy", label: "Pharmacy management suite", icon: IconPharmacy, modules: ["pos", "invoice", "warehouse", "consult"] },
-  { id: "warehouse", label: "Warehouse management suite", icon: IconWarehouse, modules: ["erp", "warehouse", "delivery", "payroll"] },
-] as const;
+const BUSINESS_ICONS = {
+  retail: IconRetail,
+  automation: IconErp,
+  pharmacy: IconPharmacy,
+  warehouse: IconWarehouse,
+} as const;
 
-const MODULES = [
-  { id: "erp", label: "ERP", icon: IconErp, detail: "Accounting, purchasing, and stock ledgers." },
-  { id: "pos", label: "POS billing", icon: IconPos, detail: "Counter checkout." },
-  { id: "invoice", label: "Complete invoicing", icon: IconInvoice, detail: "Invoices, notes, and payments." },
-  { id: "warehouse", label: "Warehouse", icon: IconWarehouse, detail: "Bins, receipts, and dispatch." },
-  { id: "crm", label: "CRM", icon: IconCrm, detail: "Leads, quotations, and follow-ups." },
-  { id: "delivery", label: "Smart delivery", icon: IconDelivery, detail: "Dispatch and delivery close." },
-  { id: "payroll", label: "HR and payroll", icon: IconPayroll, detail: "Attendance and payroll." },
-  { id: "consult", label: "Online medical consultation", icon: IconConsult, detail: "Clinic consultation workflows." },
-] as const;
+const MODULE_ICONS = {
+  erp: IconErp,
+  pos: IconPos,
+  invoice: IconInvoice,
+  warehouse: IconWarehouse,
+  crm: IconCrm,
+  delivery: IconDelivery,
+  payroll: IconPayroll,
+  consult: IconConsult,
+} as const;
+
+const BUSINESSES = BUILDER_BUSINESSES.map((item) => ({
+  ...item,
+  icon: BUSINESS_ICONS[item.id],
+}));
+
+const MODULES = BUILDER_MODULES.map((item) => ({
+  ...item,
+  icon: MODULE_ICONS[item.id],
+}));
 
 export function SystemBuilder() {
   const [businessId, setBusinessId] = useState<(typeof BUSINESSES)[number]["id"]>("retail");

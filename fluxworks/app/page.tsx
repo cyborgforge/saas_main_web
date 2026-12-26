@@ -33,158 +33,71 @@ import { Reveal } from "@/components/home/reveal";
 import { SystemBuilder } from "@/components/home/system-builder";
 import { TestimonialRail } from "@/components/home/testimonial-rail";
 import { ThenNowSlider } from "@/components/home/then-now-slider";
+import {
+  AWARDS,
+  LANDING_DOMAINS,
+  LANDING_PRODUCTS,
+  LANDING_SOLUTIONS,
+  TRUST_POINTS as TRUST_POINT_COPY,
+  USES,
+  VALUES,
+} from "@/lib/content";
 
 const LOGO_CAROUSEL_IDS = [1, 2, 3, 4] as const;
 const LOGO_TRACK = [...LOGO_CAROUSEL_IDS, ...LOGO_CAROUSEL_IDS, ...LOGO_CAROUSEL_IDS, ...LOGO_CAROUSEL_IDS];
 
-const TRUST_POINTS = [
-  { label: "GST-Ready Invoicing", icon: IconGst },
-  { label: "Offline-First Billing", icon: IconOffline },
-  { label: "Role-Based Access", icon: IconAccess },
-  { label: "24×7 Support", icon: IconSupport },
-  { label: "Seamless integration between our app ecosystem", icon: IconSync },
-] as const;
+const TRUST_ICONS = {
+  gst: IconGst,
+  offline: IconOffline,
+  access: IconAccess,
+  support: IconSupport,
+  sync: IconSync,
+} as const;
 
-const PRODUCTS = [
-  {
-    title: "ERP",
-    description: "Unified double-entry accounting, multi-location stock ledgers, purchasing, and role-based operations.",
-    icon: IconErp,
-  },
-  {
-    title: "POS billing app",
-    description: "Fast barcode checkout with offline-first billing that syncs automatically once back online.",
-    icon: IconPos,
-  },
-  {
-    title: "Complete Invoicing app",
-    description: "GST-ready invoicing, e-invoices, credit/debit notes, and automated payment tracking.",
-    icon: IconInvoice,
-  },
-  {
-    title: "Warehouse management software",
-    description: "Bin-level tracking, GRNs, pick-pack-ship workflows, and batch/serial allocation across sites.",
-    icon: IconWarehouse,
-  },
-  {
-    title: "CRM",
-    description: "Track leads, quotations, follow-ups, and repeat orders tied directly to customer purchase history.",
-    icon: IconCrm,
-  },
-  {
-    title: "Smart Delivery App",
-    description: "Dispatch orders, track riders live, capture proof of delivery, and reconcile COD automatically.",
-    icon: IconDelivery,
-  },
-  {
-    title: "HR and Payroll",
-    description: "Automated attendance, shifts, statutory payroll, and direct ledger posting—built for multi-branch teams.",
-    icon: IconPayroll,
-  },
-  {
-    title: "Online medical consultation app",
-    description: "Consultation workflows for pharmacy and clinic operations, connected to the same customer and operating record.",
-    icon: IconConsult,
-  },
-] as const;
+const PRODUCT_ICONS = {
+  erp: IconErp,
+  pos: IconPos,
+  invoice: IconInvoice,
+  warehouse: IconWarehouse,
+  crm: IconCrm,
+  delivery: IconDelivery,
+  payroll: IconPayroll,
+  consult: IconConsult,
+} as const;
 
-const SOLUTIONS = [
-  {
-    title: "Retail",
-    description: "Built for single-store fast barcode checkout, offline-first sync, GST filing, customer loyalty, inventory management.",
-    icon: IconRetail,
-  },
-  {
-    title: "Chain of outlets",
-    description: "Centralized price lists, inter-branch stock transfers, outlet-scoped RBAC, consolidated P&L.",
-    icon: IconChain,
-  },
-  {
-    title: "Multi storage and distribution",
-    description: "Built for distributors managing backrooms, regional hubs, and transit stock using ERP, Warehouse Management Software, and the Smart Delivery App.",
-    icon: IconDistribution,
-  },
-  {
-    title: "Enterprise warehouse",
-    description: "Built for high-volume facilities requiring multi-stage workflows (putaway, QC, quarantine, picking, dispatch), granular Role-Based Access, and full audit trails.",
-    icon: IconWarehouse,
-  },
-] as const;
+const SOLUTION_ICONS = {
+  retail: IconRetail,
+  chain: IconChain,
+  distribution: IconDistribution,
+  warehouse: IconWarehouse,
+} as const;
 
-const DOMAINS = [
-  {
-    title: "Supermarkets and Departmental Stores",
-    description: "Fast counter checkout, barcode pricing, loyalty/CRM, GST returns, and automated replenishment across branches.",
-    icon: IconRetail,
-    image: "/Gemini_Generated_Image_xidhsuxidhsuxidh.png",
-    alt: "Retail operations team reviewing store activity",
-  },
-  {
-    title: "Pharmacy",
-    description: "Batch and expiry (FEFO) tracking, cold-storage/quarantine stock states, schedule drug compliance logs, and substitute lookup.",
-    icon: IconPharmacy,
-    image: "/Gemini_Generated_Image_5h0ni55h0ni55h0n.png",
-    alt: "Pharmacy and warehouse stock control on the operating floor",
-  },
-  {
-    title: "Cold-Chain & Perishables (Food, Dairy, Floral)",
-    description: "Temperature-zone states, shelf-life decay alerts, and rapid-dispatch routing where hours matter more than SKUs.",
-    icon: IconColdChain,
-    image: "/Gemini_Generated_Image_5h0ni55h0ni55h0n.png",
-    alt: "Cold-chain and perishable stock handling in a warehouse",
-  },
-  {
-    title: "Omnichannel & Quick-Commerce Micro-Fulfillment",
-    description: "Dark-store stock reservations, real-time rider handoffs, and unified online/offline inventory locks.",
-    icon: IconOmnichannel,
-    image: "/Gemini_Generated_Image_xidhsuxidhsuxidh.png",
-    alt: "Omnichannel operations team reviewing live order and inventory activity",
-  },
-] as const;
+const DOMAIN_ICONS = {
+  supermarket: IconRetail,
+  pharmacy: IconPharmacy,
+  "cold-chain": IconColdChain,
+  omnichannel: IconOmnichannel,
+} as const;
 
-const USES = [
-  {
-    title: "Single stores and departmental floors",
-    detail: "Counter billing, inventory, loyalty, and GST filing for supermarket and retail operations.",
-  },
-  {
-    title: "Outlet chains",
-    detail: "Central pricing, transfers, and consolidated reporting across branches.",
-  },
-  {
-    title: "Pharmacies and clinics",
-    detail: "Batch control, compliance logs, and consultation workflows on the same operating record.",
-  },
-  {
-    title: "Distribution hubs and warehouses",
-    detail: "Bin control, dispatch, and audit trails for high-volume fulfilment sites.",
-  },
-] as const;
+const TRUST_POINTS = TRUST_POINT_COPY.map((item) => ({
+  ...item,
+  icon: TRUST_ICONS[item.id],
+}));
 
-const VALUES = [
-  {
-    title: "Statutory accuracy",
-    detail: "Tax documents, payroll, and operating records are prepared for compliance review, not reconstructed after close.",
-  },
-  {
-    title: "Control across locations",
-    detail: "Head office, outlets, and warehouses work from the same stock, price, and access rules.",
-  },
-  {
-    title: "Auditability",
-    detail: "Receipts, transfers, invoices, and delivery close remain available as a complete operating history.",
-  },
-  {
-    title: "Implementation with the operating team",
-    detail: "Go-live is planned around the organisation’s outlets, warehouses, and current systems.",
-  },
-] as const;
+const PRODUCTS = LANDING_PRODUCTS.map((item) => ({
+  ...item,
+  icon: PRODUCT_ICONS[item.id],
+}));
 
-const AWARDS = [
-  { title: "Retail operations", detail: "Assessed on store-floor reliability and statutory close." },
-  { title: "Statutory invoicing", detail: "Assessed on invoice accuracy and payment tracking." },
-  { title: "Multi-outlet control", detail: "Assessed on chain-level visibility and access control." },
-] as const;
+const SOLUTIONS = LANDING_SOLUTIONS.map((item) => ({
+  ...item,
+  icon: SOLUTION_ICONS[item.id],
+}));
+
+const DOMAINS = LANDING_DOMAINS.map((item) => ({
+  ...item,
+  icon: DOMAIN_ICONS[item.id],
+}));
 
 export default function Home() {
   return (

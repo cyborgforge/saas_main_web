@@ -1,35 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-
-const PRODUCTS = [
-  { href: "/product", label: "ERP" },
-  { href: "/product", label: "POS billing" },
-  { href: "/product", label: "Complete invoicing" },
-  { href: "/product", label: "Warehouse management" },
-  { href: "/product", label: "CRM" },
-  { href: "/product", label: "Smart delivery" },
-  { href: "/product", label: "HR and payroll" },
-  { href: "/product", label: "Online medical consultation" },
-] as const;
-
-const SOLUTIONS = [
-  { href: "/#products", label: "Retail solutions" },
-  { href: "/#products", label: "Business automation" },
-  { href: "/#products", label: "Pharmacy management suite" },
-  { href: "/#products", label: "Warehouse management suite" },
-] as const;
-
-const COMPANY = [
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/product", label: "Product" },
-] as const;
-
-const SOCIAL = [
-  { href: "https://twitter.com", label: "Twitter" },
-  { href: "https://instagram.com", label: "Instagram" },
-  { href: "https://linkedin.com", label: "LinkedIn" },
-] as const;
+import {
+  FOOTER_COMPANY as COMPANY,
+  FOOTER_PRODUCTS as PRODUCTS,
+  FOOTER_SOCIAL as SOCIAL,
+  FOOTER_SOLUTIONS as SOLUTIONS,
+} from "@/lib/content";
 
 export function SiteFooter() {
   return (

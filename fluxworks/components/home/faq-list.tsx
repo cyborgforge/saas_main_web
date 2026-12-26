@@ -1,35 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { FAQS } from "@/lib/content";
 import { IconChevron } from "./icons";
-
-const FAQS = [
-  {
-    question: "Which suites does Fluxworks provide?",
-    answer:
-      "Fluxworks provides retail solutions, business automation, a pharmacy management suite, and a warehouse management suite for stores, outlet chains, distributors, pharmacies, and enterprise warehouses.",
-  },
-  {
-    question: "Which products are included?",
-    answer:
-      "The portfolio includes ERP, POS billing, complete invoicing, warehouse management, CRM, smart delivery, HR and payroll, and online medical consultation.",
-  },
-  {
-    question: "How is product access provided?",
-    answer:
-      "Product access and deployment packages are provisioned after a live demonstration, based on the outlets, warehouses, and modules required for go-live.",
-  },
-  {
-    question: "Can pharmacy and clinic workflows run together?",
-    answer:
-      "Yes. Pharmacy operations can run with batch, expiry, quarantine, and substitute controls, and online medical consultation can sit alongside clinic workflows.",
-  },
-  {
-    question: "How does implementation start?",
-    answer:
-      "Book a live demonstration. The Fluxworks team reviews the current operating model and maps the modules required for go-live.",
-  },
-];
 
 export function FaqList() {
   const [openIndex, setOpenIndex] = useState(0);
