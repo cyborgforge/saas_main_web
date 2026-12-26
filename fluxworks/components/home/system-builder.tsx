@@ -71,7 +71,7 @@ export function SystemBuilder() {
               type="button"
               onClick={() => setBusinessId(item.id)}
               aria-pressed={active}
-              className={`inline-flex items-center gap-2 border px-4 py-2.5 text-sm ${
+              className={`inline-flex items-center gap-2 border px-4 py-2.5 text-sm transition-colors ${
                 active
                   ? "border-[#0a1922] bg-[#0a1922] text-white"
                   : "border-slate-300 text-gray-800 dark:border-gray-700 dark:text-white"
@@ -85,7 +85,7 @@ export function SystemBuilder() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="border border-slate-200 p-6 dark:border-gray-800">
+        <div key={business.id} className="animate-home-fade-swap border border-slate-200 p-6 dark:border-gray-800">
           <div className="flex items-center gap-3">
             <BusinessIcon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
             <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-3xl text-gray-900 dark:text-white">
@@ -100,7 +100,7 @@ export function SystemBuilder() {
 
         <div className="border border-slate-200 bg-[#06181E] p-6 text-white dark:border-gray-800">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Recommended modules</p>
-          <ol className="mt-6 space-y-3">
+          <ol key={business.id} className="animate-home-fade-swap mt-6 space-y-3">
             {chosen.map((module, index) => {
               const Icon = module.icon;
               return (

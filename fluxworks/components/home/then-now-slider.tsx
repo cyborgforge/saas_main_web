@@ -1,307 +1,248 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import {
+  IconCheck,
+  IconCross,
+  IconDelivery,
+  IconGst,
+  IconPharmacy,
+  IconPos,
+  IconWarehouse,
+} from "@/components/home/icons";
 
-type ScreenRow = {
-  label: string;
-  value: string;
-};
-
-type CompareScreen = {
-  system: string;
-  status: string;
-  rows: ScreenRow[];
-};
-
-type CompareSlide = {
+type ShopJob = {
   id: string;
-  title: string;
-  summary: string;
-  thenScreen: CompareScreen;
-  nowScreen: CompareScreen;
+  label: string;
+  scene: string;
+  icon: typeof IconPos;
+  withoutHeadline: string;
+  withHeadline: string;
+  withoutItems: string[];
+  withItems: string[];
 };
 
-const SLIDES: CompareSlide[] = [
+const JOBS: ShopJob[] = [
   {
     id: "billing",
-    title: "POS billing and GST invoicing",
-    summary:
-      "Compare counter billing when tax, stock, and payment records are prepared separately, and when they are issued from the same transaction.",
-    thenScreen: {
-      system: "Standalone billing",
-      status: "Close pending",
-      rows: [
-        { label: "Document", value: "Bill 1842 · Counter 03" },
-        { label: "GST invoice", value: "To be prepared after close" },
-        { label: "Outlet stock", value: "Update scheduled after reconciliation" },
-        { label: "Network loss", value: "Checkout paused until connectivity returns" },
-      ],
-    },
-    nowScreen: {
-      system: "Fluxworks POS billing",
-      status: "Invoice issued",
-      rows: [
-        { label: "Document", value: "GST invoice INV-1842" },
-        { label: "Tax", value: "CGST and SGST posted with the receipt" },
-        { label: "Outlet stock", value: "12 SKUs deducted at billing" },
-        { label: "Network loss", value: "Offline-first billing continues, then syncs" },
-      ],
-    },
+    label: "Billing a customer",
+    scene: "A customer is paying at the counter.",
+    icon: IconPos,
+    withoutHeadline: "The bill is done. The rest waits.",
+    withHeadline: "The bill, tax, and stock finish together.",
+    withoutItems: [
+      "The bill is printed",
+      "The GST bill is prepared later",
+      "Stock is updated after closing",
+      "If the internet stops, billing stops",
+    ],
+    withItems: [
+      "The bill and GST bill are ready together",
+      "Stock is updated as soon as the bill is made",
+      "If the internet stops, billing continues",
+      "The customer can get the bill on WhatsApp",
+    ],
   },
   {
-    id: "inventory",
-    title: "Multi-outlet inventory",
-    summary:
-      "Compare stock visibility when branch quantities are confirmed by file or call, and when head office reviews live outlet and warehouse balances.",
-    thenScreen: {
-      system: "Branch stock file",
-      status: "Awaiting confirmation",
-      rows: [
-        { label: "Location", value: "Branch 07 · Indiranagar" },
-        { label: "Availability", value: "Last file received yesterday, 21:40" },
-        { label: "Head office", value: "Quantity confirmed by telephone" },
-        { label: "Transfer", value: "In-transit stock not reserved" },
-      ],
-    },
-    nowScreen: {
-      system: "Fluxworks inventory",
-      status: "Live balance",
-      rows: [
-        { label: "Location", value: "Branch 07 · Indiranagar" },
-        { label: "Availability", value: "On-hand quantity visible to head office" },
-        { label: "Head office", value: "Central price list and outlet stock in one view" },
-        { label: "Transfer", value: "TRF-091 reserved until receipt" },
-      ],
-    },
+    id: "stock",
+    label: "Checking stock",
+    scene: "Head office asks how much stock is left in a shop.",
+    icon: IconWarehouse,
+    withoutHeadline: "Someone has to call the shop and wait.",
+    withHeadline: "The stock count is already on screen.",
+    withoutItems: [
+      "The last stock file came in yesterday",
+      "Head office calls the shop to confirm",
+      "Each shop keeps its own price list",
+      "Stock sent to another shop is hard to track",
+    ],
+    withItems: [
+      "Head office can see the shop stock now",
+      "The same price list is used in every shop",
+      "Stock sent to another shop stays reserved",
+      "Each shop only sees what its staff should see",
+    ],
   },
   {
-    id: "warehouse",
-    title: "Warehouse fulfilment",
-    summary:
-      "Compare warehouse control when putaway, picking, and dispatch are confirmed outside the ledger, and when bin-level workflows follow the same stock record.",
-    thenScreen: {
-      system: "Manual warehouse control",
-      status: "Exception open",
-      rows: [
-        { label: "Receipt", value: "GRN pending against supplier delivery" },
-        { label: "Location", value: "Aisle count does not match the pick list" },
-        { label: "Batch control", value: "Expiry confirmed by physical check" },
-        { label: "Audit trail", value: "Dispatch confirmed after the shift" },
-      ],
-    },
-    nowScreen: {
-      system: "Fluxworks warehouse",
-      status: "Allocated",
-      rows: [
-        { label: "Receipt", value: "GRN-220 posted at Dock 2" },
-        { label: "Location", value: "Bin A-14 · batch and serial captured" },
-        { label: "Batch control", value: "FEFO allocation released after QC" },
-        { label: "Audit trail", value: "Pick, pack, and dispatch recorded" },
-      ],
-    },
-  },
-  {
-    id: "outlets",
-    title: "Chain of outlets",
-    summary:
-      "Compare chain operations when each outlet maintains its own prices and reports, and when head office controls pricing, transfers, and access centrally.",
-    thenScreen: {
-      system: "Outlet-level files",
-      status: "Reports delayed",
-      rows: [
-        { label: "Pricing", value: "Each branch maintains a local price list" },
-        { label: "Reporting", value: "Consolidated P&L prepared from end-of-day files" },
-        { label: "Access", value: "Shared logins across counters and stores" },
-        { label: "Transfers", value: "Inter-branch movement confirmed by call" },
-      ],
-    },
-    nowScreen: {
-      system: "Fluxworks chain control",
-      status: "Consolidated",
-      rows: [
-        { label: "Pricing", value: "Central price lists applied to every outlet" },
-        { label: "Reporting", value: "Outlet and chain P&L available to head office" },
-        { label: "Access", value: "Role-based access scoped to each outlet" },
-        { label: "Transfers", value: "Inter-branch transfers tracked in transit" },
-      ],
-    },
+    id: "expiry",
+    label: "Checking expiry",
+    scene: "A pharmacist needs to know which medicines expire soon.",
+    icon: IconPharmacy,
+    withoutHeadline: "Expiry is checked by walking the shelves.",
+    withHeadline: "Near-expiry stock is listed before it is sold.",
+    withoutItems: [
+      "Staff check dates by hand",
+      "A near-expiry pack can still be billed",
+      "Old stock and new stock look the same",
+      "The clinic prescription and pharmacy stock are separate",
+    ],
+    withItems: [
+      "Near-expiry medicines are listed first",
+      "Older batches are sold before newer ones",
+      "The bill uses the correct batch",
+      "A clinic prescription can reach the pharmacy counter",
+    ],
   },
   {
     id: "delivery",
-    title: "Delivery and COD reconciliation",
-    summary:
-      "Compare last-mile operations when dispatch, proof of delivery, and cash collection are closed after the shift, and when they reconcile against the original order.",
-    thenScreen: {
-      system: "Manual dispatch",
-      status: "Unreconciled",
-      rows: [
-        { label: "Order", value: "DLV-441 assigned by telephone" },
-        { label: "Rider status", value: "Location confirmed on request" },
-        { label: "Proof of delivery", value: "Photograph pending" },
-        { label: "COD", value: "Cash matched after the shift ends" },
-      ],
-    },
-    nowScreen: {
-      system: "Fluxworks Smart Delivery",
-      status: "Closed",
-      rows: [
-        { label: "Order", value: "DLV-441 dispatched from the dark store" },
-        { label: "Rider status", value: "Live tracking against the assigned route" },
-        { label: "Proof of delivery", value: "Stored with the original order" },
-        { label: "COD", value: "₹2,160 reconciled to invoice INV-1842" },
-      ],
-    },
+    label: "Sending a delivery",
+    scene: "A rider is taking an order and collecting cash.",
+    icon: IconDelivery,
+    withoutHeadline: "The shop waits for a call to know what happened.",
+    withHeadline: "The order, rider, and cash close together.",
+    withoutItems: [
+      "The rider is assigned by phone",
+      "The shop asks for the rider location",
+      "Proof of delivery comes later",
+      "Rider cash is matched after the shift",
+    ],
+    withItems: [
+      "The rider gets the order from the shop",
+      "The shop can see the rider on the way",
+      "Proof of delivery stays with the order",
+      "Rider cash is matched to the same bill",
+    ],
+  },
+  {
+    id: "close",
+    label: "Closing the shop",
+    scene: "The owner wants to close the day and know the numbers.",
+    icon: IconGst,
+    withoutHeadline: "Closing means collecting files from every tool.",
+    withHeadline: "Sales, tax, stock, and cash are already together.",
+    withoutItems: [
+      "GST bills are rebuilt from counter files",
+      "Each shop sends its own day report",
+      "Rider cash is still unmatched",
+      "The owner waits until late to see the day",
+    ],
+    withItems: [
+      "GST bills are already ready from the day sales",
+      "The owner can see each shop and the full chain",
+      "Rider cash and UPI match the bills",
+      "The day can be closed without rebuilding reports",
+    ],
   },
 ];
 
-function ComparePanel({
+function ShopCard({
   tone,
-  label,
-  screen,
+  headline,
+  items,
+  reduceMotion,
 }: {
-  tone: "then" | "now";
-  label: string;
-  screen: CompareScreen;
+  tone: "without" | "with";
+  headline: string;
+  items: string[];
+  reduceMotion: boolean | null;
 }) {
-  const isNow = tone === "now";
+  const isWith = tone === "with";
 
   return (
-    <article
-      className={
-        isNow
-          ? "flex min-h-[320px] flex-col border border-[#0e5e7f]/20 bg-white text-[#0a1922] dark:border-cyan-300/20 dark:bg-[#0f0f0f] dark:text-white"
-          : "flex min-h-[320px] flex-col border border-slate-300 bg-[#f4f6f7] text-[#243038] dark:border-gray-700 dark:bg-[#141414] dark:text-gray-200"
-      }
-    >
-      <div
-        className={
-          isNow
-            ? "flex items-center justify-between border-b border-[#0e5e7f]/15 bg-[#A4C8FF]/45 px-5 py-3 dark:border-white/10 dark:bg-[#10202a]"
-            : "flex items-center justify-between border-b border-slate-300 bg-white px-5 py-3 dark:border-gray-700 dark:bg-[#1b1b1b]"
-        }
-      >
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-gray-400">{label}</p>
-          <p className="mt-1 text-sm font-semibold">{screen.system}</p>
-        </div>
-        <span
-          className={
-            isNow
-              ? "border border-[#0e5e7f]/20 bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0e5e7f] dark:border-cyan-300/30 dark:bg-transparent dark:text-cyan-300"
-              : "border border-slate-300 bg-[#f4f6f7] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-gray-600 dark:border-gray-600 dark:bg-transparent dark:text-gray-300"
-          }
-        >
-          {screen.status}
-        </span>
+    <article className={isWith ? "bg-[#A4C8FF]/12" : "bg-white/5"}>
+      <div className="border-b border-white/10 px-5 py-5 md:px-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+          {isWith ? "With Fluxworks" : "Without Fluxworks"}
+        </p>
+        <p className="mt-2 text-xl font-semibold leading-7 text-white md:text-2xl">{headline}</p>
       </div>
-      <dl className="divide-y divide-slate-200 dark:divide-gray-800">
-        {screen.rows.map((row) => (
-          <div key={row.label} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[140px_1fr] sm:gap-4">
-            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-500">{row.label}</dt>
-            <dd className="text-sm leading-6">{row.value}</dd>
-          </div>
+      <ul className="divide-y divide-white/10">
+        {items.map((item, itemIndex) => (
+          <li
+            key={item}
+            className={`flex items-start gap-3 px-5 py-4 md:px-6 ${reduceMotion ? "" : "animate-home-shop-item"}`}
+            style={reduceMotion ? undefined : { animationDelay: `${itemIndex * 90}ms` }}
+          >
+            <span
+              className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center ${
+                isWith ? "bg-[#A4C8FF] text-[#0a1922]" : "bg-white/10 text-white/70"
+              }`}
+            >
+              {isWith ? <IconCheck className="h-4 w-4" /> : <IconCross className="h-4 w-4" />}
+            </span>
+            <span className="text-base leading-7 text-white">{item}</span>
+          </li>
         ))}
-      </dl>
+      </ul>
     </article>
   );
 }
 
 export function ThenNowSlider() {
+  const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const pointerStart = useRef<number | null>(null);
-  const slide = SLIDES[index];
+  const job = JOBS[index];
+  const Icon = job.icon;
 
   useEffect(() => {
-    if (paused) return;
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % SLIDES.length);
-    }, 7000);
-    return () => window.clearInterval(timer);
-  }, [paused]);
+    if (paused || reduceMotion) return;
+    const timer = window.setTimeout(() => {
+      setIndex((current) => (current + 1) % JOBS.length);
+    }, 5200);
+    return () => window.clearTimeout(timer);
+  }, [index, paused, reduceMotion]);
 
-  function goTo(next: number) {
-    setIndex((next + SLIDES.length) % SLIDES.length);
+  function selectJob(next: number) {
+    setIndex(next);
     setPaused(true);
   }
 
   return (
-    <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-    >
-      <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-2xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">With and without the product</p>
-          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-white md:text-5xl">
-            Then and Now
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-white/75">
-            Without a connected system, bill entry is duplicated, expiry dates are missed, rider cash is collected blind, and GST close becomes a month-end reconstruction. With Fluxworks, counter scans, warehouse receipts, and COD delivery post to one GST-compliant ledger.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => goTo(index - 1)}
-            className="border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10"
-          >
-            Previous
-          </button>
-          <button
-            type="button"
-            onClick={() => goTo(index + 1)}
-            className="border border-white bg-white px-4 py-2 text-sm font-semibold text-[#0a1922] hover:bg-cyan-50"
-          >
-            Next
-          </button>
-        </div>
+    <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)}>
+      <div className="mb-8 max-w-3xl">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">With and without the product</p>
+        <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-white md:text-5xl">
+          See the difference in your shop
+        </h2>
+        <p className="mt-4 text-sm leading-7 text-white/75">
+          Tap a daily job to see how the same work feels today, and how it feels with Fluxworks.
+        </p>
       </div>
 
-      <div
-        className="overflow-hidden border border-white/15 bg-[#0a1922]"
-        onPointerDown={(event) => {
-          pointerStart.current = event.clientX;
-        }}
-        onPointerUp={(event) => {
-          if (pointerStart.current == null) return;
-          const delta = event.clientX - pointerStart.current;
-          pointerStart.current = null;
-          if (Math.abs(delta) < 40) return;
-          goTo(delta < 0 ? index + 1 : index - 1);
-        }}
-      >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 md:px-6">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-200">
-              {String(index + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
-            </p>
-            <h3 className="mt-1 text-lg font-semibold text-white md:text-xl">{slide.title}</h3>
-          </div>
-          <p className="hidden max-w-md text-right text-sm leading-6 text-white/65 lg:block">{slide.summary}</p>
-        </div>
-
-        <div className="grid gap-px bg-white/10 md:grid-cols-2">
-          <ComparePanel tone="then" label="Then" screen={slide.thenScreen} />
-          <ComparePanel tone="now" label="Now" screen={slide.nowScreen} />
-        </div>
-      </div>
-
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm leading-6 text-white/70 lg:hidden">{slide.summary}</p>
-        <div className="flex items-center gap-2" role="tablist" aria-label="Then and Now slides">
-          {SLIDES.map((item, itemIndex) => (
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {JOBS.map((item, itemIndex) => {
+          const JobIcon = item.icon;
+          const selected = itemIndex === index;
+          return (
             <button
               key={item.id}
               type="button"
-              role="tab"
-              aria-selected={itemIndex === index}
-              aria-label={item.title}
-              onClick={() => goTo(itemIndex)}
-              className={`h-1.5 ${itemIndex === index ? "w-10 bg-white" : "w-6 bg-white/35"}`}
-            />
-          ))}
+              aria-pressed={selected}
+              onClick={() => selectJob(itemIndex)}
+              className={`flex items-center gap-3 border px-4 py-3 text-left transition-colors ${
+                selected
+                  ? "border-white bg-white text-[#0a1922]"
+                  : "border-white/25 bg-white/5 text-white hover:bg-white/10"
+              }`}
+            >
+              <JobIcon className="h-7 w-7 shrink-0" />
+              <span className="text-sm font-semibold leading-5">{item.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 overflow-hidden border border-white/15 bg-[#0a1922]">
+        <div className="flex items-start gap-3 border-b border-white/10 px-5 py-5 md:px-6">
+          <span className="mt-0.5 flex h-11 w-11 items-center justify-center border border-white/15 text-cyan-200">
+            <Icon className="h-6 w-6" />
+          </span>
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-200">{job.label}</p>
+            <h3 className="mt-1 text-lg font-semibold text-white md:text-xl">{job.scene}</h3>
+          </div>
+        </div>
+
+        <div key={job.id} className={`grid md:grid-cols-2 ${reduceMotion ? "" : "animate-home-shop-swap"}`}>
+          <ShopCard
+            tone="without"
+            headline={job.withoutHeadline}
+            items={job.withoutItems}
+            reduceMotion={reduceMotion}
+          />
+          <ShopCard tone="with" headline={job.withHeadline} items={job.withItems} reduceMotion={reduceMotion} />
         </div>
       </div>
     </div>

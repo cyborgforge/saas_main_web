@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import {
   IconAccess,
   IconAi,
@@ -59,17 +60,33 @@ const FEATURES = [
 export function FeatureOrbit() {
   const [activeId, setActiveId] = useState<(typeof FEATURES)[number]["id"]>("ledger");
   const [paused, setPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
   const active = FEATURES.find((item) => item.id === activeId) ?? FEATURES[0];
   const Icon = active.icon;
 
+  useEffect(() => {
+    if (paused || reduceMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveId((current) => {
+        const index = FEATURES.findIndex((item) => item.id === current);
+        return FEATURES[(index + 1) % FEATURES.length].id;
+      });
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [paused, reduceMotion]);
+
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
+    <div
+      className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Feature listing</p>
         <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
           Shared capabilities across billing, stock, warehouse, delivery, and finance
         </h2>
-        <div className="mt-8 flex items-start gap-4">
+        <div key={active.id} className="animate-home-fade-swap mt-8 flex items-start gap-4">
           <Icon className="mt-1 h-10 w-10 text-[#0e5e7f] dark:text-cyan-300" />
           <div>
             <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-2xl text-gray-900 dark:text-white">{active.label}</h3>
@@ -85,7 +102,7 @@ export function FeatureOrbit() {
                 setActiveId(feature.id);
                 setPaused(true);
               }}
-              className={`border px-3 py-2 text-xs font-semibold ${
+              className={`border px-3 py-2 text-xs font-semibold transition-colors ${
                 feature.id === active.id
                   ? "border-[#0a1922] bg-[#0a1922] text-white"
                   : "border-slate-300 text-gray-700 dark:border-gray-700 dark:text-gray-300"

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { AiPanel } from "@/components/home/ai-panel";
 import { DemoWalkthrough } from "@/components/home/demo-walkthrough";
 import { FaqList } from "@/components/home/faq-list";
 import { FeatureOrbit } from "@/components/home/feature-orbit";
 import { FrictionWidget } from "@/components/home/friction-widget";
+import { CountUp } from "@/components/home/count-up";
 import { HeroStage } from "@/components/home/hero-stage";
+import { KenBurns } from "@/components/home/ken-burns";
+import { LedgerTicker } from "@/components/home/ledger-ticker";
 import {
   IconAccess,
   IconAward,
@@ -118,13 +120,18 @@ export default function Home() {
         <HeroStage />
       </section>
 
+      <LedgerTicker />
+
       <section className="border-b border-slate-200 bg-white dark:border-gray-800 dark:bg-[#0a0a0a]">
         <div className="mx-auto grid max-w-7xl gap-px bg-slate-200 dark:bg-gray-800 md:grid-cols-5">
-          {TRUST_POINTS.map((item) => {
+          {TRUST_POINTS.map((item, index) => {
             const Icon = item.icon;
             return (
               <div key={item.label} className="flex items-start gap-3 bg-white px-5 py-5 dark:bg-[#0a0a0a]">
-                <Icon className="mt-0.5 h-6 w-6 shrink-0 text-[#0e5e7f] dark:text-cyan-300" />
+                <Icon
+                  className="animate-home-icon-rise mt-0.5 h-6 w-6 shrink-0 text-[#0e5e7f] motion-reduce:animate-none dark:text-cyan-300"
+                  style={{ animationDelay: `${index * 80}ms` }}
+                />
                 <div>
                   <p className="text-sm font-medium leading-5 text-gray-800 dark:text-white">{item.label}</p>
                   <p className="mt-1 text-xs leading-5 text-gray-500 dark:text-gray-400">{item.detail}</p>
@@ -184,7 +191,9 @@ export default function Home() {
 
       <section id="compare" className="scroll-mt-28 bg-[linear-gradient(180deg,#0e5e7f_0%,#1a6e88_30%,#2a7e90_60%,#3a8e98_100%)] py-20 dark:bg-none dark:bg-[#050505]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <ThenNowSlider />
+          <Reveal>
+            <ThenNowSlider />
+          </Reveal>
         </div>
       </section>
 
@@ -283,15 +292,9 @@ export default function Home() {
                 const Icon = domain.icon;
                 return (
                   <Reveal key={domain.title} delay={index * 0.04}>
-                    <article className="theme-card overflow-hidden border border-slate-200 dark:border-gray-800">
-                      <div className="relative h-44 w-full">
-                        <Image
-                          src={domain.image}
-                          alt={domain.alt}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                          className="object-cover"
-                        />
+                    <article className="theme-card group overflow-hidden border border-slate-200 dark:border-gray-800">
+                      <div className="relative h-44 w-full overflow-hidden">
+                        <KenBurns src={domain.image} alt={domain.alt} sizes="(max-width: 768px) 100vw, 50vw" />
                       </div>
                       <div className="p-6">
                         <Icon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
@@ -316,24 +319,31 @@ export default function Home() {
 
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <FeatureOrbit />
+          <Reveal>
+            <FeatureOrbit />
+          </Reveal>
         </div>
       </section>
 
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <DemoWalkthrough />
+          <Reveal>
+            <DemoWalkthrough />
+          </Reveal>
         </div>
       </section>
 
       <section className="border-y border-slate-200 bg-white py-16 dark:border-gray-800 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
+          <Reveal>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Uses and access</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Where Fluxworks is used</h2>
           <div className="mt-8 grid gap-px bg-slate-200 dark:bg-gray-800 sm:grid-cols-3">
             {USAGE_STATS.map((item) => (
               <div key={item.label} className="bg-white px-5 py-6 dark:bg-[#0a0a0a]">
-                <p className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-3xl text-gray-900 dark:text-white">{item.value}</p>
+                <p className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-3xl text-gray-900 dark:text-white">
+                  <CountUp value={item.value} />
+                </p>
                 <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{item.label}</p>
               </div>
             ))}
@@ -352,6 +362,7 @@ export default function Home() {
               Book live Demo
             </Link>
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -370,6 +381,7 @@ export default function Home() {
 
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
+          <Reveal>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Awards</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Awards and recognition</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -381,11 +393,13 @@ export default function Home() {
               </article>
             ))}
           </div>
+          </Reveal>
         </div>
       </section>
 
       <section id="reviews" className="scroll-mt-28 border-y border-slate-200 bg-white py-16 dark:border-gray-800 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
+          <Reveal>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Review scores</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Customer reviews</h2>
           <div className="mt-10 grid gap-px bg-slate-200 dark:bg-gray-800 sm:grid-cols-2 lg:grid-cols-4">
@@ -399,17 +413,21 @@ export default function Home() {
               </article>
             ))}
           </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <TestimonialRail />
+          <Reveal>
+            <TestimonialRail />
+          </Reveal>
         </div>
       </section>
 
       <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
+          <Reveal>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Values and principles</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">Values and operating principles</h2>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -428,15 +446,19 @@ export default function Home() {
               </div>
             ))}
           </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-12 xl:px-16">
+          <Reveal>
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">About Fluxworks</p>
             <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">{LANDING_ABOUT.heading}</h2>
           </div>
+          </Reveal>
+          <Reveal delay={0.06}>
           <div>
             <p className="text-base leading-8 text-gray-700 dark:text-gray-300">{LANDING_ABOUT.body}</p>
             <ul className="mt-5 flex flex-wrap gap-2">
@@ -450,19 +472,23 @@ export default function Home() {
               Read about the company
             </Link>
           </div>
+          </Reveal>
         </div>
       </section>
 
       <section id="faq" className="scroll-mt-28 bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <Reveal>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-center text-[#0e5e7f] dark:text-cyan-300">FAQ</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 mb-10 text-center text-4xl text-gray-900 dark:text-white">Frequently asked questions</h2>
           <FaqList />
+          </Reveal>
         </div>
       </section>
 
       <section className="bg-[#06181E] py-20 dark:bg-[#111111]">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <Reveal>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-4xl text-white md:text-5xl">See Fluxworks running on your own SKU catalog</h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/70">
             20-minute live demo on your own SKU catalog.
@@ -473,6 +499,7 @@ export default function Home() {
           >
             Book live Demo
           </Link>
+          </Reveal>
         </div>
       </section>
     </div>

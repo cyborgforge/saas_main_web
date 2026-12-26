@@ -65,11 +65,11 @@ export function FrictionWidget() {
         <div className="grid gap-px bg-slate-200 dark:bg-gray-800 sm:grid-cols-2">
           <div className="bg-white px-5 py-4 dark:bg-[#0a0a0a]">
             <p className="text-[11px] uppercase tracking-[0.14em] text-gray-500">Reconciliation lag</p>
-            <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">{hours.toFixed(1)} hrs/wk</p>
+            <p key={hours} className="animate-home-fade-swap mt-2 text-2xl font-semibold text-gray-900 dark:text-white">{hours.toFixed(1)} hrs/wk</p>
           </div>
           <div className="bg-white px-5 py-4 dark:bg-[#0a0a0a]">
             <p className="text-[11px] uppercase tracking-[0.14em] text-gray-500">Fragmented tool spend</p>
-            <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">
+            <p key={spend} className="animate-home-fade-swap mt-2 text-2xl font-semibold text-gray-900 dark:text-white">
               ₹{spend.toLocaleString("en-IN")}/mo
             </p>
           </div>

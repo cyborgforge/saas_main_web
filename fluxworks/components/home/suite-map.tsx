@@ -1,5 +1,6 @@
 "use client";
 
+import { useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
   IconCrm,
@@ -68,11 +69,12 @@ type AppId = (typeof APPS)[number]["id"];
 export function SuiteMap() {
   const [activeId, setActiveId] = useState<AppId>("pos");
   const [paused, setPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
   const active = APPS.find((app) => app.id === activeId) ?? APPS[1];
   const ActiveIcon = active.icon;
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || reduceMotion) return;
     const timer = window.setInterval(() => {
       setActiveId((current) => {
         const index = APPS.findIndex((app) => app.id === current);
@@ -80,7 +82,7 @@ export function SuiteMap() {
       });
     }, 2800);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, reduceMotion]);
 
   function choose(id: AppId) {
     setActiveId(id);
@@ -110,6 +112,7 @@ export function SuiteMap() {
         </svg>
 
         <div className="absolute top-1/2 left-1/2 z-10 flex h-[92px] w-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center border border-[#A4C8FF]/50 bg-[#06181E] text-center">
+          <span className="animate-home-pulse-ring pointer-events-none absolute inset-0 border border-[#A4C8FF]/40 motion-reduce:hidden" />
           <span className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-lg text-white">Fluxworks</span>
           <span className="mt-1 text-[10px] uppercase tracking-[0.14em] text-[#A4C8FF]">Platform</span>
         </div>
@@ -156,7 +159,7 @@ export function SuiteMap() {
       </div>
 
       <div className="mt-4 border border-white/10 bg-white/5 p-4">
-        <div className="flex items-start gap-3">
+        <div key={active.id} className="animate-home-fade-swap flex items-start gap-3">
           <ActiveIcon className="mt-0.5 h-7 w-7 shrink-0 text-[#A4C8FF]" />
           <div>
             <p className="text-sm font-semibold text-white">{active.label}</p>

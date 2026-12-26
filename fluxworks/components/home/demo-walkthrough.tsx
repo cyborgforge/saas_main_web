@@ -72,11 +72,11 @@ export function DemoWalkthrough() {
             alt={step.alt}
             fill
             sizes="(max-width: 1024px) 100vw, 60vw"
-            className="object-cover"
+            className="animate-home-fade-swap animate-home-kenburns object-cover motion-reduce:animate-none"
           />
         </div>
         <div className="flex flex-col justify-between border border-slate-200 p-6 dark:border-gray-800">
-          <div>
+          <div key={step.id} className="animate-home-fade-swap">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500">Step {index + 1} of {STEPS.length}</p>
             <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-3xl text-gray-900 dark:text-white">{step.title}</h3>
             <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">{step.copy}</p>
