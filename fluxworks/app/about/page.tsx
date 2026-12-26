@@ -7,12 +7,7 @@ export default function AboutPage() {
   return (
     <div className="dark:bg-[#050505]">
       {/* Hero Section */}
-      <section
-        className="relative py-20 md:py-32"
-        style={{
-          background: "var(--product-hero-gradient)",
-        }}
-      >
+      <section className="relative bg-[linear-gradient(180deg,#9CDBF5_0%,#B8E6F7_100%)] py-20 md:py-32 dark:bg-[linear-gradient(180deg,#000000_0%,#1a1a1a_100%)]">
         <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 md:px-12 pt-10 relative">
           {/* Megaphone Icon - Left Side */}
           <div className="hidden md:block absolute left-20 top-8/12 -translate-y-1/2 w-48 h-48 pointer-events-none">

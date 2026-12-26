@@ -10,12 +10,7 @@ export default function ContactPage() {
   return (
     <div className="dark:bg-[#050505]">
       {/* Hero Section */}
-      <section
-        className="relative py-20 md:py-32"
-        style={{
-          background: "var(--product-hero-gradient)",
-        }}
-      >
+      <section className="relative bg-[linear-gradient(180deg,#9CDBF5_0%,#B8E6F7_100%)] py-20 md:py-32 dark:bg-[linear-gradient(180deg,#000000_0%,#1a1a1a_100%)]">
         <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-16 text-center">
           <h1
             className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6"

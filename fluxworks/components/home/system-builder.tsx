@@ -57,8 +57,8 @@ export function SystemBuilder() {
   return (
     <div>
       <div className="mb-8 max-w-2xl">
-        <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Build your system</p>
-        <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Build your system</p>
+        <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
           Select the suite that matches the organisation
         </h2>
         <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">
@@ -118,8 +118,8 @@ export function SystemBuilder() {
         </div>
 
         <div className="border border-slate-200 bg-[#06181E] p-6 text-white dark:border-gray-800">
-          <p className="home-kicker text-cyan-300">Recommended modules</p>
-          <h3 className="home-display mt-3 text-3xl">{business.label}</h3>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Recommended modules</p>
+          <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-3xl">{business.label}</h3>
           <p className="mt-3 text-sm leading-6 text-white/70">
             {chosen.length} selected products for this operating model.
           </p>

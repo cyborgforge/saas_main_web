@@ -233,8 +233,8 @@ export function ThenNowSlider() {
     >
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="home-kicker text-white/70">With and without the product</p>
-          <h2 className="home-display mt-3 text-4xl text-white md:text-5xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">With and without the product</p>
+          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-white md:text-5xl">
             Then and Now
           </h2>
           <p className="mt-4 text-sm leading-7 text-white/75">

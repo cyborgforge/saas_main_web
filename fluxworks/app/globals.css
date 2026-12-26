@@ -1,50 +1,32 @@
-/* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Hide scrollbar while keeping functionality */
-html {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
+@theme {
+  --animate-home-marquee: home-marquee 42s linear infinite;
+  --animate-home-orbit: home-orbit 28s linear infinite;
+  --animate-home-suite-flow: home-suite-flow 1.2s linear infinite;
 
-html::-webkit-scrollbar {
-  display: none;
-}
-
-body {
-  font-family: 'Inter', Arial, Helvetica, sans-serif;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-body::-webkit-scrollbar {
-  display: none;
-}
-
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --border: 0 0% 89.8%;
-    --product-hero-gradient: linear-gradient(180deg, #9CDBF5 0%, #B8E6F7 100%);
+  @keyframes home-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
-  .dark {
-    --background: 0 0% 3%;
-    --foreground: 0 0% 98%;
-    --border: 0 0% 20%;
-    --product-hero-gradient: linear-gradient(180deg, #000000 0%, #1a1a1a 100%);
-  }
-}
 
-@layer base {
-  * {
-    border-color: hsl(var(--border));
+  @keyframes home-orbit {
+    from {
+      transform: rotateZ(0deg);
+    }
+    to {
+      transform: rotateZ(360deg);
+    }
   }
-  body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+
+  @keyframes home-suite-flow {
+    to {
+      stroke-dashoffset: -32;
+    }
   }
 }

@@ -54,8 +54,8 @@ export function DifferenceViewer() {
   return (
     <div className="mt-16">
       <div className="mb-8">
-        <p className="home-kicker text-white/70">Interactive difference</p>
-        <h2 className="home-display mt-2 text-4xl text-white md:text-5xl">Choose a workflow. See the change.</h2>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">Interactive difference</p>
+        <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-2 text-4xl text-white md:text-5xl">Choose a workflow. See the change.</h2>
       </div>
 
       <div className="mb-6 flex flex-wrap gap-2">
@@ -82,16 +82,16 @@ export function DifferenceViewer() {
 
       <div className="grid gap-px bg-white/15 md:grid-cols-2">
           <div className="bg-[#12343f] p-6 md:p-8">
-            <p className="home-kicker text-white/50">Without a connected system</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">Without a connected system</p>
             <p className="mt-4 text-base leading-7 text-white/80">{active.without}</p>
           </div>
           <div className="bg-white p-6 text-[#0a1922] dark:bg-[#0f0f0f] dark:text-white md:p-8">
             <div className="flex items-center gap-3">
               <Icon className="h-7 w-7 text-[#0e5e7f] dark:text-cyan-300" />
-              <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">With Fluxworks</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">With Fluxworks</p>
             </div>
             <p className="mt-4 text-base leading-7 text-[#2d3748] dark:text-gray-300">{active.withProduct}</p>
-          <p className="home-display mt-6 text-2xl">{active.outcome}</p>
+          <p className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-6 text-2xl">{active.outcome}</p>
         </div>
       </div>
     </div>

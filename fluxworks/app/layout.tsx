@@ -1,11 +1,17 @@
 import React from "react";
 import type { Metadata } from "next";
 
-import { Anton, Schibsted_Grotesk } from "next/font/google";
+import { Anton, Inter, Schibsted_Grotesk } from "next/font/google";
 
 import "./globals.css";
 import { PageShell } from "../components/page-shell";
 import { ThemeProvider } from "../components/theme-provider";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+});
 
 const anton = Anton({
   weight: "400",
@@ -35,8 +41,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`font-sans antialiased ${anton.variable} ${display.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className="[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+    >
+      <body
+        className={`${inter.className} antialiased bg-white text-[#0a0a0a] dark:bg-[#080808] dark:text-[#fafafa] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${inter.variable} ${anton.variable} ${display.variable}`}
+      >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <PageShell>{children}</PageShell>
         </ThemeProvider>

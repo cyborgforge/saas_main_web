@@ -100,17 +100,17 @@ export function SuiteMap() {
 
       <div className="relative hidden min-h-[340px] md:block">
         <svg viewBox="0 0 420 340" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-          <path d="M210 42 V128" className={activeId === "erp" ? "home-suite-link is-active" : "home-suite-link"} />
-          <path d="M78 96 C120 96 150 140 176 158" className={activeId === "pos" ? "home-suite-link is-active" : "home-suite-link"} />
-          <path d="M342 96 C300 96 270 140 244 158" className={activeId === "invoice" ? "home-suite-link is-active" : "home-suite-link"} />
-          <path d="M78 230 C120 230 150 196 176 178" className={activeId === "warehouse" ? "home-suite-link is-active" : "home-suite-link"} />
-          <path d="M342 230 C300 230 270 196 244 178" className={activeId === "crm" ? "home-suite-link is-active" : "home-suite-link"} />
-          <path d="M128 312 C150 280 176 230 196 196" className={activeId === "delivery" ? "home-suite-link is-active" : "home-suite-link"} />
-          <path d="M292 312 C270 280 244 230 224 196" className={activeId === "payroll" ? "home-suite-link is-active" : "home-suite-link"} />
+          <path d="M210 42 V128" className={activeId === "erp" ? "fill-none stroke-[#a4c8ff] stroke-[2.2] [stroke-dasharray:7_9] animate-home-suite-flow motion-reduce:animate-none" : "fill-none stroke-[rgba(164,200,255,0.22)] stroke-[1.6]"} />
+          <path d="M78 96 C120 96 150 140 176 158" className={activeId === "pos" ? "fill-none stroke-[#a4c8ff] stroke-[2.2] [stroke-dasharray:7_9] animate-home-suite-flow motion-reduce:animate-none" : "fill-none stroke-[rgba(164,200,255,0.22)] stroke-[1.6]"} />
+          <path d="M342 96 C300 96 270 140 244 158" className={activeId === "invoice" ? "fill-none stroke-[#a4c8ff] stroke-[2.2] [stroke-dasharray:7_9] animate-home-suite-flow motion-reduce:animate-none" : "fill-none stroke-[rgba(164,200,255,0.22)] stroke-[1.6]"} />
+          <path d="M78 230 C120 230 150 196 176 178" className={activeId === "warehouse" ? "fill-none stroke-[#a4c8ff] stroke-[2.2] [stroke-dasharray:7_9] animate-home-suite-flow motion-reduce:animate-none" : "fill-none stroke-[rgba(164,200,255,0.22)] stroke-[1.6]"} />
+          <path d="M342 230 C300 230 270 196 244 178" className={activeId === "crm" ? "fill-none stroke-[#a4c8ff] stroke-[2.2] [stroke-dasharray:7_9] animate-home-suite-flow motion-reduce:animate-none" : "fill-none stroke-[rgba(164,200,255,0.22)] stroke-[1.6]"} />
+          <path d="M128 312 C150 280 176 230 196 196" className={activeId === "delivery" ? "fill-none stroke-[#a4c8ff] stroke-[2.2] [stroke-dasharray:7_9] animate-home-suite-flow motion-reduce:animate-none" : "fill-none stroke-[rgba(164,200,255,0.22)] stroke-[1.6]"} />
+          <path d="M292 312 C270 280 244 230 224 196" className={activeId === "payroll" ? "fill-none stroke-[#a4c8ff] stroke-[2.2] [stroke-dasharray:7_9] animate-home-suite-flow motion-reduce:animate-none" : "fill-none stroke-[rgba(164,200,255,0.22)] stroke-[1.6]"} />
         </svg>
 
         <div className="absolute top-1/2 left-1/2 z-10 flex h-[92px] w-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center border border-[#A4C8FF]/50 bg-[#06181E] text-center">
-          <span className="home-display text-lg text-white">Fluxworks</span>
+          <span className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-lg text-white">Fluxworks</span>
           <span className="mt-1 text-[10px] uppercase tracking-[0.14em] text-[#A4C8FF]">Platform</span>
         </div>
 

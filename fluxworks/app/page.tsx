@@ -33,7 +33,6 @@ import { Reveal } from "@/components/home/reveal";
 import { SystemBuilder } from "@/components/home/system-builder";
 import { TestimonialRail } from "@/components/home/testimonial-rail";
 import { ThenNowSlider } from "@/components/home/then-now-slider";
-import "@/components/home/home.css";
 
 const LOGO_CAROUSEL_IDS = [1, 2, 3, 4] as const;
 const LOGO_TRACK = [...LOGO_CAROUSEL_IDS, ...LOGO_CAROUSEL_IDS, ...LOGO_CAROUSEL_IDS, ...LOGO_CAROUSEL_IDS];
@@ -211,8 +210,8 @@ export default function Home() {
       <section className="bg-[#06181E] py-20 dark:bg-[#111111]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-12 xl:px-16">
           <Reveal>
-            <p className="home-kicker text-cyan-300">AI suite</p>
-            <h2 className="home-display mt-3 text-4xl text-white md:text-5xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">AI suite</p>
+            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-white md:text-5xl">
               AI for inventory, billing, and fulfilment
             </h2>
             <p className="mt-4 text-sm leading-7 text-white/70">
@@ -261,8 +260,8 @@ export default function Home() {
       <section id="products" className="bg-[#06181E] py-20 dark:bg-[#111111]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-            <p className="home-kicker text-cyan-300">Product listing</p>
-            <h2 className="home-display mt-3 max-w-2xl text-4xl text-white md:text-5xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Product listing</p>
+            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">
               Fluxworks products
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70">
@@ -276,7 +275,7 @@ export default function Home() {
                 <Reveal key={product.title} delay={index * 0.03}>
                   <article className="grid items-center gap-4 py-6 md:grid-cols-[72px_260px_1fr_140px]">
                     <Icon className="h-10 w-10 text-[#A4C8FF]" />
-                    <h3 className="home-display text-2xl text-white">{product.title}</h3>
+                    <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-2xl text-white">{product.title}</h3>
                     <p className="text-sm leading-6 text-white/70">{product.description}</p>
                     <Link href="/product" className="text-sm font-semibold text-cyan-300 hover:text-white">
                       View product
@@ -298,8 +297,8 @@ export default function Home() {
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-            <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Solutions</p>
-            <h2 className="home-display mt-3 max-w-2xl text-4xl text-gray-900 dark:text-white md:text-5xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Solutions</p>
+            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-gray-900 dark:text-white md:text-5xl">
               Retail, chain, distribution, and enterprise warehouse solutions
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
@@ -314,7 +313,7 @@ export default function Home() {
                   <article className="border-t border-slate-200 pt-6 dark:border-gray-800">
                     <div className="flex items-center gap-3">
                       <Icon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
-                      <h3 className="home-display text-2xl text-gray-900 dark:text-white">{solution.title}</h3>
+                      <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-2xl text-gray-900 dark:text-white">{solution.title}</h3>
                     </div>
                     <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">{solution.description}</p>
                   </article>
@@ -328,8 +327,8 @@ export default function Home() {
       <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-            <p className="home-kicker text-cyan-300">Product use cases</p>
-            <h2 className="home-display mt-3 max-w-2xl text-4xl text-white md:text-5xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Product use cases</p>
+            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">
               Industry workflows with operating pictures
             </h2>
           </Reveal>
@@ -342,7 +341,7 @@ export default function Home() {
                     <img src={domain.image} alt={domain.alt} className="h-44 w-full object-cover" />
                     <div className="p-6">
                       <Icon className="h-8 w-8 text-[#0e5e7f] dark:text-cyan-300" />
-                      <h3 className="home-display mt-4 text-2xl text-gray-900 dark:text-white">{domain.title}</h3>
+                      <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-4 text-2xl text-gray-900 dark:text-white">{domain.title}</h3>
                       <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">{domain.description}</p>
                     </div>
                   </article>
@@ -367,12 +366,12 @@ export default function Home() {
 
       <section className="border-y border-slate-200 bg-white py-16 dark:border-gray-800 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Uses and access</p>
-          <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white">Where Fluxworks is used</h2>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Uses and access</p>
+          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Where Fluxworks is used</h2>
           <div className="mt-10 grid gap-px bg-slate-200 dark:bg-gray-800 sm:grid-cols-2">
             {USES.map((item) => (
               <div key={item.title} className="bg-white px-5 py-6 dark:bg-[#0a0a0a]">
-                <p className="home-display text-2xl text-gray-900 dark:text-white">{item.title}</p>
+                <p className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-2xl text-gray-900 dark:text-white">{item.title}</p>
                 <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{item.detail}</p>
               </div>
             ))}
@@ -398,7 +397,7 @@ export default function Home() {
         <p className="mb-6 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">
           Corporate clients
         </p>
-        <div className="home-marquee flex w-max items-center gap-14 px-6">
+        <div className="animate-home-marquee flex w-max items-center gap-14 px-6 hover:[animation-play-state:paused] motion-reduce:animate-none">
           {LOGO_TRACK.map((id, index) => (
             <img key={`${id}-${index}`} src={`/item_${id}.png`} alt="Corporate client logo" className="h-8 w-auto" />
           ))}
@@ -407,8 +406,8 @@ export default function Home() {
 
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Awards</p>
-          <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white">Awards and recognition</h2>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Awards</p>
+          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Awards and recognition</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
             Recognition is assessed on retail operations, statutory invoicing, and multi-outlet control. Confirmed award records are shared during the live demonstration.
           </p>
@@ -426,8 +425,8 @@ export default function Home() {
 
       <section className="border-y border-slate-200 bg-white py-16 dark:border-gray-800 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Review scores</p>
-          <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white">Customer reviews</h2>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Review scores</p>
+          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Customer reviews</h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-gray-600 dark:text-gray-400">
             Customer review records for each suite are shared during the live demonstration, so the figures presented match the current published record.
           </p>
@@ -442,13 +441,13 @@ export default function Home() {
 
       <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="home-kicker text-cyan-300">Values and principles</p>
-          <h2 className="home-display mt-3 max-w-2xl text-4xl text-white md:text-5xl">Values and operating principles</h2>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Values and principles</p>
+          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">Values and operating principles</h2>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             {VALUES.map((value, index) => (
               <div key={value.title} className="border-t border-white/10 pt-5">
                 <p className="text-sm text-cyan-300">{String(index + 1).padStart(2, "0")}</p>
-                <h3 className="home-display mt-2 text-2xl text-white">{value.title}</h3>
+                <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-2 text-2xl text-white">{value.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-white/70">{value.detail}</p>
               </div>
             ))}
@@ -459,8 +458,8 @@ export default function Home() {
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-12 xl:px-16">
           <div>
-            <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">About Fluxworks</p>
-            <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white">Company and team</h2>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">About Fluxworks</p>
+            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Company and team</h2>
           </div>
           <div>
             <p className="text-base leading-8 text-gray-700 dark:text-gray-300">
@@ -475,15 +474,15 @@ export default function Home() {
 
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <p className="home-kicker text-center text-[#0e5e7f] dark:text-cyan-300">FAQ</p>
-          <h2 className="home-display mt-3 mb-10 text-center text-4xl text-gray-900 dark:text-white">Frequently asked questions</h2>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-center text-[#0e5e7f] dark:text-cyan-300">FAQ</p>
+          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 mb-10 text-center text-4xl text-gray-900 dark:text-white">Frequently asked questions</h2>
           <FaqList />
         </div>
       </section>
 
       <section className="bg-[#06181E] py-20 dark:bg-[#111111]">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <h2 className="home-display text-4xl text-white md:text-5xl">Book a live demonstration</h2>
+          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-4xl text-white md:text-5xl">Book a live demonstration</h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/70">
             Review the required suites and products with the Fluxworks team.
           </p>

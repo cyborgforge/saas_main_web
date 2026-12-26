@@ -72,14 +72,14 @@ export function FeatureOrbit() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
       <div>
-        <p className="home-kicker text-[#0e5e7f] dark:text-cyan-300">Feature listing</p>
-        <h2 className="home-display mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Feature listing</p>
+        <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
           Operating features across billing, stock, warehouse, and finance
         </h2>
         <div className="mt-8 flex items-start gap-4">
           <Icon className="mt-1 h-10 w-10 text-[#0e5e7f] dark:text-cyan-300" />
           <div>
-            <h3 className="home-display text-2xl text-gray-900 dark:text-white">{active.label}</h3>
+            <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-2xl text-gray-900 dark:text-white">{active.label}</h3>
             <p className="mt-3 max-w-md text-sm leading-7 text-gray-600 dark:text-gray-400">{active.detail}</p>
           </div>
         </div>
@@ -110,7 +110,7 @@ export function FeatureOrbit() {
         onMouseLeave={() => setPaused(false)}
       >
         <div className="absolute inset-8 rounded-full border border-[#0e5e7f]/20 dark:border-cyan-300/20" />
-        <div className={`home-orbit absolute inset-0 ${paused ? "is-paused" : ""}`}>
+        <div className={`animate-home-orbit absolute inset-0 motion-reduce:animate-none ${paused ? "[animation-play-state:paused]" : ""}`}>
           {FEATURES.map((feature, index) => {
             const FeatureIcon = feature.icon;
             const angle = (360 / FEATURES.length) * index;

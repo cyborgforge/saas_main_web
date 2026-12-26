@@ -7,8 +7,8 @@ export function HeroStage() {
   return (
     <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-28 sm:px-6 md:grid-cols-[1.02fr_0.98fr] md:pb-20 md:pt-32 lg:px-12 xl:px-16">
       <div>
-        <p className="home-kicker text-white/70">SaaS products for enterprise operations</p>
-        <h1 className="home-display mt-5 max-w-xl text-[42px] leading-[0.98] text-white sm:text-5xl xl:text-[64px]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">SaaS products for enterprise operations</p>
+        <h1 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-5 max-w-xl text-[42px] leading-[0.98] text-white sm:text-5xl xl:text-[64px]">
           Retail, pharmacy, warehouse, and business automation software
         </h1>
         <p className="mt-6 max-w-lg text-[15px] leading-7 text-white/82">

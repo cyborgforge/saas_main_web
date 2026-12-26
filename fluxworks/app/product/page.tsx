@@ -242,12 +242,7 @@ export default function ProductPage() {
   return (
     <div className="min-h-screen dark:bg-[#050505]">
       {/* Hero Section */}
-      <section
-        className="relative py-20 md:py-32"
-        style={{
-          background: "var(--product-hero-gradient)",
-        }}
-      >
+      <section className="relative bg-[linear-gradient(180deg,#9CDBF5_0%,#B8E6F7_100%)] py-20 md:py-32 dark:bg-[linear-gradient(180deg,#000000_0%,#1a1a1a_100%)]">
         <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 relative">
           <div className="grid md:grid-cols-2 gap-10 lg:gap-12 items-center">
             {/* Left Content */}
