@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -8,17 +8,27 @@ import { useEffect, useState } from "react";
 const STEPS = [
   {
     id: "billing",
-    title: "Counter billing",
-    copy: "Review a live counter workflow, including barcode checkout and invoice issue.",
-    image: "/Gemini_Generated_Image_xidhsuxidhsuxidh.png",
+    time: "00:00",
+    title: "Offline POS bill",
+    copy: "A barcode bill is issued at the counter, including GST, stock update, and offline continuity.",
+    image: "/domain-retail.jpg",
     alt: "Operations team reviewing live user and outlet activity",
   },
   {
     id: "warehouse",
-    title: "Warehouse fulfilment",
-    copy: "Review receiving, bin control, and dispatch on the warehouse floor.",
-    image: "/Gemini_Generated_Image_5h0ni55h0ni55h0n.png",
+    time: "00:55",
+    title: "FEFO and bin pick",
+    copy: "Warehouse fulfilment follows FEFO allocation, bin control, and dispatch on the same stock record.",
+    image: "/domain-operations.jpg",
     alt: "Warehouse associate scanning stock against a live fulfilment view",
+  },
+  {
+    id: "delivery",
+    time: "01:50",
+    title: "Rider COD sync",
+    copy: "The Smart Delivery App closes proof of delivery and reconciles COD against the original invoice.",
+    image: "/domain-retail.jpg",
+    alt: "Delivery operations team reviewing live order and dispatch activity",
   },
 ] as const;
 
@@ -37,12 +47,12 @@ export function DemoWalkthrough() {
   }, [playing, reduceMotion]);
 
   return (
-    <div>
+    <div id="demo" className="scroll-mt-28">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Demo pictures and videos</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-            Product demonstration
+            Platform walkthrough
           </h2>
         </div>
         <button
@@ -55,12 +65,14 @@ export function DemoWalkthrough() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="relative overflow-hidden border border-slate-200 dark:border-gray-800">
-          <img
+        <div className="relative h-[320px] overflow-hidden border border-slate-200 dark:border-gray-800 md:h-[420px]">
+          <Image
             key={step.id}
             src={step.image}
             alt={step.alt}
-            className="h-[320px] w-full object-cover md:h-[420px]"
+            fill
+            sizes="(max-width: 1024px) 100vw, 60vw"
+            className="object-cover"
           />
         </div>
         <div className="flex flex-col justify-between border border-slate-200 p-6 dark:border-gray-800">
@@ -69,7 +81,7 @@ export function DemoWalkthrough() {
             <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-3xl text-gray-900 dark:text-white">{step.title}</h3>
             <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">{step.copy}</p>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-2">
+          <div className="mt-8 grid gap-2">
             {STEPS.map((item, stepIndex) => (
               <button
                 key={item.id}
@@ -84,6 +96,7 @@ export function DemoWalkthrough() {
                     : "border-slate-200 text-gray-700 dark:border-gray-700 dark:text-gray-300"
                 }`}
               >
+                <span className="mr-3 text-[11px] font-semibold uppercase tracking-[0.14em] opacity-70">{item.time}</span>
                 {item.title}
               </button>
             ))}
@@ -94,9 +107,9 @@ export function DemoWalkthrough() {
       <div className="mt-6 grid gap-6 border border-slate-200 p-6 dark:border-gray-800 md:grid-cols-[1.2fr_0.8fr] md:items-center">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Demo video</p>
-          <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-3xl text-gray-900 dark:text-white">Live product walkthrough</h3>
+          <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-3xl text-gray-900 dark:text-white">See a barcode bill update warehouse stock and dispatch a rider</h3>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
-            A recorded demonstration is presented with the Fluxworks team, covering billing, inventory, warehouse, and multi-outlet control on the live system.
+            The walkthrough covers offline POS billing, FEFO bin pick, and rider COD sync. A live demonstration then runs the same flow on the organisation’s own SKU catalog.
           </p>
         </div>
         <Link

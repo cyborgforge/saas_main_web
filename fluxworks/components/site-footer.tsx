@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import Link from "next/link";
 import {
   FOOTER_COMPANY as COMPANY,
@@ -7,6 +7,7 @@ import {
   FOOTER_SOLUTIONS as SOLUTIONS,
 } from "@/lib/content";
 
+
 export function SiteFooter() {
   return (
     <footer className="bg-[#06181E] text-white dark:bg-[#050505]">
@@ -14,10 +15,17 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr]">
           <div>
             <Link href="/" className="inline-flex items-center">
-              <img src="/logo1.png" alt="Fluxworks" className="h-10 w-auto object-contain" />
+              <Image src="/logo1.png" alt="Fluxworks" width={160} height={40} className="h-10 w-auto object-contain" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
               SaaS products for stores, pharmacies, warehouses, and clinic operations.
+            </p>
+            <p className="mt-4 text-sm text-white/70">Made in India</p>
+            <p className="mt-1 text-sm text-white/70">
+              24×7 Support:{" "}
+              <a href="mailto:support@fluxwork.in" className="text-white hover:text-cyan-300">
+                support@fluxwork.in
+              </a>
             </p>
             <Link
               href="/contact"
@@ -89,7 +97,7 @@ export function SiteFooter() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© Fluxworks. All rights reserved.</p>
-          <p>Enterprise operations software for multi-location teams.</p>
+          <p>Fluxworks.in · Made in India · 24×7 Support: support@fluxwork.in</p>
         </div>
       </div>
     </footer>

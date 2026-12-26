@@ -14,20 +14,25 @@ function getClientKey(request: Request) {
 export async function POST(request: Request) {
   try {
     if (isRateLimited(getClientKey(request))) {
-      return NextResponse.json({ error: "Failed to send email" }, { status: 429 });
+      return NextResponse.json({ error: "Too many requests. Please wait a few minutes and try again." }, { status: 429 });
     }
 
-    const body = await request.json();
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "The request body must be valid JSON." }, { status: 400 });
+    }
     const parsed = parseContactPayload(body);
     if (!parsed.ok) {
-      return NextResponse.json({ error: "Failed to send email" }, { status: 400 });
+      return NextResponse.json({ error: parsed.error }, { status: 400 });
     }
 
     const emailUser = process.env.EMAIL_USER;
     const emailPass = process.env.EMAIL_PASS;
     if (!emailUser || !emailPass) {
       console.error("Contact email is not configured");
-      return NextResponse.json({ error: "Failed to send email" }, { status: 500 });
+      return NextResponse.json({ error: "Contact email is not configured on the server." }, { status: 500 });
     }
 
     const transporter = nodemailer.createTransport({

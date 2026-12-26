@@ -7,9 +7,25 @@ export type ContactPayload = {
   message: string;
 };
 
+export const CONTACT_PRODUCTS = [
+  "ERP",
+  "POS billing app",
+  "Complete Invoicing app",
+  "Warehouse management software",
+  "CRM",
+  "Smart Delivery App",
+  "HR and Payroll",
+  "Online medical consultation app",
+  "Retail solutions",
+  "Business automation",
+  "Pharmacy management suite",
+  "Warehouse management suite",
+] as const;
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_SHORT = 120;
 const MAX_MESSAGE = 4000;
+const ALLOWED_PRODUCTS = new Set<string>(CONTACT_PRODUCTS);
 
 function asTrimmedString(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
@@ -53,8 +69,8 @@ export function parseContactPayload(body: unknown):
   if (data.phone.length > MAX_SHORT) {
     return { ok: false, error: "Phone number is too long" };
   }
-  if (data.product.length > MAX_SHORT) {
-    return { ok: false, error: "Product value is too long" };
+  if (data.product && !ALLOWED_PRODUCTS.has(data.product)) {
+    return { ok: false, error: "Select a product from the list" };
   }
   if (!data.message || data.message.length > MAX_MESSAGE) {
     return { ok: false, error: "Message is required" };

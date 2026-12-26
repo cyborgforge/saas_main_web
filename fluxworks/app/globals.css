@@ -30,3 +30,49 @@
     }
   }
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter), Inter, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-inter), sans-serif;
+  letter-spacing: -0.035em;
+}
+
+:focus-visible {
+  outline: 2px solid #0e5e7f;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #67e8f9;
+}
+
+.theme-card {
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.theme-card:hover,
+.theme-card:focus-visible {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .theme-card,
+  .theme-card:hover,
+  .theme-card:focus-visible {
+    transform: none;
+    transition: none;
+  }
+}

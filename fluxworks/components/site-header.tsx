@@ -1,7 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -49,8 +49,6 @@ const activeGlass: React.CSSProperties = {
 };
 
 export function SiteHeader() {
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -59,19 +57,6 @@ export function SiteHeader() {
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  useEffect(() => {
-    const controlNavbar = () => {
-      if (window.scrollY > lastScrollY && window.scrollY > 100) {
-        setIsVisible(false);
-      } else {
-        setIsVisible(true);
-      }
-      setLastScrollY(window.scrollY);
-    };
-    window.addEventListener("scroll", controlNavbar);
-    return () => window.removeEventListener("scroll", controlNavbar);
-  }, [lastScrollY]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -84,17 +69,20 @@ export function SiteHeader() {
       {/* Logo — overflow-hidden crops top/bottom whitespace, image scaled up for visual size */}
       <Link href="/" className="flex items-center shrink-0">
         <div className="h-9 overflow-hidden flex items-center">
-          <img
+          <Image
             src={mounted && theme === "dark" ? "/logo1.png" : "/logo2.png"}
             alt="Fluxworks"
+            width={180}
+            height={64}
             className="h-16 w-auto object-contain"
             style={{ marginTop: "-8px", marginBottom: "-8px" }}
+            priority
           />
         </div>
       </Link>
 
       {/* Desktop nav links */}
-      <nav className="flex items-center gap-2">
+      <nav className="flex items-center gap-2" aria-label="Primary">
         {navLinks.map((link) => {
           const active = isActive(link.href);
           return (
@@ -141,11 +129,7 @@ export function SiteHeader() {
   );
 
   return (
-    <header
-      className={`fixed top-3 left-0 right-0 z-40 flex justify-center px-3 sm:px-4 md:px-6 transition-transform duration-300 ${
-        isVisible ? "translate-y-0" : "-translate-y-[150%]"
-      }`}
-    >
+    <header className="fixed top-3 left-0 right-0 z-40 flex justify-center px-3 sm:px-4 md:px-6">
       <div className="max-w-7xl w-full relative">
 
         {/* ═══ DESKTOP NAV (md+) — CSS glass pill ═══ */}
@@ -171,10 +155,13 @@ export function SiteHeader() {
           >
             {/* Logo — fixed width left */}
             <Link href="/" className="flex items-center shrink-0">
-              <img
+              <Image
                 src={mounted && theme === "dark" ? "/logo1.png" : "/logo2.png"}
                 alt="Fluxworks"
+                width={140}
+                height={32}
                 className="h-8 w-auto object-contain"
+                priority
               />
             </Link>
 

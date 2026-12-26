@@ -1,52 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { TESTIMONIALS } from "@/lib/content";
 import { IconChevron } from "@/components/home/icons";
-
-const TESTIMONIALS = [
-  {
-    id: "retail",
-    quote:
-      "Counter close now finishes with the invoice, stock movement, and payment status already recorded for finance review.",
-    role: "Operations Head",
-    context: "Multi-outlet retail",
-  },
-  {
-    id: "pharmacy",
-    quote:
-      "Branch managers and head office work from the same price list, transfer status, and expiry position.",
-    role: "Director",
-    context: "Pharmacy chain",
-  },
-  {
-    id: "warehouse",
-    quote:
-      "Receiving, bin location, and dispatch exceptions are visible without reconstructing the shift from paper logs.",
-    role: "Warehouse Manager",
-    context: "Distribution",
-  },
-  {
-    id: "payroll",
-    quote:
-      "Attendance, leave, and payroll inputs are reviewed in one cycle, so month-end no longer depends on separate spreadsheets.",
-    role: "HR Lead",
-    context: "Business operations",
-  },
-  {
-    id: "clinic",
-    quote:
-      "Consultation notes, follow-up, and billing stay attached to the same patient record across the clinic day.",
-    role: "Clinic Administrator",
-    context: "Outpatient practice",
-  },
-  {
-    id: "delivery",
-    quote:
-      "Dispatch, proof of delivery, and cash collection close against the original order before the shift is signed off.",
-    role: "Dispatch Supervisor",
-    context: "Last-mile operations",
-  },
-] as const;
 
 export function TestimonialRail() {
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -111,10 +67,10 @@ export function TestimonialRail() {
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Testimonials</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-gray-900 dark:text-white md:text-5xl">
-            How operating teams use Fluxworks
+            Store owners, pharmacists, and warehouse leads
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
-            Comments from retail, pharmacy, warehouse, clinic, and delivery roles on day-to-day control after implementation.
+            How counter, pharmacy, and cold-chain teams cut reconciliation work after moving billing, expiry, and COD onto one ledger.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -182,8 +138,10 @@ export function TestimonialRail() {
                 “{item.quote}”
               </blockquote>
               <footer className="mt-8 border-t border-slate-200 pt-4 dark:border-gray-800">
-                <p className="text-sm font-semibold text-gray-900 dark:text-white">{item.role}</p>
-                <p className="mt-1 text-xs uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">{item.context}</p>
+                <p className="text-sm font-semibold text-gray-900 dark:text-white">{item.name}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">
+                  {item.role} · {item.context}
+                </p>
               </footer>
             </article>
           ))}
@@ -201,7 +159,7 @@ export function TestimonialRail() {
               type="button"
               role="tab"
               aria-selected={itemIndex === index}
-              aria-label={`${item.role}, ${item.context}`}
+              aria-label={`${item.name}, ${item.role}`}
               onClick={() => goTo(itemIndex)}
               className={`h-1.5 ${itemIndex === index ? "w-10 bg-[#0e5e7f] dark:bg-cyan-300" : "w-6 bg-slate-300 dark:bg-gray-700"}`}
             />

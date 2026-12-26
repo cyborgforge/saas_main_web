@@ -74,7 +74,7 @@ export function FeatureOrbit() {
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Feature listing</p>
         <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-          Operating features across billing, stock, warehouse, and finance
+          Operating features across billing, stock, warehouse, delivery, and finance
         </h2>
         <div className="mt-8 flex items-start gap-4">
           <Icon className="mt-1 h-10 w-10 text-[#0e5e7f] dark:text-cyan-300" />

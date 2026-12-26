@@ -238,7 +238,7 @@ export function ThenNowSlider() {
             Then and Now
           </h2>
           <p className="mt-4 text-sm leading-7 text-white/75">
-            Compare the same operating process before and after Fluxworks, across billing, inventory, warehouse, outlet control, and delivery.
+            Without a connected system, bill entry is duplicated, expiry dates are missed, rider cash is collected blind, and GST close becomes a month-end reconstruction. With Fluxworks, counter scans, warehouse receipts, and COD delivery post to one GST-compliant ledger.
           </p>
         </div>
         <div className="flex items-center gap-2">

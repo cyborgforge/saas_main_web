@@ -8,7 +8,7 @@ test("parseContactPayload accepts a complete submission", () => {
     businessName: "Analytical Engines",
     phone: "+91 90000 00000",
     email: "ada@example.com",
-    product: "Retail Suite",
+    product: "Retail solutions",
     message: "Please schedule a demonstration.",
   });
 
@@ -23,6 +23,18 @@ test("parseContactPayload rejects missing required fields", () => {
     name: "Ada Lovelace",
     businessName: "",
     email: "ada@example.com",
+    message: "Hello",
+  });
+
+  assert.equal(result.ok, false);
+});
+
+test("parseContactPayload rejects a product that is not in the catalog", () => {
+  const result = parseContactPayload({
+    name: "Ada Lovelace",
+    businessName: "Analytical Engines",
+    email: "ada@example.com",
+    product: "Retail Suite",
     message: "Hello",
   });
 

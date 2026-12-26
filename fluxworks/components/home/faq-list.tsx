@@ -5,17 +5,32 @@ import { FAQS } from "@/lib/content";
 import { IconChevron } from "./icons";
 
 export function FaqList() {
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <div className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-gray-800 dark:border-gray-800">
       {FAQS.map((item, index) => {
         const open = openIndex === index;
         return (
-          <div key={item.question}>
+          <div
+            key={item.question}
+            onMouseEnter={() => setOpenIndex(index)}
+            onMouseLeave={() => setOpenIndex(null)}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setOpenIndex(index);
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse") setOpenIndex(null);
+            }}
+            onFocus={() => setOpenIndex(index)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                setOpenIndex(null);
+              }
+            }}
+          >
             <button
               type="button"
-              onClick={() => setOpenIndex(open ? -1 : index)}
               className="flex w-full items-center justify-between gap-4 py-5 text-left"
               aria-expanded={open}
             >
@@ -26,9 +41,13 @@ export function FaqList() {
                 }`}
               />
             </button>
-            {open && (
-              <p className="pb-5 text-sm leading-7 text-gray-600 dark:text-gray-400">{item.answer}</p>
-            )}
+            <p
+              className={`overflow-hidden text-sm leading-7 text-gray-600 transition-[max-height,opacity,padding] duration-200 dark:text-gray-400 ${
+                open ? "max-h-48 pb-5 opacity-100" : "max-h-0 pb-0 opacity-0"
+              }`}
+            >
+              {item.answer}
+            </p>
           </div>
         );
       })}
