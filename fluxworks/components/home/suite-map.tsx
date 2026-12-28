@@ -96,8 +96,8 @@ export function SuiteMap() {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">Featured apps</p>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-200">{active.label}</p>
+        <p className="text-sm font-medium text-white/55">Featured apps</p>
+        <p className="text-sm font-medium text-cyan-200">{active.label}</p>
       </div>
 
       <div className="relative hidden min-h-[340px] md:block">
@@ -114,7 +114,7 @@ export function SuiteMap() {
         <div className="absolute top-1/2 left-1/2 z-10 flex h-[92px] w-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center border border-[#A4C8FF]/50 bg-[#06181E] text-center">
           <span className="animate-home-pulse-ring pointer-events-none absolute inset-0 border border-[#A4C8FF]/40 motion-reduce:hidden" />
           <span className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] text-lg text-white">Fluxworks</span>
-          <span className="mt-1 text-[10px] uppercase tracking-[0.14em] text-[#A4C8FF]">Platform</span>
+          <span className="mt-1 text-xs text-[#A4C8FF]">Platform</span>
         </div>
 
         {APPS.map((app) => {

@@ -262,10 +262,46 @@ export const CLIENT_NAMES = [
 ] as const;
 
 export const REVIEW_SCORES = [
-  { source: "G2 Crowd", category: "ERP and POS", score: "4.8 / 5.0", count: "1,420+" },
-  { source: "Capterra", category: "Verified reviews", score: "4.9 / 5.0", count: "890+" },
-  { source: "SoftwareSuggest", category: "Buyer ratings", score: "4.8 / 5.0", count: "2,150+" },
-  { source: "Google Play Store", category: "Mobile apps", score: "4.7 / 5.0", count: "18.4K" },
+  {
+    source: "G2 Crowd",
+    category: "ERP and POS",
+    score: "4.8 / 5.0",
+    rating: 4.8,
+    count: "1,420+",
+    logo: "/reviews/g2.svg",
+    logoWidth: 32,
+    logoHeight: 32,
+  },
+  {
+    source: "Capterra",
+    category: "Verified reviews",
+    score: "4.9 / 5.0",
+    rating: 4.9,
+    count: "890+",
+    logo: "/reviews/capterra.png",
+    logoWidth: 32,
+    logoHeight: 32,
+  },
+  {
+    source: "SoftwareSuggest",
+    category: "Buyer ratings",
+    score: "4.8 / 5.0",
+    rating: 4.8,
+    count: "2,150+",
+    logo: "/reviews/softwaresuggest.svg",
+    logoWidth: 168,
+    logoHeight: 22,
+  },
+  {
+    source: "Google Play Store",
+    category: "Mobile apps",
+    score: "4.7 / 5.0",
+    rating: 4.7,
+    count: "18.4K",
+    logo: "/reviews/google-play.svg",
+    logoWidth: 28,
+    logoHeight: 30,
+  },
 ] as const;
 
 export const VALUES = [

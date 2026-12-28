@@ -142,7 +142,7 @@ function ShopCard({
   return (
     <article className={isWith ? "bg-[#A4C8FF]/12" : "bg-white/5"}>
       <div className="border-b border-white/10 px-5 py-5 md:px-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+        <p className="text-sm font-medium text-white/55">
           {isWith ? "With Fluxworks" : "Without Fluxworks"}
         </p>
         <p className="mt-2 text-xl font-semibold leading-7 text-white md:text-2xl">{headline}</p>
@@ -192,7 +192,7 @@ export function ThenNowSlider() {
   return (
     <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)}>
       <div className="mb-8 max-w-3xl">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">With and without the product</p>
+        <p className="text-sm font-medium text-white/70">With and without the product</p>
         <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-white md:text-5xl">
           See the difference in your shop
         </h2>
@@ -230,7 +230,7 @@ export function ThenNowSlider() {
             <Icon className="h-6 w-6" />
           </span>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-200">{job.label}</p>
+            <p className="text-sm font-medium text-cyan-200">{job.label}</p>
             <h3 className="mt-1 text-lg font-semibold text-white md:text-xl">{job.scene}</h3>
           </div>
         </div>

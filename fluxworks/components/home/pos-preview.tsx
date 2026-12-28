@@ -46,7 +46,7 @@ export function PosPreview() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">
+        <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">
           Offline-first counter
         </p>
         <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-3 text-4xl tracking-[-0.035em] text-gray-900 dark:text-white md:text-5xl">
@@ -74,11 +74,11 @@ export function PosPreview() {
           <div className="flex items-center gap-3">
             <IconPos className="h-7 w-7 text-cyan-300" />
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">POS-COUNTER-04</p>
+              <p className="text-sm font-medium text-white/55">POS-COUNTER-04</p>
               <p className="text-sm font-semibold">Offline sync ready</p>
             </div>
           </div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300">GSTIN verified</p>
+          <p className="text-sm font-medium text-cyan-300">GSTIN verified</p>
         </div>
         <div className="grid grid-cols-3 gap-px bg-white/10">
           {[
@@ -87,7 +87,7 @@ export function PosPreview() {
             ["UPI + card split", "78%"],
           ].map(([label, value]) => (
             <div key={label} className="bg-[#0a1922] px-4 py-4">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-white/50">{label}</p>
+              <p className="text-xs text-white/50">{label}</p>
               <p className="mt-2 text-xl font-semibold">{value}</p>
             </div>
           ))}
@@ -95,7 +95,7 @@ export function PosPreview() {
         <div className="relative overflow-hidden border-b border-white/10 px-5 py-4">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-white/50">Scanner</p>
+              <p className="text-xs text-white/50">Scanner</p>
               <p className="mt-1 text-sm text-white/80">{nextItem.name}</p>
             </div>
             <svg className="h-10 w-28 text-white/70" viewBox="0 0 112 40" aria-hidden="true">
@@ -118,7 +118,7 @@ export function PosPreview() {
               >
                 <span>
                   {item.name}
-                  <span className="ml-2 text-[11px] uppercase tracking-[0.12em] text-white/40">{item.sku}</span>
+                  <span className="ml-2 text-xs text-white/40">{item.sku}</span>
                 </span>
                 <span>₹{item.price.toLocaleString("en-IN")}</span>
               </li>
@@ -129,7 +129,7 @@ export function PosPreview() {
           </p>
           <div className="mt-4 flex items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-white/50">GST ₹{tax.toLocaleString("en-IN")}</p>
+              <p className="text-xs text-white/50">GST ₹{tax.toLocaleString("en-IN")}</p>
               <p className="mt-1 text-3xl font-semibold">₹{total.toLocaleString("en-IN")}</p>
             </div>
             <button

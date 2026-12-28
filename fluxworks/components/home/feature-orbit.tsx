@@ -82,7 +82,7 @@ export function FeatureOrbit() {
       onMouseLeave={() => setPaused(false)}
     >
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Feature listing</p>
+        <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Feature listing</p>
         <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
           Shared capabilities across billing, stock, warehouse, delivery, and finance
         </h2>

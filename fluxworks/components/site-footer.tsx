@@ -37,7 +37,7 @@ export function SiteFooter() {
 
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Products</h2>
+              <h2 className="text-sm font-semibold text-cyan-300">Products</h2>
               <ul className="mt-4 space-y-2.5">
                 {PRODUCTS.map((item) => (
                   <li key={item.label}>
@@ -50,7 +50,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Solutions</h2>
+              <h2 className="text-sm font-semibold text-cyan-300">Solutions</h2>
               <ul className="mt-4 space-y-2.5">
                 {SOLUTIONS.map((item) => (
                   <li key={item.label}>
@@ -63,7 +63,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Company</h2>
+              <h2 className="text-sm font-semibold text-cyan-300">Company</h2>
               <ul className="mt-4 space-y-2.5">
                 {COMPANY.map((item) => (
                   <li key={item.label}>
@@ -76,7 +76,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Social</h2>
+              <h2 className="text-sm font-semibold text-cyan-300">Social</h2>
               <ul className="mt-4 space-y-2.5">
                 {SOCIAL.map((item) => (
                   <li key={item.label}>

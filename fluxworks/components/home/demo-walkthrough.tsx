@@ -50,7 +50,7 @@ export function DemoWalkthrough() {
     <div id="demo" className="scroll-mt-28">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Demo pictures and videos</p>
+          <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Demo pictures and videos</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
             Platform walkthrough
           </h2>
@@ -77,7 +77,7 @@ export function DemoWalkthrough() {
         </div>
         <div className="flex flex-col justify-between border border-slate-200 p-6 dark:border-gray-800">
           <div key={step.id} className="animate-home-fade-swap">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500">Step {index + 1} of {STEPS.length}</p>
+            <p className="text-sm font-medium text-gray-500">Step {index + 1} of {STEPS.length}</p>
             <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-3xl text-gray-900 dark:text-white">{step.title}</h3>
             <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">{step.copy}</p>
           </div>
@@ -96,7 +96,7 @@ export function DemoWalkthrough() {
                     : "border-slate-200 text-gray-700 dark:border-gray-700 dark:text-gray-300"
                 }`}
               >
-                <span className="mr-3 text-[11px] font-semibold uppercase tracking-[0.14em] opacity-70">{item.time}</span>
+                <span className="mr-3 text-sm font-medium opacity-70">{item.time}</span>
                 {item.title}
               </button>
             ))}
@@ -106,7 +106,7 @@ export function DemoWalkthrough() {
 
       <div className="mt-6 grid gap-6 border border-slate-200 p-6 dark:border-gray-800 md:grid-cols-[1.2fr_0.8fr] md:items-center">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Demo video</p>
+          <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Demo video</p>
           <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-3xl text-gray-900 dark:text-white">See a barcode bill update warehouse stock and dispatch a rider</h3>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
             Offline POS, FEFO pick, and rider COD. The live demo then runs on your SKU catalog.

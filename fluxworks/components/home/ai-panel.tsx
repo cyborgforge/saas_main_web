@@ -54,14 +54,14 @@ export function AiPanel() {
         })}
       </div>
       <div className="border border-white/10 bg-[#0a1922] p-6 text-white">
-        <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-300">
+        <p className="flex items-center gap-2 text-sm font-medium text-cyan-300">
           <span className="animate-home-live-dot h-2 w-2 rounded-full bg-cyan-300 motion-reduce:animate-none" />
           Live alert
         </p>
         <div key={active.id} className="animate-home-fade-swap">
           <p className="mt-4 text-2xl font-semibold tracking-[-0.03em]">{active.title}</p>
           <p className="mt-4 text-sm leading-7 text-white/80">{active.alert}</p>
-          <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">{active.summary}</p>
+          <p className="mt-6 text-sm font-medium text-white/50">{active.summary}</p>
         </div>
       </div>
     </div>

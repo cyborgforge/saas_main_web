@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,41 +12,68 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
-// Plain CSS fallback (SSR / before hydration)
-const glassFallbackStyle: React.CSSProperties = {
-  background: "rgba(255,255,255,0.18)",
-  backdropFilter: "blur(24px) saturate(160%)",
-  WebkitBackdropFilter: "blur(24px) saturate(160%)",
-  boxShadow: "0 4px 24px rgba(0,0,0,0.08), inset 0 1.5px 0 rgba(255,255,255,0.55)",
-};
+function BrandLogo() {
+  return (
+    <span className="relative block h-7 w-[172px] overflow-hidden sm:h-8 sm:w-[190px]">
+      <Image
+        src="/logo2.png"
+        alt="Fluxworks"
+        width={960}
+        height={344}
+        className="absolute left-[-11px] top-1/2 h-[78px] w-auto max-w-none -translate-y-1/2 dark:hidden sm:left-[-12px] sm:h-[86px]"
+        style={{ width: "auto" }}
+        priority
+      />
+      <Image
+        src="/logo1.png"
+        alt=""
+        width={960}
+        height={344}
+        className="absolute left-[-11px] top-1/2 hidden h-[78px] w-auto max-w-none -translate-y-1/2 dark:block sm:left-[-12px] sm:h-[86px]"
+        style={{ width: "auto" }}
+        priority
+      />
+    </span>
+  );
+}
 
-// Dark mode fallback - matches reference image #00000099
-const darkGlassStyle: React.CSSProperties = {
-  background: "rgba(0,0,0,0.6)",
-  backdropFilter: "blur(12px) saturate(160%)",
-  WebkitBackdropFilter: "blur(12px) saturate(160%)",
-  boxShadow: "0 4px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1)",
-  border: "1px solid rgba(255,255,255,0.1)",
-};
-
-// Light mode liquid-glass panel for mobile dropdown
-const lightLiquidDropdownStyle: React.CSSProperties = {
-  background:
-    "linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(242,248,255,0.84) 48%, rgba(226,241,255,0.82) 100%)",
-  backdropFilter: "blur(18px) saturate(185%)",
-  WebkitBackdropFilter: "blur(18px) saturate(185%)",
-  border: "1px solid rgba(255,255,255,0.75)",
-  boxShadow:
-    "0 14px 34px rgba(16,24,40,0.12), inset 0 1.5px 0 rgba(255,255,255,0.76), inset 0 -1px 0 rgba(179,213,255,0.35)",
-};
-
-// Active link glass bubble — half-clear, lets background show through
-const activeGlass: React.CSSProperties = {
-  background: "rgba(255,255,255,0.22)",
-  backdropFilter: "blur(16px) saturate(180%)",
-  WebkitBackdropFilter: "blur(16px) saturate(180%)",
-  boxShadow: "0 2px 10px rgba(0,0,0,0.08), inset 0 1.5px 0 rgba(255,255,255,0.45), inset 0 -1px 0 rgba(255,255,255,0.1)",
-};
+function ThemeToggle({
+  mounted,
+  theme,
+  onToggle,
+}: {
+  mounted: boolean;
+  theme: string | undefined;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      className="inline-flex h-10 w-10 items-center justify-center text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#0a1922] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+      aria-label="Toggle theme"
+      title={mounted && theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+    >
+      {mounted && theme === "dark" ? (
+        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M12 3v1.5M12 19.5V21M4.5 12H3m18 0h-1.5M6.34 6.34 5.28 5.28m13.44 13.44-1.06-1.06M17.66 6.34l1.06-1.06M6.34 17.66l-1.06 1.06M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"
+          />
+        </svg>
+      ) : (
+        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M21 14.3A8.5 8.5 0 0 1 9.7 3 7 7 0 1 0 21 14.3Z"
+          />
+        </svg>
+      )}
+    </button>
+  );
+}
 
 export function SiteHeader() {
   const [mounted, setMounted] = useState(false);
@@ -62,192 +89,117 @@ export function SiteHeader() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  // Inner content of the desktop nav bar — shared by both SSR fallback and GlassCard
-  const DesktopNavContent = (
-    <div className="flex items-center justify-between gap-6 px-5 py-4 w-full">
-      {/* Logo — overflow-hidden crops top/bottom whitespace, image scaled up for visual size */}
-      <Link href="/" className="flex items-center shrink-0">
-        <div className="h-9 overflow-hidden flex items-center">
-          <Image
-            src={mounted && theme === "dark" ? "/logo1.png" : "/logo2.png"}
-            alt="Fluxworks"
-            width={180}
-            height={64}
-            className="h-16 w-auto object-contain"
-            style={{ width: "auto", height: "auto", marginTop: "-8px", marginBottom: "-8px" }}
-            priority
-          />
-        </div>
-      </Link>
-
-      {/* Desktop nav links */}
-      <nav className="flex items-center gap-2" aria-label="Primary">
-        {navLinks.map((link) => {
-          const active = isActive(link.href);
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-[14px] font-normal px-5 py-2 rounded-full transition-all duration-200 text-black dark:text-white dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
-              style={active ? activeGlass : {}}
-            >
-              {link.label}
-            </Link>
-          );
-        })}
-      </nav>
-
-      {/* Right actions */}
-      <div className="flex items-center gap-3 shrink-0">
-        {mounted && (
-          <button
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="inline-flex items-center justify-center rounded-full p-2.5 transition-colors dark:bg-white/15 dark:text-yellow-300 dark:hover:bg-white/25 hover:bg-black/5 text-gray-900"
-            aria-label="Toggle theme"
-            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {theme === "dark" ? (
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            ) : (
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            )}
-          </button>
-        )}
-        <Link
-          href="/contact"
-          className="inline-flex items-center justify-center rounded-full bg-white text-[13px] font-medium text-gray-900 px-6 py-2 hover:bg-gray-50 transition-colors"
-        >
-          Book a Demo
-        </Link>
-      </div>
-    </div>
-  );
+  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
 
   return (
-    <header className="fixed top-3 left-0 right-0 z-40 flex justify-center px-3 sm:px-4 md:px-6">
-      <div className="max-w-7xl w-full relative">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-[#0a0a0a]/95">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-12 xl:px-16">
+        <Link href="/" className="flex shrink-0 items-center" aria-label="Fluxworks home">
+          <BrandLogo />
+        </Link>
 
-        {/* ═══ DESKTOP NAV (md+) — CSS glass pill ═══ */}
-        <div className="hidden md:block w-full">
-          <div 
-            className="w-full rounded-full shadow-lg" 
-            style={mounted && theme === "dark" ? { ...darkGlassStyle } : glassFallbackStyle}
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          {navLinks.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`relative px-3 py-2 text-sm font-medium transition-colors ${
+                  active
+                    ? "text-[#0e5e7f] dark:text-cyan-300"
+                    : "text-slate-600 hover:text-[#0a1922] dark:text-slate-300 dark:hover:text-white"
+                }`}
+              >
+                {link.label}
+                {active ? (
+                  <span className="absolute inset-x-3 bottom-0 h-0.5 bg-[#0e5e7f] dark:bg-cyan-300" />
+                ) : null}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="hidden items-center gap-2 md:flex">
+          {mounted ? <ThemeToggle mounted={mounted} theme={theme} onToggle={toggleTheme} /> : <span className="h-10 w-10" />}
+          <Link
+            href="/contact"
+            className="inline-flex h-10 items-center bg-[#0a1922] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#0e5e7f] dark:bg-white dark:text-[#0a1922] dark:hover:bg-cyan-50"
           >
-            {DesktopNavContent}
-          </div>
+            Book a demo
+          </Link>
         </div>
 
-        {/* ═══ MOBILE NAV (below md) ═══ */}
-        <div className="md:hidden w-full">
-          <div
-            className="flex items-center justify-between rounded-full px-3 py-2 shadow-lg"
-            style={mounted && theme === "dark" ? darkGlassStyle : {
-              background: "rgba(255,255,255,0.08)",
-              backdropFilter: "blur(28px) saturate(180%)",
-              WebkitBackdropFilter: "blur(28px) saturate(180%)",
-              boxShadow: "0 4px 24px rgba(0,0,0,0.06), inset 0 1.5px 0 rgba(255,255,255,0.4)",
-            }}
+        <div className="flex items-center gap-1 md:hidden">
+          {mounted ? <ThemeToggle mounted={mounted} theme={theme} onToggle={toggleTheme} /> : <span className="h-10 w-10" />}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className="inline-flex h-10 w-10 items-center justify-center text-[#0a1922] transition-colors hover:bg-slate-100 dark:text-white dark:hover:bg-white/10"
+            aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav"
           >
-            {/* Logo — fixed width left */}
-            <Link href="/" className="flex items-center shrink-0">
-              <Image
-                src={mounted && theme === "dark" ? "/logo1.png" : "/logo2.png"}
-                alt="Fluxworks"
-                width={140}
-                height={32}
-                className="h-8 w-auto object-contain"
-                style={{ width: "auto", height: "auto" }}
-                priority
-              />
-            </Link>
-
-            <div className="flex items-center gap-2 shrink-0">
-              {/* Theme Toggle Button */}
-              {mounted && (
-                <button
-                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  className="inline-flex items-center justify-center rounded-full p-2 transition-colors dark:bg-white/15 dark:text-yellow-300 dark:hover:bg-white/25 hover:bg-black/5 text-gray-900"
-                  aria-label="Toggle theme"
-                >
-                  {theme === "dark" ? (
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  ) : (
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                  )}
-                </button>
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {mobileMenuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 7h16M4 12h16M4 17h16" />
               )}
-
-              {/* Hamburger Menu Button */}
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="inline-flex items-center justify-center rounded-full p-2 transition-colors dark:hover:bg-white/15 hover:bg-black/5"
-                aria-label="Toggle menu"
-              >
-                <svg className="w-5 h-5 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  {mobileMenuOpen ? (
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  ) : (
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                  )}
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile Menu Dropdown */}
-          {mobileMenuOpen && (
-            <div
-              className="mt-3 relative overflow-hidden rounded-3xl px-4 py-4 shadow-lg"
-              style={mounted && theme === "dark" ? darkGlassStyle : lightLiquidDropdownStyle}
-            >
-              {/* Soft liquid highlights for light mode */}
-              <div className="pointer-events-none absolute -top-10 -right-8 h-28 w-28 rounded-full bg-cyan-200/45 blur-2xl dark:hidden" />
-              <div className="pointer-events-none absolute -bottom-10 -left-8 h-32 w-32 rounded-full bg-sky-100/65 blur-2xl dark:hidden" />
-
-              <nav className="relative z-10 flex flex-col gap-2">
-                {navLinks.map((link) => {
-                  const active = isActive(link.href);
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`text-[14px] font-normal px-4 py-2 rounded-full border transition-colors ${
-                        active
-                          ? "bg-white/65 border-white/70 text-gray-900 dark:bg-white/15 dark:border-white/25 dark:text-white"
-                          : "border-transparent text-gray-900 hover:bg-white/45 hover:border-white/65 dark:text-white dark:hover:bg-white/10 dark:hover:border-white/20"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="relative z-10 mt-3 block w-full bg-black text-[14px] font-medium text-white px-4 py-2 rounded-full border border-black hover:bg-black/90 transition-colors text-center dark:bg-white dark:text-gray-900 dark:border-white/70 dark:hover:bg-white"
-              >
-                Book a Demo
-              </Link>
-            </div>
-          )}
+            </svg>
+          </button>
         </div>
       </div>
+
+      {mobileMenuOpen ? (
+        <div
+          id="mobile-nav"
+          className="border-t border-slate-200 bg-white px-4 py-4 dark:border-white/10 dark:bg-[#0a0a0a] md:hidden"
+        >
+          <nav className="flex flex-col" aria-label="Mobile">
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`border-b border-slate-100 py-3 text-sm font-medium dark:border-white/10 ${
+                    active
+                      ? "text-[#0e5e7f] dark:text-cyan-300"
+                      : "text-slate-700 dark:text-slate-200"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+          <Link
+            href="/contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className="mt-4 inline-flex h-11 w-full items-center justify-center bg-[#0a1922] text-sm font-semibold text-white dark:bg-white dark:text-[#0a1922]"
+          >
+            Book a demo
+          </Link>
+        </div>
+      ) : null}
     </header>
   );
 }

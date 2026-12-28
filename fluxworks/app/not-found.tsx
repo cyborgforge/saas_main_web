@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-[70vh] items-center justify-center bg-white px-4 dark:bg-[#0a0a0a]">
       <div className="max-w-lg text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Page not found</p>
+        <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Page not found</p>
         <h1 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-3 text-4xl tracking-[-0.035em] text-gray-900 dark:text-white">
           This address is not on the Fluxworks site
         </h1>

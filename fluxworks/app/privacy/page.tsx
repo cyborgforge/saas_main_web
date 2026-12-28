@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-white dark:bg-[#0a0a0a]">
       <section className="bg-[linear-gradient(180deg,#698f79_0%,#4a7e7c_30%,#2a6e7e_60%,#0e5e7f_100%)] pb-20 pt-32 dark:bg-[linear-gradient(180deg,#000000_0%,#1a1a1a_100%)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">Privacy</p>
+          <p className="text-sm font-medium text-white/70">Privacy</p>
           <h1 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-4 max-w-3xl text-4xl tracking-[-0.035em] text-white md:text-6xl">How Fluxworks uses contact details</h1>
           <p className="mt-6 max-w-3xl text-base leading-8 text-white/85">
             What the site collects when you book a demo or write to the team.

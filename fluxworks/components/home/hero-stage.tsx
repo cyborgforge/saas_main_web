@@ -28,7 +28,7 @@ export function HeroStage() {
       <HeroAtmosphere ref={atmosphereRef} />
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-28 sm:px-6 md:grid-cols-[1.02fr_0.98fr] md:pb-20 md:pt-32 lg:px-12 xl:px-16">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">Made in India · SaaS for retail operations</p>
+          <p className="text-sm font-medium text-white/70">Made in India · SaaS for retail operations</p>
           <h1 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-5 max-w-xl text-[42px] leading-[0.98] tracking-[-0.035em] text-white sm:text-5xl xl:text-[64px]">
             One operating system for Indian retail, pharmacy, and distribution
           </h1>

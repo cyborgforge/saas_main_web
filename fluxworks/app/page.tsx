@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { AiPanel } from "@/components/home/ai-panel";
 import { DemoWalkthrough } from "@/components/home/demo-walkthrough";
@@ -33,6 +34,7 @@ import {
 } from "@/components/home/icons";
 import { PosPreview } from "@/components/home/pos-preview";
 import { Reveal } from "@/components/home/reveal";
+import { StarRating } from "@/components/home/star-rating";
 import { SystemBuilder } from "@/components/home/system-builder";
 import { TestimonialRail } from "@/components/home/testimonial-rail";
 import { ThenNowSlider } from "@/components/home/then-now-slider";
@@ -58,7 +60,19 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-const CLIENT_TRACK = [...CLIENT_NAMES, ...CLIENT_NAMES, ...CLIENT_NAMES, ...CLIENT_NAMES];
+const CLIENT_LOGOS = [
+  { src: "/item_1.png", alt: "Ar Med App" },
+  { src: "/item_2.png", alt: "Annai Jewellers" },
+  { src: "/item_3.png", alt: "North & Echo" },
+  { src: "/item_4.png", alt: "Pargul Fauna Exports" },
+] as const;
+
+const CLIENT_MARKS = [
+  ...CLIENT_LOGOS.map((logo) => ({ kind: "logo" as const, ...logo })),
+  ...CLIENT_NAMES.map((name) => ({ kind: "name" as const, name })),
+];
+
+const CLIENT_TRACK = [...CLIENT_MARKS, ...CLIENT_MARKS, ...CLIENT_MARKS];
 
 const TRUST_ICONS = {
   gst: IconGst,
@@ -159,7 +173,7 @@ export default function Home() {
       <section id="ai" className="scroll-mt-28 bg-[#06181E] py-20 dark:bg-[#111111]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Flux AI suite</p>
+            <p className="text-sm font-medium text-cyan-300">Flux AI suite</p>
             <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">
               Expiry, replenishment, GST, and cold-chain alerts
             </h2>
@@ -208,7 +222,7 @@ export default function Home() {
       <section id="products" className="scroll-mt-28 bg-[#06181E] py-20 dark:bg-[#111111]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Product listing</p>
+            <p className="text-sm font-medium text-cyan-300">Product listing</p>
             <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">
               Eight integrated apps. One shared ledger.
             </h2>
@@ -228,7 +242,7 @@ export default function Home() {
                     <Icon className="h-9 w-9 text-[#A4C8FF]" />
                     <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-4 text-xl text-white">{product.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-white/70">{product.summary}</p>
-                    <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300">{product.badge}</p>
+                    <p className="mt-4 text-sm font-medium text-cyan-300">{product.badge}</p>
                   </Link>
                 </Reveal>
               );
@@ -243,7 +257,7 @@ export default function Home() {
       <section id="solutions" className="scroll-mt-28 bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Who Fluxworks is for</p>
+            <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Who Fluxworks is for</p>
             <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-3xl text-4xl text-gray-900 dark:text-white md:text-5xl">
               Scale and industry on the same operating record
             </h2>
@@ -253,7 +267,7 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Solutions</p>
+            <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Solutions</p>
             <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-2xl text-gray-900 dark:text-white">
               Built for a single counter or a 40-branch network
             </h3>
@@ -283,7 +297,7 @@ export default function Home() {
           </div>
 
           <div className="mt-16">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Product use cases</p>
+            <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Product use cases</p>
             <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-2xl text-gray-900 dark:text-white">
               Supermarkets, pharmacy, cold-chain, and quick-commerce
             </h3>
@@ -336,7 +350,7 @@ export default function Home() {
       <section className="border-y border-slate-200 bg-white py-16 dark:border-gray-800 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Uses and access</p>
+          <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Uses and access</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Where Fluxworks is used</h2>
           <div className="mt-8 grid gap-px bg-slate-200 dark:bg-gray-800 sm:grid-cols-3">
             {USAGE_STATS.map((item) => (
@@ -367,22 +381,36 @@ export default function Home() {
       </section>
 
       <section className="overflow-hidden bg-[#06181E] py-10 dark:bg-[#050505]">
-        <p className="mb-6 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">
+        <p className="mb-6 text-center text-sm font-medium text-white/55">
           Powering Indian retail and supply chains
         </p>
         <div className="animate-home-marquee flex w-max items-center gap-14 px-6 hover:[animation-play-state:paused] motion-reduce:animate-none">
-          {CLIENT_TRACK.map((name, index) => (
-            <p key={`${name}-${index}`} className="text-sm font-semibold uppercase tracking-[0.16em] text-white/80">
-              {name}
-            </p>
-          ))}
+          {CLIENT_TRACK.map((mark, index) =>
+            mark.kind === "logo" ? (
+              <Image
+                key={`${mark.src}-${index}`}
+                src={mark.src}
+                alt={mark.alt}
+                width={600}
+                height={168}
+                className="h-8 w-auto"
+              />
+            ) : (
+              <p
+                key={`${mark.name}-${index}`}
+                className="whitespace-nowrap text-sm font-semibold text-white/80"
+              >
+                {mark.name}
+              </p>
+            ),
+          )}
         </div>
       </section>
 
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Awards</p>
+          <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Awards</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Awards and recognition</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {AWARDS.map((award) => (
@@ -397,23 +425,42 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="reviews" className="scroll-mt-28 border-y border-slate-200 bg-white py-16 dark:border-gray-800 dark:bg-[#0a0a0a]">
+      <section id="reviews" className="scroll-mt-28 border-y border-slate-200 bg-white py-16 dark:border-white/10 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Review scores</p>
-          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Customer reviews</h2>
-          <div className="mt-10 grid gap-px bg-slate-200 dark:bg-gray-800 sm:grid-cols-2 lg:grid-cols-4">
-            {REVIEW_SCORES.map((item) => (
-              <article key={item.source} className="bg-white px-5 py-6 dark:bg-[#0a0a0a]">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">{item.source}</p>
-                <p className="mt-3 text-3xl font-semibold text-gray-900 dark:text-white">{item.score}</p>
-                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                  {item.count} · {item.category}
-                </p>
-              </article>
+            <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Review scores</p>
+            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Customer reviews</h2>
+          </Reveal>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {REVIEW_SCORES.map((item, index) => (
+              <Reveal key={item.source} delay={index * 0.06}>
+                <article className="theme-card group h-full border border-slate-200 bg-white px-5 py-6 hover:border-[#0e5e7f] dark:border-white/10 dark:bg-[#111111] dark:hover:border-[#f5c542]/45 dark:hover:bg-[#161616]">
+                  <div
+                    className={`inline-flex h-11 max-w-full items-center transition-transform duration-200 group-hover:scale-[1.03] ${
+                      item.source === "SoftwareSuggest" ? "dark:rounded-md dark:bg-white dark:px-2" : ""
+                    }`}
+                  >
+                    <Image
+                      src={item.logo}
+                      alt=""
+                      width={item.logoWidth}
+                      height={item.logoHeight}
+                      unoptimized
+                      className="h-8 w-auto max-w-[168px] object-contain object-left"
+                    />
+                  </div>
+                  <p className="mt-4 text-sm font-medium text-gray-500 dark:text-zinc-400">{item.source}</p>
+                  <div className="mt-3">
+                    <StarRating value={item.rating} />
+                    <p className="mt-3 text-3xl font-semibold text-gray-900 dark:text-white">{item.score}</p>
+                  </div>
+                  <p className="mt-2 text-sm text-gray-600 dark:text-zinc-400">
+                    {item.count} · {item.category}
+                  </p>
+                </article>
+              </Reveal>
             ))}
           </div>
-          </Reveal>
         </div>
       </section>
 
@@ -428,7 +475,7 @@ export default function Home() {
       <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Values and principles</p>
+          <p className="text-sm font-medium text-cyan-300">Values and principles</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">Values and operating principles</h2>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             {VALUES.map((value, index) => (
@@ -454,7 +501,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-12 xl:px-16">
           <Reveal>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">About Fluxworks</p>
+            <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">About Fluxworks</p>
             <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">{LANDING_ABOUT.heading}</h2>
           </div>
           </Reveal>
@@ -479,7 +526,7 @@ export default function Home() {
       <section id="faq" className="scroll-mt-28 bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <Reveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-center text-[#0e5e7f] dark:text-cyan-300">FAQ</p>
+          <p className="text-sm font-medium text-center text-[#0e5e7f] dark:text-cyan-300">FAQ</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 mb-10 text-center text-4xl text-gray-900 dark:text-white">Frequently asked questions</h2>
           <FaqList />
           </Reveal>

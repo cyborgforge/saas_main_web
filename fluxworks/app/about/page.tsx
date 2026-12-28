@@ -21,7 +21,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white dark:bg-[#0a0a0a]">
       <section className="bg-[linear-gradient(180deg,#698f79_0%,#4a7e7c_30%,#2a6e7e_60%,#0e5e7f_100%)] pb-20 pt-32 dark:bg-[linear-gradient(180deg,#000000_0%,#1a1a1a_100%)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">About Fluxworks</p>
+          <p className="text-sm font-medium text-white/70">About Fluxworks</p>
           <h1 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-4 max-w-3xl text-4xl tracking-[-0.035em] text-white md:text-6xl">
             {about.heading}
           </h1>
@@ -46,7 +46,7 @@ export default function AboutPage() {
 
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Values and principles</p>
+          <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Values and principles</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-3 text-4xl tracking-[-0.035em] text-gray-900 dark:text-white">
             How the company operates
           </h2>
@@ -73,7 +73,7 @@ export default function AboutPage() {
 
       <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Awards</p>
+          <p className="text-sm font-medium text-cyan-300">Awards</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-3 text-4xl tracking-[-0.035em] text-white">
             Awards and recognition
           </h2>
@@ -92,7 +92,7 @@ export default function AboutPage() {
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-12 xl:px-16">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Registered office</p>
+            <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Registered office</p>
             <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-3 text-4xl tracking-[-0.035em] text-gray-900 dark:text-white">
               Tamil Nadu operations
             </h2>

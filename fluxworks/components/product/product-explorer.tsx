@@ -144,16 +144,16 @@ export function ProductExplorer() {
           <div className="flex items-center gap-3">
             <ActiveIcon className="h-7 w-7 text-cyan-300" />
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">{mockup.kicker}</p>
+              <p className="text-sm font-medium text-white/55">{mockup.kicker}</p>
               <p className="text-sm font-semibold">{active.title}</p>
             </div>
           </div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300">{mockup.status}</p>
+          <p className="text-sm font-medium text-cyan-300">{mockup.status}</p>
         </div>
         <div className="grid grid-cols-3 gap-px bg-white/10">
           {mockup.stats.map(([label, value]) => (
             <div key={label} className="bg-[#0a1922] px-4 py-4">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-white/50">{label}</p>
+              <p className="text-xs text-white/50">{label}</p>
               <p className="mt-2 text-xl font-semibold">{value}</p>
             </div>
           ))}
@@ -172,7 +172,7 @@ export function ProductExplorer() {
               {line}
             </p>
           ))}
-          <p className="pt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300">{active.badge}</p>
+          <p className="pt-2 text-sm font-medium text-cyan-300">{active.badge}</p>
         </div>
       </div>
     </div>

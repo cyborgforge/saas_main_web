@@ -65,7 +65,7 @@ export function TestimonialRail() {
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Testimonials</p>
+          <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Testimonials</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-gray-900 dark:text-white md:text-5xl">
             Store owners, pharmacists, and warehouse leads
           </h2>
@@ -131,7 +131,7 @@ export function TestimonialRail() {
               className="flex min-h-[280px] w-[86%] shrink-0 flex-col border border-slate-200 bg-white p-6 sm:w-[72%] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] dark:border-gray-800 dark:bg-[#0f0f0f]"
               aria-label={`${itemIndex + 1} of ${TESTIMONIALS.length}`}
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e5e7f] dark:text-cyan-300">
+              <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">
                 {String(itemIndex + 1).padStart(2, "0")}
               </p>
               <blockquote className="mt-5 flex-1 text-base leading-8 text-gray-800 dark:text-gray-200">
@@ -139,7 +139,7 @@ export function TestimonialRail() {
               </blockquote>
               <footer className="mt-8 border-t border-slate-200 pt-4 dark:border-gray-800">
                 <p className="text-sm font-semibold text-gray-900 dark:text-white">{item.name}</p>
-                <p className="mt-1 text-xs uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">
+                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                   {item.role} · {item.context}
                 </p>
               </footer>

@@ -52,7 +52,7 @@ export function SystemBuilder() {
   return (
     <div>
       <div className="mb-8 max-w-2xl">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">Build your system</p>
+        <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Build your system</p>
         <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
           Suites for retail, automation, pharmacy, and warehouse
         </h2>
@@ -99,7 +99,7 @@ export function SystemBuilder() {
         </div>
 
         <div className="border border-slate-200 bg-[#06181E] p-6 text-white dark:border-gray-800">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Recommended modules</p>
+          <p className="text-sm font-medium text-cyan-300">Recommended modules</p>
           <ol key={business.id} className="animate-home-fade-swap mt-6 space-y-3">
             {chosen.map((module, index) => {
               const Icon = module.icon;

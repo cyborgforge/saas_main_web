@@ -58,7 +58,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-white dark:bg-[#0a0a0a]">
       <section className="bg-[linear-gradient(180deg,#698f79_0%,#4a7e7c_30%,#2a6e7e_60%,#0e5e7f_100%)] pb-20 pt-32 dark:bg-[linear-gradient(180deg,#000000_0%,#1a1a1a_100%)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">Contact</p>
+          <p className="text-sm font-medium text-white/70">Contact</p>
           <h1 className="[font-family:var(--font-display),var(--font-inter),sans-serif] mt-4 max-w-3xl text-4xl tracking-[-0.035em] text-white md:text-6xl">
             Book a 20-minute live demo
           </h1>
@@ -76,7 +76,7 @@ export default function ContactPage() {
             </h2>
             <dl className="mt-8 space-y-6 text-sm leading-7 text-gray-700 dark:text-gray-300">
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">24×7 Support</dt>
+                <dt className="text-sm font-medium text-gray-500">24×7 Support</dt>
                 <dd className="mt-1">
                   <a href={`mailto:${CONTACT_DETAILS.supportEmail}`} className="font-semibold text-[#0e5e7f] dark:text-cyan-300">
                     {CONTACT_DETAILS.supportEmail}
@@ -84,7 +84,7 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">Sales email</dt>
+                <dt className="text-sm font-medium text-gray-500">Sales email</dt>
                 <dd className="mt-1">
                   <a href={`mailto:${CONTACT_DETAILS.salesEmail}`} className="font-semibold text-[#0e5e7f] dark:text-cyan-300">
                     {CONTACT_DETAILS.salesEmail}
@@ -92,15 +92,15 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">Phone</dt>
+                <dt className="text-sm font-medium text-gray-500">Phone</dt>
                 <dd className="mt-1">{CONTACT_DETAILS.phone}</dd>
               </div>
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">Office</dt>
+                <dt className="text-sm font-medium text-gray-500">Office</dt>
                 <dd className="mt-1">{CONTACT_DETAILS.office}</dd>
               </div>
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">Working hours</dt>
+                <dt className="text-sm font-medium text-gray-500">Working hours</dt>
                 <dd className="mt-1">
                   {CONTACT_DETAILS.hours.map((item) => (
                     <p key={item}>{item}</p>

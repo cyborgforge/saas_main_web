@@ -48,7 +48,7 @@ export function OperationsBoard() {
   return (
     <div>
       <div className="mb-8 max-w-2xl">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">ERP operations</p>
+        <p className="text-sm font-medium text-white/70">ERP operations</p>
         <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-white md:text-5xl">Document control across stock, tax, and cash</h2>
         <p className="mt-4 text-sm leading-7 text-white/70">
           GST invoices, goods receipts, transfers, and delivery close post stock, tax, and cash to the same ledger.
@@ -81,7 +81,7 @@ export function OperationsBoard() {
         </div>
 
         <div className="border border-white/10 bg-white p-6 text-[#0a1922] dark:bg-[#0f0f0f] dark:text-white">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e5e7f] dark:text-cyan-300">{active.type}</p>
+            <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">{active.type}</p>
             <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-2 text-3xl">{active.id}</h3>
             <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{active.party}</p>
             <dl className="mt-6 space-y-4">
@@ -91,7 +91,7 @@ export function OperationsBoard() {
                 ["Next control", active.next],
               ].map(([label, value]) => (
                 <div key={label} className="border-t border-slate-200 pt-4 dark:border-gray-800">
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">{label}</dt>
+                  <dt className="text-sm font-medium text-gray-500">{label}</dt>
                   <dd className="mt-1 text-sm leading-6">{value}</dd>
                 </div>
               ))}

@@ -14,7 +14,7 @@ export function LedgerTicker() {
     <div className="overflow-hidden border-b border-slate-200 bg-[#06181E] py-3 dark:border-gray-800 dark:bg-[#050505]">
       <div className="animate-home-marquee flex w-max items-center gap-10 px-6 hover:[animation-play-state:paused] motion-reduce:animate-none">
         {TRACK.map((event, index) => (
-          <p key={`${event}-${index}`} className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-white/80">
+          <p key={`${event}-${index}`} className="flex items-center gap-3 text-sm font-medium text-white/80">
             <span className="animate-home-live-dot h-1.5 w-1.5 rounded-full bg-cyan-300 motion-reduce:animate-none" />
             {event}
           </p>
