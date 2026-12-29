@@ -11,12 +11,13 @@ export function SiteFooter() {
     {/* CTA Section */}
       <section
         //className="relative overflow-hidden dark:bg-[#050505]"
-        style={{
-          background:
-          theme === "dark"
-          ? "linear-gradient(180deg, #050505 0%, #222222 100%)"
-          :  "linear-gradient(180deg, #06181E 0%, #FFFFFF 100%)",
-        }}
+        className="bg-[linear-gradient(180deg,#06181E_0%,#FFFFFF_100%)] dark:bg-[linear-gradient(180deg,#050505_0%,#222222_100%)]"
+        // style={{
+        //   background:
+        //   theme === "dark"
+        //   ? "linear-gradient(180deg, #050505 0%, #222222 100%)"
+        //   :  "linear-gradient(180deg, #06181E 0%, #FFFFFF 100%)",
+        // }}
       >
         {/* <section className="relative overflow-hidden bg-linear-to-b from-[#06181E] to-white dark:bg-[#050505]"> */}
         {/* Gradient Background - only covers CTA heading area */}
@@ -24,34 +25,34 @@ export function SiteFooter() {
         <div className="w-full md:w-[94%] md:mr-auto rounded-tr-[60px] md:rounded-tr-[100px] relative overflow-hidden">
           {/* Gradient area with heading and button */}
           <div
-            className="relative py-16 md:py-20 px-4 sm:px-6 pb-12 md:pb-16 overflow-hidden"
-            style={{
-              background:
-                theme === "dark"
-                  ? "linear-gradient(150deg, #1a1a1a 0%, #2d1b3d 25%, #3d2d5c 50%, #4d3d6c 75%, #5d4d7c 100%)"
-                  : "linear-gradient(150deg, #3A7A8C 0%, #4A78A8 25%, #6B6EBC 50%, #9B6EB8 75%, #C490C8 100%)",
-            }}
+            className="relative py-16 md:py-20 px-4 sm:px-6 pb-12 md:pb-16 overflow-hidden bg-[linear-gradient(150deg,#3A7A8C_0%,#4A78A8_25%,#6B6EBC_50%,#9B6EB8_75%,#C490C8_100%)] dark:bg-[linear-gradient(150deg,#1a1a1a_0%,#2d1b3d_25%,#3d2d5c_50%,#4d3d6c_75%,#5d4d7c_100%)] "
+            // style={{
+            //   background:
+            //     theme === "dark"
+            //       ? "linear-gradient(150deg, #1a1a1a 0%, #2d1b3d 25%, #3d2d5c 50%, #4d3d6c 75%, #5d4d7c 100%)"
+            //       : "linear-gradient(150deg, #3A7A8C 0%, #4A78A8 25%, #6B6EBC 50%, #9B6EB8 75%, #C490C8 100%)",
+            // }}
           >
             {/* Purple/pink glow in bottom-right */}
             <div
-              className="absolute bottom-0 right-0 w-125 h-125 pointer-events-none"
-              style={{
-                background:
-                  theme === "dark"
-                    ? "radial-gradient(circle at 70% 70%, #5d3d7d 0%, #4d2d6d 30%, transparent 65%)"
-                    : "radial-gradient(circle at 70% 70%, #D4A0D8 0%, #B87AD4 30%, transparent 65%)",
-                opacity: 0.5,
-              }}
+              className="absolute bottom-0 right-0 w-125 h-125 pointer-events-none opacity-50  bg-[radial-gradient(circle_at_70%_70%,#D4A0D8_0%,#B87AD4_30%,transparent_65%)] dark:bg-[radial-gradient(circle_at_70%_70%,#5d3d7d_0%,#4d2d6d_30%,transparent_65%)]"
+              // style={{
+              //   background:
+              //     theme === "dark"
+              //       ? "radial-gradient(circle at 70% 70%, #5d3d7d 0%, #4d2d6d 30%, transparent 65%)"
+              //       : "radial-gradient(circle at 70% 70%, #D4A0D8 0%, #B87AD4 30%, transparent 65%)",
+              //   opacity: 0.5,
+              // }}
             />
             {/* Gradient at the bottom to merge seamlessly with the footer */}
             <div
-              className="absolute bottom-0 left-0 w-full h-32 pointer-events-none"
-              style={{
-                background:
-                  theme === "dark"
-                    ? "linear-gradient(to top, #0a0a0a, transparent)"
-                    : "linear-gradient(to top, #ffffff, transparent)",
-              }}
+              className="absolute bottom-0 left-0 w-full h-32 pointer-events-none  bg-[linear-gradient(to_top,#ffffff,transparent)]  dark:bg-[linear-gradient(to_top,#0a0a0a,transparent)]"
+              // style={{
+              //   background:
+              //     theme === "dark"
+              //       ? "linear-gradient(to top, #0a0a0a, transparent)"
+              //       : "linear-gradient(to top, #ffffff, transparent)",
+              // }}
             />
 
             <div className="max-w-4xl md:ml-10 md:px-8 mx-auto relative z-10">

@@ -1,3 +1,6 @@
+'use client';
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 type ResponsiveWaveProps = {
   fill: string;
 };
@@ -30,7 +33,23 @@ const wavePaths = {
   desktop: buildWavePath(16, 1440, 70, 52, 140),
 };
 
-export function ResponsiveWave({ fill }: ResponsiveWaveProps) {
+//export function ResponsiveWave({ fill }: ResponsiveWaveProps) {
+export function ResponsiveWave() {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    console.log("ResponsiveWave mounted");
+    setLoaded(true);
+  },[])
+  const { theme } = useTheme();
+ // console.log("ResponsiveWave Theme prop:", fill);
+  console.log("Current theme (wave):", theme);
+  let fill = ""
+  if(theme == "dark"){
+    fill = "#111111"
+  } else {
+    fill = "#06181E"
+  }
+  if(loaded) {
   return (
     <>
       <svg
@@ -47,13 +66,16 @@ export function ResponsiveWave({ fill }: ResponsiveWaveProps) {
       >
         <path d={wavePaths.tablet} fill={fill} />
       </svg>
-      <svg
+      {
+        theme && <svg
         className="relative hidden h-24 w-full md:block lg:hidden"
         viewBox="0 0 1440 140"
         preserveAspectRatio="none"
       >
         <path d={wavePaths.medium} fill={fill} />
       </svg>
+      }
+      
       <svg
         className="relative hidden h-28 w-full lg:block"
         viewBox="0 0 1440 140"
@@ -63,4 +85,9 @@ export function ResponsiveWave({ fill }: ResponsiveWaveProps) {
       </svg>
     </>
   );
+  } 
+  else {
+    return null; // or a default SVG, or a placeholder
+  }
+  
 }
