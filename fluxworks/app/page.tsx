@@ -9,7 +9,6 @@ import { FrictionWidget } from "@/components/home/friction-widget";
 import { CountUp } from "@/components/home/count-up";
 import { HeroStage } from "@/components/home/hero-stage";
 import { KenBurns } from "@/components/home/ken-burns";
-import { LedgerTicker } from "@/components/home/ledger-ticker";
 import {
   IconAccess,
   IconAward,
@@ -134,8 +133,6 @@ export default function Home() {
         <HeroStage />
       </section>
 
-      <LedgerTicker />
-
       <section className="border-b border-slate-200 bg-white dark:border-gray-800 dark:bg-[#0a0a0a]">
         <div className="mx-auto grid max-w-7xl gap-px bg-slate-200 dark:bg-gray-800 md:grid-cols-5">
           {TRUST_POINTS.map((item, index) => {
@@ -157,12 +154,14 @@ export default function Home() {
       </section>
 
       <nav aria-label="Landing sections" className="border-b border-slate-200 bg-white dark:border-gray-800 dark:bg-[#0a0a0a]">
-        <div className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-2 px-4 py-4 sm:px-6 lg:px-12 xl:px-16">
-          {SECTION_LINKS.map((item) => (
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-slate-200 dark:bg-gray-800 sm:grid-cols-4 lg:grid-cols-7">
+          {SECTION_LINKS.map((item, index) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-gray-600 hover:text-[#0e5e7f] dark:text-gray-400 dark:hover:text-cyan-300"
+              className={`flex min-h-12 items-center justify-center bg-white px-3 py-3.5 text-center text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#0e5e7f] dark:bg-[#0a0a0a] dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-cyan-300 ${
+                index === SECTION_LINKS.length - 1 ? "col-span-2 lg:col-span-1" : ""
+              }`}
             >
               {item.label}
             </a>
@@ -170,99 +169,15 @@ export default function Home() {
         </div>
       </nav>
 
-      <section id="ai" className="scroll-mt-28 bg-[#06181E] py-20 dark:bg-[#111111]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <Reveal>
-            <p className="text-sm font-medium text-cyan-300">Flux AI suite</p>
-            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">
-              Expiry, replenishment, GST, and cold-chain alerts
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70">
-              Flux AI watches batch dates, demand, GSTR-2B mismatches, and temperature drift before stock or filing is at risk.
-            </p>
-          </Reveal>
-          <div className="mt-12">
-            <AiPanel />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-20 dark:bg-[#0a0a0a]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <Reveal>
-            <PosPreview />
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-white py-20 dark:bg-[#0a0a0a]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <Reveal>
-            <FrictionWidget />
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="compare" className="scroll-mt-28 bg-[linear-gradient(180deg,#0e5e7f_0%,#1a6e88_30%,#2a7e90_60%,#3a8e98_100%)] py-20 dark:bg-none dark:bg-[#050505]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <Reveal>
-            <ThenNowSlider />
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-white py-20 dark:bg-[#0a0a0a]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <Reveal>
-            <SystemBuilder />
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="products" className="scroll-mt-28 bg-[#06181E] py-20 dark:bg-[#111111]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <Reveal>
-            <p className="text-sm font-medium text-cyan-300">Product listing</p>
-            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">
-              Eight integrated apps. One shared ledger.
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70">
-              Start with POS or invoicing. Add warehouse, delivery, payroll, or consultation later.
-            </p>
-          </Reveal>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PRODUCTS.map((product, index) => {
-              const Icon = product.icon;
-              return (
-                <Reveal key={product.title} delay={index * 0.03}>
-                  <Link
-                    href="/product"
-                    className="theme-card block border border-white/10 bg-white/5 p-5 hover:border-cyan-300/50"
-                  >
-                    <Icon className="h-9 w-9 text-[#A4C8FF]" />
-                    <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-4 text-xl text-white">{product.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-white/70">{product.summary}</p>
-                    <p className="mt-4 text-sm font-medium text-cyan-300">{product.badge}</p>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </div>
-          <Link href="/product" className="mt-8 inline-flex text-sm font-semibold text-cyan-300 hover:text-white">
-            View products
-          </Link>
-        </div>
-      </section>
-
       <section id="solutions" className="scroll-mt-28 bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
             <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Who Fluxworks is for</p>
             <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-3xl text-4xl text-gray-900 dark:text-white md:text-5xl">
-              Scale and industry on the same operating record
+              Start with the outlet or industry you run
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
-              Solutions cover store, chain, distribution, and warehouse scale. Use cases cover supermarket, pharmacy, cold-chain, and quick-commerce operations.
+              First find your scale: a single store, a chain, distribution, or a warehouse. Then match the industry: supermarket, pharmacy, cold-chain, or quick-commerce.
             </p>
           </Reveal>
 
@@ -334,6 +249,65 @@ export default function Home() {
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
+            <FrictionWidget />
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="compare" className="scroll-mt-28 bg-[linear-gradient(180deg,#0e5e7f_0%,#1a6e88_30%,#2a7e90_60%,#3a8e98_100%)] py-20 dark:bg-none dark:bg-[#050505]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
+          <Reveal>
+            <ThenNowSlider />
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="products" className="scroll-mt-28 bg-[#06181E] py-20 dark:bg-[#111111]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
+          <Reveal>
+            <p className="text-sm font-medium text-cyan-300">Product listing</p>
+            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">
+              Eight integrated apps. One shared ledger.
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70">
+              After the difference is clear, these are the apps. Start with POS or invoicing. Add warehouse, delivery, payroll, or consultation later.
+            </p>
+          </Reveal>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PRODUCTS.map((product, index) => {
+              const Icon = product.icon;
+              return (
+                <Reveal key={product.title} delay={index * 0.03}>
+                  <Link
+                    href="/product"
+                    className="theme-card block border border-white/10 bg-white/5 p-5 hover:border-cyan-300/50"
+                  >
+                    <Icon className="h-9 w-9 text-[#A4C8FF]" />
+                    <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-4 text-xl text-white">{product.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-white/70">{product.summary}</p>
+                    <p className="mt-4 text-sm font-medium text-cyan-300">{product.badge}</p>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+          <Link href="/product" className="mt-8 inline-flex text-sm font-semibold text-cyan-300 hover:text-white">
+            View products
+          </Link>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 dark:bg-[#0a0a0a]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
+          <Reveal>
+            <SystemBuilder />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 dark:bg-[#0a0a0a]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
+          <Reveal>
             <FeatureOrbit />
           </Reveal>
         </div>
@@ -342,8 +316,33 @@ export default function Home() {
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
           <Reveal>
+            <PosPreview />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-white py-14 dark:bg-[#0a0a0a]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
+          <Reveal>
             <DemoWalkthrough />
           </Reveal>
+        </div>
+      </section>
+
+      <section id="ai" className="scroll-mt-28 bg-[#06181E] py-20 dark:bg-[#111111]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
+          <Reveal>
+            <p className="text-sm font-medium text-cyan-300">Flux AI suite</p>
+            <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">
+              Expiry, replenishment, GST, and cold-chain alerts
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70">
+              After the apps and walkthrough, Flux AI watches batch dates, demand, GSTR-2B mismatches, and temperature drift before stock or filing is at risk.
+            </p>
+          </Reveal>
+          <div className="mt-12">
+            <AiPanel />
+          </div>
         </div>
       </section>
 
@@ -352,6 +351,9 @@ export default function Home() {
           <Reveal>
           <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Uses and access</p>
           <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white">Where Fluxworks is used</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
+            After Flux AI, these are the outlets, downloads, and starting price.
+          </p>
           <div className="mt-8 grid gap-px bg-slate-200 dark:bg-gray-800 sm:grid-cols-3">
             {USAGE_STATS.map((item) => (
               <div key={item.label} className="bg-white px-5 py-6 dark:bg-[#0a0a0a]">
@@ -472,31 +474,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
-          <Reveal>
-          <p className="text-sm font-medium text-cyan-300">Values and principles</p>
-          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">Values and operating principles</h2>
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            {VALUES.map((value, index) => (
-              <div key={value.title} className="theme-card border border-white/10 bg-white/5 p-6 hover:border-cyan-300/50">
-                <p className="text-sm text-cyan-300">{String(index + 1).padStart(2, "0")}</p>
-                <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-2 text-2xl text-white">{value.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-white/70">{value.detail}</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {value.chips.map((chip) => (
-                    <li key={chip} className="border border-white/15 px-3 py-1 text-xs text-cyan-100">
-                      {chip}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="bg-white py-20 dark:bg-[#0a0a0a]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-12 xl:px-16">
           <Reveal>
@@ -518,6 +495,31 @@ export default function Home() {
             <Link href="/about" className="mt-6 inline-flex text-sm font-semibold text-[#0e5e7f] hover:text-[#0a1922] dark:text-cyan-300">
               Read about the company
             </Link>
+          </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-[#06181E] py-20 dark:bg-[#050505]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 xl:px-16">
+          <Reveal>
+          <p className="text-sm font-medium text-cyan-300">Values and principles</p>
+          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 max-w-2xl text-4xl text-white md:text-5xl">Values and operating principles</h2>
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
+            {VALUES.map((value, index) => (
+              <div key={value.title} className="theme-card border border-white/10 bg-white/5 p-6 hover:border-cyan-300/50">
+                <p className="text-sm text-cyan-300">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-2 text-2xl text-white">{value.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-white/70">{value.detail}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {value.chips.map((chip) => (
+                    <li key={chip} className="border border-white/15 px-3 py-1 text-xs text-cyan-100">
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
           </Reveal>
         </div>

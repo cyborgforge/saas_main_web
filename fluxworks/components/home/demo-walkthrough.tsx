@@ -8,25 +8,25 @@ import { useEffect, useState } from "react";
 const STEPS = [
   {
     id: "billing",
-    time: "00:00",
-    title: "Offline POS bill",
-    copy: "Barcode bill, GST, and stock update at the counter.",
+    number: "01",
+    title: "Bill at the counter",
+    copy: "The cashier scans the item. The GST bill prints, and stock updates with the sale.",
     image: "/domain-retail.jpg",
-    alt: "Operations team reviewing live user and outlet activity",
+    alt: "Store team reviewing a live counter bill and outlet activity",
   },
   {
     id: "warehouse",
-    time: "00:55",
-    title: "FEFO and bin pick",
-    copy: "FEFO pick, bin control, and dispatch.",
+    number: "02",
+    title: "Pick in the warehouse",
+    copy: "Staff pick the batch that expires first, then pack the same order.",
     image: "/domain-operations.jpg",
     alt: "Warehouse associate scanning stock against a live fulfilment view",
   },
   {
     id: "delivery",
-    time: "01:50",
-    title: "Rider COD sync",
-    copy: "Proof of delivery and COD close.",
+    number: "03",
+    title: "Close the rider delivery",
+    copy: "The rider delivers, collects cash, and the shop sees the order closed.",
     image: "/domain-retail.jpg",
     alt: "Delivery operations team reviewing live order and dispatch activity",
   },
@@ -48,76 +48,73 @@ export function DemoWalkthrough() {
 
   return (
     <div id="demo" className="scroll-mt-28">
-      <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Demo pictures and videos</p>
-          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-4xl text-gray-900 dark:text-white md:text-5xl">
-            Platform walkthrough
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-2xl">
+          <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Walkthrough</p>
+          <h2 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-2 text-3xl text-gray-900 dark:text-white md:text-4xl">
+            One order, from the counter to the rider
           </h2>
+          <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-400">
+            Bill, warehouse pick, and rider close on one record. Then book a live demo on your own SKU catalog.
+          </p>
         </div>
-        <button
-          type="button"
-          onClick={() => setPlaying((current) => !current)}
-          className="self-start border border-slate-300 px-4 py-2 text-sm font-semibold text-gray-800 dark:border-gray-700 dark:text-white"
+        <Link
+          href="/contact"
+          className="inline-flex h-10 shrink-0 items-center justify-center bg-[#0a1922] px-5 text-sm font-semibold text-white hover:bg-[#0e5e7f] dark:bg-white dark:text-[#0a1922] dark:hover:bg-cyan-50"
         >
-          {playing ? "Pause walkthrough" : "Play walkthrough"}
-        </button>
+          Book live Demo
+        </Link>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="relative h-[320px] overflow-hidden border border-slate-200 dark:border-gray-800 md:h-[420px]">
+      <div className="mt-6 grid overflow-hidden border border-slate-200 dark:border-gray-800 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="relative h-[200px] overflow-hidden md:h-[260px]">
           <Image
             key={step.id}
             src={step.image}
             alt={step.alt}
             fill
-            sizes="(max-width: 1024px) 100vw, 60vw"
+            sizes="(max-width: 1024px) 100vw, 55vw"
             className="animate-home-fade-swap animate-home-kenburns object-cover motion-reduce:animate-none"
           />
+          <button
+            type="button"
+            onClick={() => setPlaying((current) => !current)}
+            className="absolute right-3 top-3 border border-white/30 bg-[#06181E]/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm hover:bg-[#06181E]"
+          >
+            {playing ? "Pause" : "Play"}
+          </button>
         </div>
-        <div className="flex flex-col justify-between border border-slate-200 p-6 dark:border-gray-800">
-          <div key={step.id} className="animate-home-fade-swap">
-            <p className="text-sm font-medium text-gray-500">Step {index + 1} of {STEPS.length}</p>
-            <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-3xl text-gray-900 dark:text-white">{step.title}</h3>
-            <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-400">{step.copy}</p>
-          </div>
-          <div className="mt-8 grid gap-2">
-            {STEPS.map((item, stepIndex) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setIndex(stepIndex);
-                  setPlaying(false);
-                }}
-                className={`border px-3 py-3 text-left text-sm ${
-                  stepIndex === index
-                    ? "border-[#0a1922] bg-[#0a1922] text-white"
-                    : "border-slate-200 text-gray-700 dark:border-gray-700 dark:text-gray-300"
-                }`}
-              >
-                <span className="mr-3 text-sm font-medium opacity-70">{item.time}</span>
-                {item.title}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
 
-      <div className="mt-6 grid gap-6 border border-slate-200 p-6 dark:border-gray-800 md:grid-cols-[1.2fr_0.8fr] md:items-center">
-        <div>
-          <p className="text-sm font-medium text-[#0e5e7f] dark:text-cyan-300">Demo video</p>
-          <h3 className="[font-family:var(--font-display),var(--font-inter),sans-serif] tracking-[-0.035em] mt-3 text-3xl text-gray-900 dark:text-white">See a barcode bill update warehouse stock and dispatch a rider</h3>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-400">
-            Offline POS, FEFO pick, and rider COD. The live demo then runs on your SKU catalog.
+        <div className="flex flex-col justify-between border-t border-slate-200 dark:border-gray-800 lg:border-l lg:border-t-0">
+          <div className="divide-y divide-slate-200 dark:divide-gray-800">
+            {STEPS.map((item, stepIndex) => {
+              const active = stepIndex === index;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setIndex(stepIndex);
+                    setPlaying(false);
+                  }}
+                  className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${
+                    active
+                      ? "bg-[#0a1922] text-white"
+                      : "bg-white text-gray-800 hover:bg-slate-50 dark:bg-[#0a0a0a] dark:text-gray-200 dark:hover:bg-white/5"
+                  }`}
+                >
+                  <span className={`text-xs font-semibold ${active ? "text-cyan-300" : "text-[#0e5e7f] dark:text-cyan-300"}`}>
+                    {item.number}
+                  </span>
+                  <span className="text-sm font-semibold">{item.title}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="border-t border-slate-200 px-4 py-3 text-sm leading-6 text-gray-600 dark:border-gray-800 dark:text-gray-400">
+            {step.copy}
           </p>
         </div>
-        <Link
-          href="/contact"
-          className="inline-flex items-center justify-center bg-[#0a1922] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0e5e7f]"
-        >
-          Book live Demo
-        </Link>
       </div>
     </div>
   );

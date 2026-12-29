@@ -182,9 +182,10 @@ export const USAGE_STATS = [
 ] as const;
 
 export const SECTION_LINKS = [
-  { href: "/#products", label: "Products" },
+  { href: "/#solutions", label: "Who it's for" },
   { href: "/#compare", label: "With vs Without" },
-  { href: "/#solutions", label: "Solutions & Domains" },
+  { href: "/#products", label: "Products" },
+  { href: "/#demo", label: "Walkthrough" },
   { href: "/#ai", label: "Flux AI" },
   { href: "/#reviews", label: "Reviews" },
   { href: "/#faq", label: "FAQ" },
