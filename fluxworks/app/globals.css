@@ -136,6 +136,17 @@
       transform: none;
     }
   }
+
+  @keyframes home-stamp {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 .animate-home-fade-swap {
@@ -168,6 +179,10 @@
 
 .animate-home-shop-item {
   animation: home-shop-item 360ms ease both;
+}
+
+.animate-home-stamp {
+  animation: home-stamp 320ms ease both;
 }
 
 .hero-orb {
@@ -267,6 +282,7 @@ h3 {
   .animate-home-icon-rise,
   .animate-home-shop-swap,
   .animate-home-shop-item,
+  .animate-home-stamp,
   .hero-orb {
     animation: none;
   }
